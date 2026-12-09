@@ -1,0 +1,906 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>BLOODCY — Smart Blood Emergency Coordination System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3ca23e5b8859deb5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#17365D',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#EBF1FF',
+        'on-primary-tint': '#103158',
+        'blood-red': '#D62839',
+        'on-blood-red': '#FFFFFF',
+        'blood-red-tint': '#FFEDEB',
+        'on-blood-red-tint': '#92001C',
+        'success': '#219653',
+        'on-success': '#00210D',
+        'success-tint': '#E8F7EE',
+        'on-success-tint': '#005228',
+        'warning': '#F2994A',
+        'on-warning': '#2F1500',
+        'warning-tint': '#FFEDE3',
+        'on-warning-tint': '#6E3900',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-tint': '#EEF0FF',
+        'on-info-tint': '#002A78',
+        'background': '#F5F7FA',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F8FAFC',
+        'on-surface': '#172B4D',
+        'on-surface-muted': '#667085',
+        'outline': '#D0D5DD',
+        'outline-subtle': '#EAECF0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Public Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-subtle px-4 sm:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded bg-blood-red text-on-blood-red flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">water_drop</span>
+        </div>
+        <div>
+          <span class="font-headline text-title-lg text-primary tracking-tight">BLOODCY</span>
+          <span class="hidden sm:inline-block font-body text-body-sm text-on-surface-muted ml-2">Smart Blood Emergency Coordination</span>
+        </div>
+      </div>
+      <nav class="flex items-center gap-2 sm:gap-3" aria-label="Authentication links">
+        <a href="#faq-help-centre" class="inline-flex items-center gap-1.5 px-3 py-2 rounded font-label text-label-md text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">help</span>
+          <span>Help &amp; FAQ</span>
+        </a>
+        <a href="/register/donor" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded font-label text-label-md text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Donor Sign Up</span>
+        </a>
+        <a href="/register/hospital" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-outline bg-surface font-label text-label-md text-primary hover:bg-surface-subtle transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">local_hospital</span>
+          <span data-design-text-token="label-md">Hospital Portal</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Main Split Layout -->
+    <main id="login-section" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <!-- Left: System Overview & Objectives -->
+      <section class="lg:col-span-7 flex flex-col gap-6">
+        <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-blood-red-tint text-on-blood-red-tint">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">emergency</span>
+          <span class="font-label text-label-sm">Prototype Demo • Simulated Emergency Network</span>
+        </div>
+
+        <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-primary text-balance">
+          Coordinating critical blood requests between hospitals and verified donors.
+        </h1>
+
+        <p class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">
+          BLOODCY connects hospital blood-bank coordinators with nearby voluntary donors through chronological request tracking, automated response escalation, multi-level medical verification, and standby backup mechanisms.
+        </p>
+
+        <!-- Key Trust & Workflow Pillars -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <article class="bg-surface rounded-md border border-outline-subtle shadow-sm p-4 flex items-start gap-3">
+            <div class="w-10 h-10 rounded bg-blood-red-tint text-on-blood-red-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timer</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-title-md text-on-surface">Automated Escalation</h2>
+              <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Countdown-driven donor alerts automatically escalate to compatible groups on timeout.</p>
+            </div>
+          </article>
+
+          <article class="bg-surface rounded-md border border-outline-subtle shadow-sm p-4 flex items-start gap-3">
+            <div class="w-10 h-10 rounded bg-info-tint text-on-info-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-title-md text-on-surface">3-Level Verification</h2>
+              <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Separates OTP &amp; ID checks from qualified medical staff eligibility confirmation.</p>
+            </div>
+          </article>
+
+          <article class="bg-surface rounded-md border border-outline-subtle shadow-sm p-4 flex items-start gap-3">
+            <div class="w-10 h-10 rounded bg-primary-tint text-on-primary-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timeline</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-title-md text-on-surface">Chronological Tracking</h2>
+              <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Timestamped audit trail from hospital request creation to final confirmation.</p>
+            </div>
+          </article>
+
+          <article class="bg-surface rounded-md border border-outline-subtle shadow-sm p-4 flex items-start gap-3">
+            <div class="w-10 h-10 rounded bg-success-tint text-on-success-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">diversity_3</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-title-md text-on-surface">Backup Donor Mechanism</h2>
+              <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Activates standby donors and simulated blood bank stock suggestions if ineligible.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Right: Sign In Card -->
+      <section class="lg:col-span-5">
+        <div class="bg-surface rounded-md border border-outline-subtle shadow-sm p-6 sm:p-8 flex flex-col gap-6">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Sign in to BLOODCY</h2>
+            <p class="font-body text-body-sm text-on-surface-muted mt-1">Select your role and enter your credentials to access your dashboard.</p>
+          </div>
+
+          <!-- Role Selector -->
+          <div role="tablist" aria-label="User role" class="grid grid-cols-3 gap-2 p-1 bg-background rounded border border-outline-subtle">
+            <button type="button" data-role="donor" onclick="selectRole(&#39;donor&#39;)" aria-selected="true" class="role-tab px-3 py-2 rounded font-label text-label-md bg-primary text-on-primary transition-colors duration-state-change">Donor</button>
+            <button type="button" data-role="hospital" onclick="selectRole(&#39;hospital&#39;)" aria-selected="false" class="role-tab px-3 py-2 rounded font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Hospital</button>
+            <button type="button" data-role="admin" onclick="selectRole(&#39;admin&#39;)" aria-selected="false" class="role-tab px-3 py-2 rounded font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Admin</button>
+          </div>
+
+          <!-- Secondary Hospital Role Selector (Visible only when Hospital is selected) -->
+          <div id="hospital-subrole-row" class="hidden flex-col gap-1.5" aria-label="Hospital role type">
+            <span class="font-label text-label-sm text-on-surface-muted">Select hospital access role</span>
+            <div role="radiogroup" aria-label="Hospital access role" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" role="radio" aria-checked="true" data-subrole="hospital" onclick="selectHospitalSubRole(&#39;hospital&#39;)" class="hospital-subrole-btn flex items-center justify-center gap-2 px-3 py-2 rounded border border-primary bg-primary-tint text-on-primary-tint font-label text-label-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[17px]" aria-hidden="true">local_hospital</span>
+                <span>Hospital Coordinator</span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-subrole="medical_staff" onclick="selectHospitalSubRole(&#39;medical_staff&#39;)" class="hospital-subrole-btn flex items-center justify-center gap-2 px-3 py-2 rounded border border-outline-subtle bg-surface-subtle text-on-surface-muted hover:text-on-surface hover:border-outline font-label text-label-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[17px]" aria-hidden="true">medical_services</span>
+                <span>Medical Staff</span>
+              </button>
+            </div>
+            <p id="hospital-subrole-note" class="font-body text-body-sm text-on-surface-muted bg-surface-subtle border border-outline-subtle rounded px-3 py-2">
+              Hospital Coordinators manage hospital blood requests and create Medical Staff accounts. New hospital? <a href="/register/hospital" class="text-primary font-label hover:underline">Register Hospital &amp; Coordinator</a>.
+            </p>
+          </div>
+
+          <!-- Validation Alert -->
+          <div id="login-alert" class="hidden rounded border px-3.5 py-2.5 flex items-center gap-2 font-body text-body-sm" role="alert">
+            <span id="login-alert-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>
+            <span id="login-alert-text"></span>
+          </div>
+
+          <form id="login-form" onsubmit="handleLogin(event)" class="flex flex-col gap-4" novalidate>
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5 w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email address</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 pointer-events-none">mail</span>
+                <input id="login-email" type="email" value="" placeholder="you@example.com" inputmode="email" autocomplete="email" required class="w-full rounded border border-outline bg-surface pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+              </div>
+            </label>
+
+            <div class="flex flex-col gap-1.5 w-full">
+              <div class="flex items-center justify-between">
+                <label for="login-password" class="font-label text-label-md text-on-surface">Password</label>
+                <a href="#forgot-password" onclick="showForgotNotice(event)" class="font-label text-label-sm text-primary hover:underline">Forgot password?</a>
+              </div>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 pointer-events-none">lock</span>
+                <input id="login-password" type="password" value="" placeholder="Enter your password" autocomplete="current-password" required class="w-full rounded border border-outline bg-surface pl-10 pr-11 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                <button type="button" onclick="togglePassword()" aria-label="Toggle password visibility" class="absolute right-2.5 w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+                  <span id="pwd-eye" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 mt-1">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+              <span data-design-text-token="label-lg" id="login-btn-label">Sign In as Donor</span>
+            </button>
+          </form>
+
+          <!-- Registration Links -->
+          <div class="border-t border-outline-subtle pt-4 flex flex-col gap-2">
+            <p class="font-body text-body-sm text-on-surface-muted text-center">New to BLOODCY? Register your account:</p>
+            <div class="grid grid-cols-2 gap-3">
+              <a href="/register/donor" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded border border-outline bg-surface-subtle font-label text-label-md text-on-surface hover:border-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px] text-blood-red" aria-hidden="true">person_add</span>
+                <span>Donor Sign Up</span>
+              </a>
+              <a href="/register/hospital" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded border border-outline bg-surface-subtle font-label text-label-md text-on-surface hover:border-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">domain_add</span>
+                <span>Hospital Sign Up</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Common FAQ / Help Centre (Public, Pre-Login) -->
+    <section id="faq-help-centre" aria-labelledby="faq-heading" class="max-w-7xl w-full mx-auto px-4 sm:px-8 pb-12 pt-4">
+      <div class="bg-surface rounded-md border border-outline-subtle shadow-sm p-6 sm:p-8 flex flex-col gap-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-outline-subtle pb-5">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-tint text-on-primary-tint mb-2">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">help_center</span>
+              <span class="font-label text-label-sm">Help Centre • Accessible Before Login</span>
+            </div>
+            <h2 id="faq-heading" class="font-headline text-headline-lg text-primary">Common FAQ &amp; Help Centre</h2>
+            <p class="font-body text-body-md text-on-surface-muted mt-1">Browse answers about BLOODCY registration, verification, emergency coordination, certificates, and prototype features.</p>
+          </div>
+          <div class="w-full lg:w-80">
+            <label for="faq-search" class="sr-only">Search frequently asked questions</label>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 pointer-events-none">search</span>
+              <input id="faq-search" type="search" placeholder="Search questions or keywords..." oninput="filterFaq()" class="w-full rounded border border-outline bg-surface pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="font-label text-label-sm text-on-surface-muted">Browse by category</span>
+            <span id="faq-count" class="font-body text-body-sm text-on-surface-muted">Showing 8 featured questions (18 total)</span>
+          </div>
+          <div id="faq-categories" role="group" aria-label="FAQ categories" class="flex flex-wrap gap-2">
+            <button type="button" data-category="all" aria-pressed="true" onclick="selectFaqCategory('all')" class="faq-cat-btn px-3 py-1.5 rounded-full border border-primary bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">All Categories</button>
+            <button type="button" data-category="General Information" aria-pressed="false" onclick="selectFaqCategory('General Information')" class="faq-cat-btn px-3 py-1.5 rounded-full border border-outline-subtle bg-surface-subtle text-on-surface-muted hover:text-on-surface hover:border-outline font-label text-label-sm transition-colors duration-state-change">General Information</button>
+            <button type="button" data-category="Donor Registration and Login" aria-pressed="false" onclick="selectFaqCategory('Donor Registration and Login')" class="faq-cat-btn px-3 py-1.5 rounded-full border border-outline-subtle bg-surface-subtle text-on-surface-muted hover:text-on-surface hover:border-outline font-label text-label-sm transition-colors duration-state-change">Donor Registration and Login</button>
+            <button type="button" data-category="Hospital Registration and Login" aria-pressed="false" onclick="selectFaqCategory('Hospital Registration and Login')" class="faq-cat-btn px-3 py-1.5 rounded-full border border-outline-subtle bg-surface-subtle text-on-surface-muted hover:text-on-surface hover:border-outline font-label text-label-sm transition-colors duration-state-change">Hospital Registration and Login</button>
+            <button type="button" data-category="Donor Verification and Security" aria-pressed="false" onclick="selectFaqCategory('Donor Verification and Security')" class="faq-cat-btn px-3 py-1.5 rounded-full border border-outline-subtle bg-surface-subtle text-on-surface-muted hover:text-on-surface hover:border-outline font-label text-label-sm transition-colors duration-state-change">Donor Verification and Security</button>
+            <button type="button" data-category="Blood Requests and Responses" aria-pressed="false" onclick="selectFaqCategory('Blood Requests and Responses')" class="faq-cat-btn px-3 py-1.5 rounded-full border border-outline-subtle bg-surface-subtle text-on-surface-muted hover:text-on-surface hover:border-outline font-label text-label-sm transition-colors duration-state-change">Blood Requests and Responses</button>
+            <button type="button" data-category="Request Escalation and Backup Donors" aria-pressed="false" onclick="selectFaqCategory('Request Escalation and Backup Donors')" class="faq-cat-btn px-3 py-1.5 rounded-full border border-outline-subtle bg-surface-subtle text-on-surface-muted hover:text-on-surface hover:border-outline font-label text-label-sm transition-colors duration-state-change">Request Escalation and Backup Donors</button>
+            <button type="button" data-category="Donation Completion and Certificates" aria-pressed="false" onclick="selectFaqCategory('Donation Completion and Certificates')" class="faq-cat-btn px-3 py-1.5 rounded-full border border-outline-subtle bg-surface-subtle text-on-surface-muted hover:text-on-surface hover:border-outline font-label text-label-sm transition-colors duration-state-change">Donation Completion and Certificates</button>
+            <button type="button" data-category="Rewards and Points" aria-pressed="false" onclick="selectFaqCategory('Rewards and Points')" class="faq-cat-btn px-3 py-1.5 rounded-full border border-outline-subtle bg-surface-subtle text-on-surface-muted hover:text-on-surface hover:border-outline font-label text-label-sm transition-colors duration-state-change">Rewards and Points</button>
+            <button type="button" data-category="Account and Technical Support" aria-pressed="false" onclick="selectFaqCategory('Account and Technical Support')" class="faq-cat-btn px-3 py-1.5 rounded-full border border-outline-subtle bg-surface-subtle text-on-surface-muted hover:text-on-surface hover:border-outline font-label text-label-sm transition-colors duration-state-change">Account and Technical Support</button>
+          </div>
+        </div>
+
+        <!-- Accordion List -->
+        <div id="faq-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
+          <!-- General Information -->
+          <article class="faq-item rounded border border-outline-subtle bg-surface-subtle overflow-hidden hover:border-primary/40 hover:shadow-sm transition-all duration-state-change" data-category="General Information" data-featured="true">
+            <h3>
+              <button type="button" id="faq-q-1" aria-expanded="false" aria-controls="faq-a-1" onclick="toggleFaqItem(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="flex flex-col gap-1">
+                  <span class="self-start px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-label-sm">General Information</span>
+                  <span class="font-headline text-title-md text-on-surface">What is BLOODCY and how does it work?</span>
+                </span>
+                <span class="faq-chevron material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+            </h3>
+            <div id="faq-a-1" role="region" aria-labelledby="faq-q-1" class="hidden px-4 pb-3.5 pt-2 border-t border-outline-subtle bg-surface font-body text-body-sm text-on-surface-muted">
+              BLOODCY is a voluntary, non-monetary blood emergency coordination system built as an evaluation prototype. It connects hospitals with compatible voluntary donors, tracks emergency blood requests chronologically, supports automated escalation and backup donor alerts, and records medical staff donation confirmations.
+            </div>
+          </article>
+
+          <article class="faq-item hidden rounded border border-outline-subtle bg-surface-subtle overflow-hidden hover:border-primary/40 hover:shadow-sm transition-all duration-state-change" data-category="General Information" data-featured="false">
+            <h3>
+              <button type="button" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2" onclick="toggleFaqItem(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="flex flex-col gap-1">
+                  <span class="self-start px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-label-sm">General Information</span>
+                  <span class="font-headline text-title-md text-on-surface">Which features in BLOODCY are simulated for demonstration?</span>
+                </span>
+                <span class="faq-chevron material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+            </h3>
+            <div id="faq-a-2" role="region" aria-labelledby="faq-q-2" class="hidden px-4 pb-3.5 pt-2 border-t border-outline-subtle bg-surface font-body text-body-sm text-on-surface-muted">
+              External SMS, email, and map gateways use simulated prototype placeholders. In addition, nearby blood bank stock suggestions, OTP delivery in development mode, password reset notices, and demonstration rewards catalogue items are clearly labelled as simulated demonstration features for academic evaluation.
+            </div>
+          </article>
+
+          <!-- Donor Registration and Login -->
+          <article class="faq-item rounded border border-outline-subtle bg-surface-subtle overflow-hidden hover:border-primary/40 hover:shadow-sm transition-all duration-state-change" data-category="Donor Registration and Login" data-featured="true">
+            <h3>
+              <button type="button" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3" onclick="toggleFaqItem(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="flex flex-col gap-1">
+                  <span class="self-start px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-label-sm">Donor Registration and Login</span>
+                  <span class="font-headline text-title-md text-on-surface">How do I register as a voluntary blood donor?</span>
+                </span>
+                <span class="faq-chevron material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+            </h3>
+            <div id="faq-a-3" role="region" aria-labelledby="faq-q-3" class="hidden px-4 pb-3.5 pt-2 border-t border-outline-subtle bg-surface font-body text-body-sm text-on-surface-muted">
+              Click <strong>Donor Sign Up</strong> to open the donor registration form. You will provide your full name, email address, phone number, blood group, city, and a password of at least 8 characters, then accept and digitally sign the voluntary donor declaration.
+            </div>
+          </article>
+
+          <article class="faq-item hidden rounded border border-outline-subtle bg-surface-subtle overflow-hidden hover:border-primary/40 hover:shadow-sm transition-all duration-state-change" data-category="Donor Registration and Login" data-featured="false">
+            <h3>
+              <button type="button" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4" onclick="toggleFaqItem(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="flex flex-col gap-1">
+                  <span class="self-start px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-label-sm">Donor Registration and Login</span>
+                  <span class="font-headline text-title-md text-on-surface">How do donors sign in to the Donor Dashboard?</span>
+                </span>
+                <span class="faq-chevron material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+            </h3>
+            <div id="faq-a-4" role="region" aria-labelledby="faq-q-4" class="hidden px-4 pb-3.5 pt-2 border-t border-outline-subtle bg-surface font-body text-body-sm text-on-surface-muted">
+              Select the <strong>Donor</strong> role tab on the sign-in card above, enter your registered email address and password, and click <strong>Sign In as Donor</strong>. The server verifies your account role before opening your Donor Dashboard.
+            </div>
+          </article>
+
+          <!-- Hospital Registration and Login -->
+          <article class="faq-item hidden rounded border border-outline-subtle bg-surface-subtle overflow-hidden hover:border-primary/40 hover:shadow-sm transition-all duration-state-change" data-category="Hospital Registration and Login" data-featured="false">
+            <h3>
+              <button type="button" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5" onclick="toggleFaqItem(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="flex flex-col gap-1">
+                  <span class="self-start px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-label-sm">Hospital Registration and Login</span>
+                  <span class="font-headline text-title-md text-on-surface">How do hospitals register on BLOODCY?</span>
+                </span>
+                <span class="faq-chevron material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+            </h3>
+            <div id="faq-a-5" role="region" aria-labelledby="faq-q-5" class="hidden px-4 pb-3.5 pt-2 border-t border-outline-subtle bg-surface font-body text-body-sm text-on-surface-muted">
+              Use the <strong>Hospital Portal</strong> or <strong>Hospital Sign Up</strong> link to submit hospital registration details, contact information, license details, and an institutional e-signature declaration.
+            </div>
+          </article>
+
+          <article class="faq-item rounded border border-outline-subtle bg-surface-subtle overflow-hidden hover:border-primary/40 hover:shadow-sm transition-all duration-state-change" data-category="Hospital Registration and Login" data-featured="true">
+            <h3>
+              <button type="button" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6" onclick="toggleFaqItem(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="flex flex-col gap-1">
+                  <span class="self-start px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-label-sm">Hospital Registration and Login</span>
+                  <span class="font-headline text-title-md text-on-surface">What is the difference between Hospital Coordinator and Medical Staff login?</span>
+                </span>
+                <span class="faq-chevron material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+            </h3>
+            <div id="faq-a-6" role="region" aria-labelledby="faq-q-6" class="hidden px-4 pb-3.5 pt-2 border-t border-outline-subtle bg-surface font-body text-body-sm text-on-surface-muted">
+              When you select the <strong>Hospital</strong> tab, choose either <strong>Hospital Coordinator</strong> (for creating and managing hospital blood requests) or <strong>Medical Staff</strong> (for clinical donation confirmation and eligibility checks). Both roles open the shared Hospital Dashboard with strictly separated, server-enforced permissions.
+            </div>
+          </article>
+
+          <!-- Donor Verification and Security -->
+          <article class="faq-item rounded border border-outline-subtle bg-surface-subtle overflow-hidden hover:border-primary/40 hover:shadow-sm transition-all duration-state-change" data-category="Donor Verification and Security" data-featured="true">
+            <h3>
+              <button type="button" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7" onclick="toggleFaqItem(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="flex flex-col gap-1">
+                  <span class="self-start px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-label-sm">Donor Verification and Security</span>
+                  <span class="font-headline text-title-md text-on-surface">Does registration or OTP verification make me medically eligible to donate?</span>
+                </span>
+                <span class="faq-chevron material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+            </h3>
+            <div id="faq-a-7" role="region" aria-labelledby="faq-q-7" class="hidden px-4 pb-3.5 pt-2 border-t border-outline-subtle bg-surface font-body text-body-sm text-on-surface-muted">
+              No. Registration, OTP verification, ID checks, and accepting a blood request do not independently establish medical eligibility. All medical eligibility decisions belong exclusively to authorized medical staff after clinical assessment.
+            </div>
+          </article>
+
+          <article class="faq-item hidden rounded border border-outline-subtle bg-surface-subtle overflow-hidden hover:border-primary/40 hover:shadow-sm transition-all duration-state-change" data-category="Donor Verification and Security" data-featured="false">
+            <h3>
+              <button type="button" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8" onclick="toggleFaqItem(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="flex flex-col gap-1">
+                  <span class="self-start px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-label-sm">Donor Verification and Security</span>
+                  <span class="font-headline text-title-md text-on-surface">How does BLOODCY protect accounts and verification records?</span>
+                </span>
+                <span class="faq-chevron material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+            </h3>
+            <div id="faq-a-8" role="region" aria-labelledby="faq-q-8" class="hidden px-4 pb-3.5 pt-2 border-t border-outline-subtle bg-surface font-body text-body-sm text-on-surface-muted">
+              Passwords are stored as secure hashes, sessions use HTTP-only cookies with CSRF token validation on state-changing requests, and role access is enforced on the server for every protected route. Multi-level verification tracks OTP checks (simulated in development mode), ID review, and medical staff verification separately.
+            </div>
+          </article>
+
+          <!-- Blood Requests and Responses -->
+          <article class="faq-item rounded border border-outline-subtle bg-surface-subtle overflow-hidden hover:border-primary/40 hover:shadow-sm transition-all duration-state-change" data-category="Blood Requests and Responses" data-featured="true">
+            <h3>
+              <button type="button" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9" onclick="toggleFaqItem(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="flex flex-col gap-1">
+                  <span class="self-start px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-label-sm">Blood Requests and Responses</span>
+                  <span class="font-headline text-title-md text-on-surface">How are emergency blood requests created and responded to?</span>
+                </span>
+                <span class="faq-chevron material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+            </h3>
+            <div id="faq-a-9" role="region" aria-labelledby="faq-q-9" class="hidden px-4 pb-3.5 pt-2 border-t border-outline-subtle bg-surface font-body text-body-sm text-on-surface-muted">
+              Authorized Hospital Coordinators create emergency requests specifying blood group, required units, urgency level, and hospital location. Verified compatible donors can view active requests on their Donor Dashboard and choose to accept or decline.
+            </div>
+          </article>
+
+          <article class="faq-item hidden rounded border border-outline-subtle bg-surface-subtle overflow-hidden hover:border-primary/40 hover:shadow-sm transition-all duration-state-change" data-category="Blood Requests and Responses" data-featured="false">
+            <h3>
+              <button type="button" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10" onclick="toggleFaqItem(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="flex flex-col gap-1">
+                  <span class="self-start px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-label-sm">Blood Requests and Responses</span>
+                  <span class="font-headline text-title-md text-on-surface">Does accepting a blood request confirm a completed donation?</span>
+                </span>
+                <span class="faq-chevron material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+            </h3>
+            <div id="faq-a-10" role="region" aria-labelledby="faq-q-10" class="hidden px-4 pb-3.5 pt-2 border-t border-outline-subtle bg-surface font-body text-body-sm text-on-surface-muted">
+              No. Accepting a request only records your willingness to respond. It does not confirm medical eligibility, complete the donation, award points, or issue a certificate.
+            </div>
+          </article>
+
+          <!-- Request Escalation and Backup Donors -->
+          <article class="faq-item hidden rounded border border-outline-subtle bg-surface-subtle overflow-hidden hover:border-primary/40 hover:shadow-sm transition-all duration-state-change" data-category="Request Escalation and Backup Donors" data-featured="false">
+            <h3>
+              <button type="button" id="faq-q-11" aria-expanded="false" aria-controls="faq-a-11" onclick="toggleFaqItem(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="flex flex-col gap-1">
+                  <span class="self-start px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-label-sm">Request Escalation and Backup Donors</span>
+                  <span class="font-headline text-title-md text-on-surface">What happens if a request does not receive enough donor responses in time?</span>
+                </span>
+                <span class="faq-chevron material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+            </h3>
+            <div id="faq-a-11" role="region" aria-labelledby="faq-q-11" class="hidden px-4 pb-3.5 pt-2 border-t border-outline-subtle bg-surface font-body text-body-sm text-on-surface-muted">
+              BLOODCY's automated escalation engine monitors request response countdowns and escalates unfulfilled requests across stages to notify additional compatible donors, recording each step in the chronological request timeline.
+            </div>
+          </article>
+
+          <article class="faq-item rounded border border-outline-subtle bg-surface-subtle overflow-hidden hover:border-primary/40 hover:shadow-sm transition-all duration-state-change" data-category="Request Escalation and Backup Donors" data-featured="true">
+            <h3>
+              <button type="button" id="faq-q-12" aria-expanded="false" aria-controls="faq-a-12" onclick="toggleFaqItem(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="flex flex-col gap-1">
+                  <span class="self-start px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-label-sm">Request Escalation and Backup Donors</span>
+                  <span class="font-headline text-title-md text-on-surface">How does the backup donor and blood bank suggestion mechanism work?</span>
+                </span>
+                <span class="faq-chevron material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+            </h3>
+            <div id="faq-a-12" role="region" aria-labelledby="faq-q-12" class="hidden px-4 pb-3.5 pt-2 border-t border-outline-subtle bg-surface font-body text-body-sm text-on-surface-muted">
+              If an accepted donor is found ineligible on arrival by authorized medical staff or the assigned hospital, BLOODCY activates standby verified donors (sending simulated backup alerts) and displays compatible nearby blood bank stock options labelled as <strong>Simulated Demonstration Stock</strong>.
+            </div>
+          </article>
+
+          <!-- Donation Completion and Certificates -->
+          <article class="faq-item rounded border border-outline-subtle bg-surface-subtle overflow-hidden hover:border-primary/40 hover:shadow-sm transition-all duration-state-change" data-category="Donation Completion and Certificates" data-featured="true">
+            <h3>
+              <button type="button" id="faq-q-13" aria-expanded="false" aria-controls="faq-a-13" onclick="toggleFaqItem(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="flex flex-col gap-1">
+                  <span class="self-start px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-label-sm">Donation Completion and Certificates</span>
+                  <span class="font-headline text-title-md text-on-surface">When are Donation Completion Certificates issued?</span>
+                </span>
+                <span class="faq-chevron material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+            </h3>
+            <div id="faq-a-13" role="region" aria-labelledby="faq-q-13" class="hidden px-4 pb-3.5 pt-2 border-t border-outline-subtle bg-surface font-body text-body-sm text-on-surface-muted">
+              Donation certificates are issued <strong>only</strong> after authorized medical staff confirms a completed donation for their assigned hospital. Registration, OTP verification, or accepting a request never generates a certificate. A First Donation Completion Certificate is issued on the 1st confirmed donation, and Milestone Certificates are issued only at 10, 20, 30, 40, and 50 confirmed donations.
+            </div>
+          </article>
+
+          <article class="faq-item hidden rounded border border-outline-subtle bg-surface-subtle overflow-hidden hover:border-primary/40 hover:shadow-sm transition-all duration-state-change" data-category="Donation Completion and Certificates" data-featured="false">
+            <h3>
+              <button type="button" id="faq-q-14" aria-expanded="false" aria-controls="faq-a-14" onclick="toggleFaqItem(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="flex flex-col gap-1">
+                  <span class="self-start px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-label-sm">Donation Completion and Certificates</span>
+                  <span class="font-headline text-title-md text-on-surface">How does QR certificate verification work?</span>
+                </span>
+                <span class="faq-chevron material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+            </h3>
+            <div id="faq-a-14" role="region" aria-labelledby="faq-q-14" class="hidden px-4 pb-3.5 pt-2 border-t border-outline-subtle bg-surface font-body text-body-sm text-on-surface-muted">
+              Each certificate PDF embeds a QR code pointing to BLOODCY's public verification page. Scanning it displays only non-private certificate details (Certificate ID, type, issue date, and whether the certificate is <strong>VALID</strong> or <strong>REVOKED</strong>), without exposing private donor information. Administrators can audit and revoke erroneous certificates while preserving audit history.
+            </div>
+          </article>
+
+          <!-- Rewards and Points -->
+          <article class="faq-item rounded border border-outline-subtle bg-surface-subtle overflow-hidden hover:border-primary/40 hover:shadow-sm transition-all duration-state-change" data-category="Rewards and Points" data-featured="true">
+            <h3>
+              <button type="button" id="faq-q-15" aria-expanded="false" aria-controls="faq-a-15" onclick="toggleFaqItem(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="flex flex-col gap-1">
+                  <span class="self-start px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-label-sm">Rewards and Points</span>
+                  <span class="font-headline text-title-md text-on-surface">How are donor recognition points earned?</span>
+                </span>
+                <span class="faq-chevron material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+            </h3>
+            <div id="faq-a-15" role="region" aria-labelledby="faq-q-15" class="hidden px-4 pb-3.5 pt-2 border-t border-outline-subtle bg-surface font-body text-body-sm text-on-surface-muted">
+              Non-monetary recognition points are credited in the donor ledger only when authorized medical staff confirms a completed donation (base points per unit donated plus configured bonuses for urgent/critical requests or rare blood groups). Registering or accepting requests never awards points.
+            </div>
+          </article>
+
+          <article class="faq-item hidden rounded border border-outline-subtle bg-surface-subtle overflow-hidden hover:border-primary/40 hover:shadow-sm transition-all duration-state-change" data-category="Rewards and Points" data-featured="false">
+            <h3>
+              <button type="button" id="faq-q-16" aria-expanded="false" aria-controls="faq-a-16" onclick="toggleFaqItem(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="flex flex-col gap-1">
+                  <span class="self-start px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-label-sm">Rewards and Points</span>
+                  <span class="font-headline text-title-md text-on-surface">What are the rewards in the Donor Rewards section?</span>
+                </span>
+                <span class="faq-chevron material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+            </h3>
+            <div id="faq-a-16" role="region" aria-labelledby="faq-q-16" class="hidden px-4 pb-3.5 pt-2 border-t border-outline-subtle bg-surface font-body text-body-sm text-on-surface-muted">
+              BLOODCY operates strictly on voluntary, non-monetary donation principles. Items in the Donor Rewards catalogue are labelled as <strong>simulated demonstration rewards</strong> for prototype evaluation and cannot be exchanged for cash.
+            </div>
+          </article>
+
+          <!-- Account and Technical Support -->
+          <article class="faq-item hidden rounded border border-outline-subtle bg-surface-subtle overflow-hidden hover:border-primary/40 hover:shadow-sm transition-all duration-state-change" data-category="Account and Technical Support" data-featured="false">
+            <h3>
+              <button type="button" id="faq-q-17" aria-expanded="false" aria-controls="faq-a-17" onclick="toggleFaqItem(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="flex flex-col gap-1">
+                  <span class="self-start px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-label-sm">Account and Technical Support</span>
+                  <span class="font-headline text-title-md text-on-surface">What should I do if I forget my password or select the wrong role?</span>
+                </span>
+                <span class="faq-chevron material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+            </h3>
+            <div id="faq-a-17" role="region" aria-labelledby="faq-q-17" class="hidden px-4 pb-3.5 pt-2 border-t border-outline-subtle bg-surface font-body text-body-sm text-on-surface-muted">
+              If sign-in reports a role mismatch, make sure you selected the tab matching your account (Donor, Hospital Coordinator, Medical Staff, or Admin). The <strong>Forgot password?</strong> link displays a simulated reset notice in this prototype; contact your platform administrator for account assistance.
+            </div>
+          </article>
+
+          <article class="faq-item hidden rounded border border-outline-subtle bg-surface-subtle overflow-hidden hover:border-primary/40 hover:shadow-sm transition-all duration-state-change" data-category="Account and Technical Support" data-featured="false">
+            <h3>
+              <button type="button" id="faq-q-18" aria-expanded="false" aria-controls="faq-a-18" onclick="toggleFaqItem(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="flex flex-col gap-1">
+                  <span class="self-start px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-label-sm">Account and Technical Support</span>
+                  <span class="font-headline text-title-md text-on-surface">Why do I see a security or CSRF token error when submitting a form?</span>
+                </span>
+                <span class="faq-chevron material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+            </h3>
+            <div id="faq-a-18" role="region" aria-labelledby="faq-q-18" class="hidden px-4 pb-3.5 pt-2 border-t border-outline-subtle bg-surface font-body text-body-sm text-on-surface-muted">
+              BLOODCY protects forms and API calls with session-bound CSRF tokens. If your browser session expired or cookies were cleared, reload the page to obtain a fresh security token and submit again.
+            </div>
+          </article>
+        </div>
+
+        <!-- View All / Collapse & Back to Login Controls -->
+        <div id="faq-actions" class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-outline-subtle">
+          <button type="button" id="faq-toggle-all-btn" aria-expanded="false" aria-controls="faq-list" onclick="toggleAllFaqs()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-primary bg-primary text-on-primary font-label text-label-md hover:opacity-95 transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span id="faq-toggle-all-label">View All FAQs (18)</span>
+            <span id="faq-toggle-all-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+          </button>
+          <a href="#login-section" class="inline-flex items-center gap-1.5 px-3 py-2 rounded font-label text-label-md text-primary hover:bg-primary-tint/50 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+            <span>Back to Sign In</span>
+          </a>
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="faq-empty" class="hidden rounded border border-outline-subtle bg-surface-subtle p-6 text-center flex-col items-center gap-2">
+          <span class="material-symbols-outlined text-[28px] text-on-surface-muted" aria-hidden="true">search_off</span>
+          <p class="font-headline text-title-md text-on-surface">No matching questions found</p>
+          <p class="font-body text-body-sm text-on-surface-muted">Try another search keyword or switch back to All Categories.</p>
+          <button type="button" onclick="resetFaqFilters()" class="mt-1 px-3.5 py-1.5 rounded border border-outline bg-surface font-label text-label-sm text-primary hover:bg-background transition-colors duration-state-change">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-subtle bg-surface px-4 sm:px-8 py-4 text-center sm:flex sm:items-center sm:justify-between">
+      <p class="font-body text-body-sm text-on-surface-muted">BLOODCY — Smart Blood Emergency Coordination System (Evaluation Prototype)</p>
+      <p class="font-body text-body-sm text-on-surface-muted mt-1 sm:mt-0">Voluntary &amp; non-monetary blood donation coordination.</p>
+    </footer>
+  </div>
+
+  <script>
+    const roleLabels = {
+      donor: 'Sign In as Donor',
+      hospital: 'Sign In as Hospital Coordinator',
+      medical_staff: 'Sign In as Medical Staff',
+      admin: 'Sign In as Administrator'
+    };
+    let currentRole = 'donor';
+    let currentHospitalSubRole = 'hospital';
+
+    function updateLoginButtonLabel() {
+      const effectiveRole = currentRole === 'hospital' ? currentHospitalSubRole : currentRole;
+      document.getElementById('login-btn-label').textContent = roleLabels[effectiveRole] || 'Sign In';
+    }
+
+    function selectRole(role) {
+      currentRole = role;
+      document.querySelectorAll('.role-tab').forEach(btn => {
+        const active = btn.dataset.role === role;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.className = active
+          ? 'role-tab px-3 py-2 rounded font-label text-label-md bg-primary text-on-primary transition-colors duration-state-change'
+          : 'role-tab px-3 py-2 rounded font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change';
+      });
+      const subroleRow = document.getElementById('hospital-subrole-row');
+      if (role === 'hospital') {
+        subroleRow.classList.remove('hidden');
+        subroleRow.classList.add('flex');
+      } else {
+        subroleRow.classList.add('hidden');
+        subroleRow.classList.remove('flex');
+      }
+      updateLoginButtonLabel();
+      document.getElementById('login-alert').classList.add('hidden');
+    }
+
+    function selectHospitalSubRole(subrole) {
+      currentHospitalSubRole = subrole;
+      document.querySelectorAll('.hospital-subrole-btn').forEach(btn => {
+        const active = btn.dataset.subrole === subrole;
+        btn.setAttribute('aria-checked', active ? 'true' : 'false');
+        btn.className = active
+          ? 'hospital-subrole-btn flex items-center justify-center gap-2 px-3 py-2 rounded border border-primary bg-primary-tint text-on-primary-tint font-label text-label-md transition-colors duration-state-change'
+          : 'hospital-subrole-btn flex items-center justify-center gap-2 px-3 py-2 rounded border border-outline-subtle bg-surface-subtle text-on-surface-muted hover:text-on-surface hover:border-outline font-label text-label-md transition-colors duration-state-change';
+      });
+      const noteEl = document.getElementById('hospital-subrole-note');
+      if (noteEl) {
+        if (subrole === 'medical_staff') {
+          noteEl.innerHTML = 'Medical Staff use their own separate email and password created and authorized by their Hospital Coordinator. Public self-registration is disabled for clinical safety.';
+        } else {
+          noteEl.innerHTML = 'Hospital Coordinators manage hospital blood requests and create Medical Staff accounts. New hospital? <a href="/register/hospital" class="text-primary font-label hover:underline">Register Hospital &amp; Coordinator</a>.';
+        }
+      }
+      updateLoginButtonLabel();
+      document.getElementById('login-alert').classList.add('hidden');
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('login-password');
+      const eye = document.getElementById('pwd-eye');
+      if (input.type === 'password') {
+        input.type = 'text';
+        eye.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        eye.textContent = 'visibility';
+      }
+    }
+
+    function showAlert(type, msg) {
+      const box = document.getElementById('login-alert');
+      const icon = document.getElementById('login-alert-icon');
+      const text = document.getElementById('login-alert-text');
+      box.classList.remove('hidden', 'bg-blood-red-tint', 'border-blood-red', 'text-on-blood-red-tint', 'bg-success-tint', 'border-success', 'text-on-success-tint');
+      if (type === 'error') {
+        box.classList.add('bg-blood-red-tint', 'border-blood-red', 'text-on-blood-red-tint');
+        icon.textContent = 'error';
+      } else {
+        box.classList.add('bg-success-tint', 'border-success', 'text-on-success-tint');
+        icon.textContent = 'check_circle';
+      }
+      text.textContent = msg;
+    }
+
+    async function refreshCsrfToken() {
+      try {
+        const res = await fetch('/api/auth/csrf', { credentials: 'same-origin' });
+        if (!res.ok) return '';
+        const d = await res.json();
+        if (d.success && d.csrf_token) {
+          const meta = document.querySelector('meta[name="csrf-token"]');
+          if (meta) meta.setAttribute('content', d.csrf_token);
+          return d.csrf_token;
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) {
+        refreshCsrfToken();
+      }
+    });
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const pwd = document.getElementById('login-password').value;
+      if (!email || !email.includes('@')) {
+        showAlert('error', 'Please enter a valid email address.');
+        return;
+      }
+      if (pwd.length < 6) {
+        showAlert('error', 'Password must be at least 6 characters.');
+        return;
+      }
+      
+      let csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+      const selectedRole = currentRole === 'hospital' ? currentHospitalSubRole : currentRole;
+      try {
+        const doPost = async (tok) => fetch('/api/auth/login', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': tok
+          },
+          body: JSON.stringify({ email: email, password: pwd, selected_role: selectedRole })
+        });
+
+        let response = await doPost(csrfToken);
+        let data = await response.json();
+
+        if (response.status === 403 && data.csrf_expired) {
+          const freshToken = await refreshCsrfToken();
+          if (freshToken) {
+            response = await doPost(freshToken);
+            data = await response.json();
+          }
+        }
+
+        if (response.ok && data.success) {
+          showAlert('success', 'Authenticated as ' + data.role.toUpperCase() + '. Redirecting to dashboard...');
+          setTimeout(() => {
+            window.location.href = data.redirect_url;
+          }, 800);
+        } else {
+          showAlert('error', data.error || 'Authentication failed. Please verify your credentials.');
+        }
+      } catch (err) {
+        showAlert('error', 'Network error occurred while connecting to authentication service.');
+      }
+    }
+
+    function showForgotNotice(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      if (!email) {
+        showAlert('error', 'Please enter your email address first to request a password reset.');
+        return;
+      }
+      showAlert('success', 'Password reset instructions sent to ' + email + ' (simulated).');
+    }
+
+    let currentFaqCategory = 'all';
+    let faqExpanded = false;
+
+    function toggleFaqItem(btn) {
+      const panelId = btn.getAttribute('aria-controls');
+      const panel = document.getElementById(panelId);
+      const chevron = btn.querySelector('.faq-chevron');
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+      if (panel) {
+        panel.classList.toggle('hidden', isExpanded);
+      }
+      if (chevron) {
+        chevron.textContent = isExpanded ? 'expand_more' : 'expand_less';
+      }
+    }
+
+    function updateToggleAllButton() {
+      const btn = document.getElementById('faq-toggle-all-btn');
+      const label = document.getElementById('faq-toggle-all-label');
+      const icon = document.getElementById('faq-toggle-all-icon');
+      if (!btn || !label || !icon) return;
+      btn.setAttribute('aria-expanded', faqExpanded ? 'true' : 'false');
+      label.textContent = faqExpanded ? 'Show Top 8 FAQs' : 'View All FAQs (18)';
+      icon.textContent = faqExpanded ? 'expand_less' : 'expand_more';
+    }
+
+    function toggleAllFaqs() {
+      faqExpanded = !faqExpanded;
+      if (!faqExpanded) {
+        currentFaqCategory = 'all';
+        const searchEl = document.getElementById('faq-search');
+        if (searchEl) searchEl.value = '';
+        document.querySelectorAll('.faq-cat-btn').forEach(btn => {
+          const active = btn.dataset.category === 'all';
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'faq-cat-btn px-3 py-1.5 rounded-full border border-primary bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change'
+            : 'faq-cat-btn px-3 py-1.5 rounded-full border border-outline-subtle bg-surface-subtle text-on-surface-muted hover:text-on-surface hover:border-outline font-label text-label-sm transition-colors duration-state-change';
+        });
+      }
+      updateToggleAllButton();
+      filterFaq();
+    }
+
+    function selectFaqCategory(category) {
+      currentFaqCategory = category;
+      if (category !== 'all' && !faqExpanded) {
+        faqExpanded = true;
+        updateToggleAllButton();
+      }
+      document.querySelectorAll('.faq-cat-btn').forEach(btn => {
+        const active = btn.dataset.category === category;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.className = active
+          ? 'faq-cat-btn px-3 py-1.5 rounded-full border border-primary bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change'
+          : 'faq-cat-btn px-3 py-1.5 rounded-full border border-outline-subtle bg-surface-subtle text-on-surface-muted hover:text-on-surface hover:border-outline font-label text-label-sm transition-colors duration-state-change';
+      });
+      filterFaq();
+    }
+
+    function filterFaq() {
+      const query = (document.getElementById('faq-search').value || '').trim().toLowerCase();
+      const hasActiveFilter = query.length > 0 || currentFaqCategory !== 'all';
+      if (hasActiveFilter && !faqExpanded) {
+        faqExpanded = true;
+        updateToggleAllButton();
+      }
+
+      const items = document.querySelectorAll('#faq-list .faq-item');
+      let visibleCount = 0;
+
+      items.forEach(item => {
+        const isFeatured = item.dataset.featured === 'true';
+        const matchesVisibilityMode = faqExpanded || hasActiveFilter || isFeatured;
+        const matchesCat = currentFaqCategory === 'all' || item.dataset.category === currentFaqCategory;
+        const text = item.textContent.toLowerCase();
+        const matchesQuery = !query || text.includes(query);
+        const show = matchesVisibilityMode && matchesCat && matchesQuery;
+        item.classList.toggle('hidden', !show);
+        if (show) visibleCount += 1;
+      });
+
+      const countEl = document.getElementById('faq-count');
+      if (countEl) {
+        if (!faqExpanded && !hasActiveFilter) {
+          countEl.textContent = 'Showing 8 featured questions (18 total)';
+        } else {
+          countEl.textContent = 'Showing ' + visibleCount + (visibleCount === 1 ? ' question' : ' questions');
+        }
+      }
+      const emptyEl = document.getElementById('faq-empty');
+      if (emptyEl) {
+        emptyEl.classList.toggle('hidden', visibleCount > 0);
+        emptyEl.classList.toggle('flex', visibleCount === 0);
+      }
+    }
+
+    function resetFaqFilters() {
+      document.getElementById('faq-search').value = '';
+      faqExpanded = false;
+      updateToggleAllButton();
+      selectFaqCategory('all');
+    }
+  </script>
+
+
+</body></html>

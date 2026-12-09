@@ -1,0 +1,1567 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Dashboard — BLOODCY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3ca23e5b8859deb5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#17365D',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#EBF1FF',
+        'on-primary-tint': '#103158',
+        'blood-red': '#D62839',
+        'on-blood-red': '#FFFFFF',
+        'blood-red-tint': '#FFEDEB',
+        'on-blood-red-tint': '#92001C',
+        'success': '#219653',
+        'on-success': '#00210D',
+        'success-tint': '#E8F7EE',
+        'on-success-tint': '#005228',
+        'warning': '#F2994A',
+        'on-warning': '#2F1500',
+        'warning-tint': '#FFEDE3',
+        'on-warning-tint': '#6E3900',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-tint': '#EEF0FF',
+        'on-info-tint': '#002A78',
+        'background': '#F5F7FA',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F8FAFC',
+        'on-surface': '#172B4D',
+        'on-surface-muted': '#667085',
+        'outline': '#D0D5DD',
+        'outline-subtle': '#EAECF0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      }
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
+    
+    /* Dark Mode (Black & White Theme) Overrides */
+    html.dark, html.dark body {
+      background-color: #0F172A !important;
+      color: #F8FAFC !important;
+    }
+    html.dark .bg-surface {
+      background-color: #1E293B !important;
+      color: #F8FAFC !important;
+    }
+    html.dark .bg-surface-subtle {
+      background-color: #0F172A !important;
+      color: #CBD5E1 !important;
+    }
+    html.dark .bg-background {
+      background-color: #0F172A !important;
+    }
+    html.dark .text-on-surface {
+      color: #F8FAFC !important;
+    }
+    html.dark .text-on-surface-muted {
+      color: #94A3B8 !important;
+    }
+    html.dark .border-outline-subtle {
+      border-color: #334155 !important;
+    }
+    html.dark .border-outline {
+      border-color: #475569 !important;
+    }
+    html.dark header {
+      background-color: #1E293B !important;
+      border-color: #334155 !important;
+    }
+    html.dark .divide-outline-subtle > :not([hidden]) ~ :not([hidden]) {
+      border-color: #334155 !important;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen flex lg:h-screen lg:overflow-hidden">
+    <div id="drawer-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-primary/40 z-40 hidden lg:hidden"></div>
+
+    <!-- Admin Sidebar -->
+    <aside id="sidebar" class="fixed lg:static top-0 left-0 z-50 w-64 h-screen bg-primary text-on-primary flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+      <div class="p-4 flex flex-col gap-4 flex-1 min-h-0 overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded bg-blood-red text-on-blood-red flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span>
+            </div>
+            <span class="font-headline text-title-lg text-on-primary">BLOODCY</span>
+          </div>
+          <button type="button" onclick="toggleSidebar()" aria-label="Close navigation" class="lg:hidden text-on-primary/80 hover:text-on-primary">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <div class="px-3 py-2 rounded bg-surface/10 flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-primary/80">Role</span>
+          <span class="font-label text-label-sm text-on-primary">Administrator</span>
+        </div>
+
+        <nav aria-label="Administrator navigation" class="flex flex-col gap-0.5">
+          <button type="button" onclick="showTab('dashboard')" id="nav-dashboard" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded bg-surface/15 text-on-primary font-label text-label-md text-left transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" onclick="showTab('verification')" id="nav-verification" class="nav-item w-full flex items-center justify-between px-3 py-2 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md text-left transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+              <span>Verification Queue</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-warning text-on-warning font-label text-label-sm tabular-nums">{{ stats.pending_verifications if stats else 0 }}</span>
+          </button>
+          <button type="button" onclick="showTab('donors')" id="nav-donors" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md text-left transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">people</span>
+            <span>Donor Management</span>
+          </button>
+          <button type="button" onclick="showTab('hospitals')" id="nav-hospitals" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md text-left transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_hospital</span>
+            <span>Hospital Management</span>
+          </button>
+          <button type="button" onclick="showTab('requests')" id="nav-requests" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md text-left transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitor_heart</span>
+            <span>Request Monitoring</span>
+          </button>
+          <button type="button" onclick="showTab('rewards')" id="nav-rewards" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md text-left transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">card_giftcard</span>
+            <span>Reward Management</span>
+          </button>
+          <button type="button" onclick="showTab('backup')" id="nav-backup" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md text-left transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">diversity_3</span>
+            <span>Backup Donor Status</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary/15 shrink-0">
+        <a href="/logout" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0 lg:h-screen lg:min-h-0 lg:overflow-y-auto">
+      <header class="sticky top-0 z-30 bg-surface border-b border-outline-subtle h-16 shrink-0 px-4 sm:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleSidebar()" aria-label="Open navigation" class="lg:hidden w-9 h-9 rounded flex items-center justify-center text-on-surface hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[22px]">menu</span>
+          </button>
+          <h1 id="page-title" class="font-headline text-title-lg text-on-surface">Administrator Dashboard</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          {% include '_notification_bell.html' %}
+          <!-- Dark / Light Mode Switcher -->
+          <button type="button" onclick="toggleTheme()" id="theme-toggle-btn" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-subtle border border-outline-subtle" title="Toggle Dark / Light Mode">
+            <span class="material-symbols-outlined text-[20px]" id="theme-toggle-icon">dark_mode</span>
+          </button>
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-info-tint text-on-info-tint font-label text-label-sm">System Oversight</span>
+          <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">AD</div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- ============================================================== -->
+        <!-- TAB 1: DASHBOARD OVERVIEW -->
+        <!-- ============================================================== -->
+        <div id="tab-dashboard" class="tab-pane flex flex-col gap-6">
+          <!-- System KPIs -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+            <article class="bg-surface rounded-md border border-outline-subtle shadow-sm p-5 flex flex-col justify-between gap-3">
+              <header class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-label text-label-md text-on-surface-muted">Registered Donors</h3>
+                  <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-1">{{ stats.total_donors if stats else 0 }}</p>
+                </div>
+                <div class="w-10 h-10 rounded-md bg-primary-tint text-on-primary-tint flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">people</span>
+                </div>
+              </header>
+              <p class="font-body text-body-sm text-on-surface-muted">{{ stats.medically_confirmed if stats else 0 }} Medically Confirmed</p>
+            </article>
+
+            <article class="bg-surface rounded-md border border-outline-subtle shadow-sm p-5 flex flex-col justify-between gap-3">
+              <header class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-label text-label-md text-on-surface-muted">Partner Hospitals</h3>
+                  <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-1">{{ stats.partner_hospitals if stats else 0 }}</p>
+                </div>
+                <div class="w-10 h-10 rounded-md bg-info-tint text-on-info-tint flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_hospital</span>
+                </div>
+              </header>
+              <p class="font-body text-body-sm text-on-surface-muted">Authorized medical institutions</p>
+            </article>
+
+            <article class="bg-surface rounded-md border border-outline-subtle shadow-sm p-5 flex flex-col justify-between gap-3 cursor-pointer" onclick="showTab('verification')">
+              <header class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-label text-label-md text-on-surface-muted">Verification Queue</h3>
+                  <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-1">{{ stats.pending_verifications if stats else 0 }}</p>
+                </div>
+                <div class="w-10 h-10 rounded-md bg-warning-tint text-on-warning-tint flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+                </div>
+              </header>
+              <p class="font-body text-body-sm text-on-surface-muted">ID checks &amp; pending reviews</p>
+            </article>
+
+            <article class="bg-surface rounded-md border border-outline-subtle shadow-sm p-5 flex flex-col justify-between gap-3 cursor-pointer" onclick="showTab('requests')">
+              <header class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-label text-label-md text-on-surface-muted">Active Escalations</h3>
+                  <p class="font-headline text-headline-lg text-blood-red tabular-nums mt-1">{{ stats.active_escalations if stats else 0 }}</p>
+                </div>
+                <div class="w-10 h-10 rounded-md bg-blood-red-tint text-on-blood-red-tint flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emergency</span>
+                </div>
+              </header>
+              <p class="font-body text-body-sm text-on-surface-muted">Multi-stage emergency pool</p>
+            </article>
+          </section>
+
+          <!-- Verification Queue Section -->
+          <section class="bg-surface rounded-md border border-outline-subtle shadow-sm overflow-hidden">
+            <div class="p-5 border-b border-outline-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">Donor Verification &amp; Medical Confirmation Queue (Objective 6)</h3>
+                <p class="font-body text-body-sm text-on-surface-muted">OTP and ID verification are reviewed by admins; Level 3 medical confirmation is recorded strictly by qualified medical staff.</p>
+              </div>
+            </div>
+            <div id="overview-verification-alert" class="hidden mx-5 mt-4 rounded border px-4 py-3 text-body-sm font-medium" role="alert"></div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-subtle border-b border-outline-subtle">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Donor</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Blood Group</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">OTP</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">ID Document</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Current Badge</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Medical Staff Record</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-subtle" id="verification-table-body">
+                  {% if queue %}
+                    {% for item in queue %}
+                    <tr class="hover:bg-surface-subtle transition-colors duration-150" id="row-donor-{{ item.donor_id }}">
+                      <td class="px-4 py-3.5">
+                        <p class="font-label text-label-md text-on-surface">{{ item.full_name }}</p>
+                        <p class="font-mono text-mono-sm text-on-surface-muted">DNR-{{ item.donor_id }} • {{ item.city }}</p>
+                      </td>
+                      <td class="px-4 py-3.5 font-headline text-title-md text-blood-red">{{ item.blood_group }}</td>
+                      <td class="px-4 py-3.5">
+                        {% if item.otp_verified %}
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-tint text-on-success-tint font-label text-label-sm">Verified</span>
+                        {% else %}
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-label text-label-sm">Pending</span>
+                        {% endif %}
+                      </td>
+                      <td class="px-4 py-3.5 font-body text-body-sm text-on-surface">
+                        {% if item.id_status == 'VERIFIED' %}
+                          <span class="text-success font-medium">{{ item.id_document_type or 'ID' }} (Approved)</span>
+                        {% elif item.id_status == 'PENDING_REVIEW' %}
+                          <span class="text-warning font-medium">{{ item.id_document_type or 'Govt ID' }} #{{ item.id_document_number or '' }} (Pending)</span>
+                        {% elif item.id_status == 'REJECTED' %}
+                          <span class="text-blood-red font-medium">Rejected: {{ item.id_rejection_reason }}</span>
+                        {% else %}
+                          <span class="text-on-surface-muted">Not Submitted</span>
+                        {% endif %}
+                      </td>
+                      <td class="px-4 py-3.5">
+                        {% if item.verification_badge == 'MEDICALLY_CONFIRMED' %}
+                          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-info-tint text-on-info-tint font-label text-label-sm font-semibold">Medically Confirmed</span>
+                        {% elif item.verification_badge == 'VERIFIED' %}
+                          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-tint text-on-success-tint font-label text-label-sm font-semibold">Verified</span>
+                        {% else %}
+                          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-tint text-on-warning-tint font-label text-label-sm font-semibold">Unverified</span>
+                        {% endif %}
+                      </td>
+                      <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted">
+                        {% if item.medically_confirmed_at %}
+                          <span class="text-info font-medium">{{ item.medical_reviewer_name or 'Medical Officer' }}</span>
+                        {% else %}
+                          <span>Awaiting hospital clinical screening</span>
+                        {% endif %}
+                      </td>
+                      <td class="px-4 py-3.5">
+                        {% if item.id_status == 'PENDING_REVIEW' %}
+                          <div class="flex items-center gap-2">
+                            <button type="button" onclick="reviewId({{ item.donor_id }}, 'APPROVE', this)" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm hover:opacity-90">Approve ID</button>
+                            <button type="button" onclick="openRejectIdModal({{ item.donor_id }}, '{{ item.full_name|e }}')" class="px-2.5 py-1.5 rounded bg-blood-red-tint text-on-blood-red-tint font-label text-label-sm hover:opacity-90">Reject</button>
+                          </div>
+                        {% elif item.id_status == 'VERIFIED' %}
+                          <span class="font-label text-label-sm text-on-success-tint font-medium">ID Approved</span>
+                        {% elif item.id_status == 'REJECTED' %}
+                          <span class="font-label text-label-sm text-blood-red font-medium">Rejected</span>
+                        {% else %}
+                          <span class="font-label text-label-sm text-on-surface-muted">Awaiting Submission</span>
+                        {% endif %}
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  {% else %}
+                    <tr>
+                      <td colspan="7" class="px-4 py-6 text-center text-on-surface-muted font-body text-body-md">No donors currently queued for review.</td>
+                    </tr>
+                  {% endif %}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Live Request & Escalation Monitor Overview -->
+          <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <article class="bg-surface rounded-md border border-outline-subtle shadow-sm p-5 flex flex-col gap-4">
+              <h3 class="font-headline text-title-lg text-on-surface">Live Request &amp; Escalation Monitor</h3>
+              <div class="flex flex-col gap-3">
+                {% if requests %}
+                  {% for r in requests[:3] %}
+                  <div class="p-4 rounded border {{ 'border-blood-red/30 bg-blood-red-tint/20' if r.status == 'ESCALATED' else 'border-outline-subtle bg-surface-subtle' }} flex items-center justify-between gap-3">
+                    <div>
+                      <span class="font-mono text-mono-sm text-on-surface-muted">{{ r.request_code }} • {{ r.blood_group }} ({{ r.units_needed }} Units)</span>
+                      <p class="font-label text-label-md text-on-surface mt-0.5">{{ r.hospital_name }}</p>
+                      <p class="font-body text-body-sm {{ 'text-on-blood-red-tint font-medium' if r.status == 'ESCALATED' else 'text-on-surface-muted' }}">
+                        Stage {{ r.current_escalation_stage }} • {{ r.response_count }} response(s) • {{ r.notified_count }} notified
+                      </p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full {{ 'bg-blood-red-tint text-on-blood-red-tint' if r.status == 'ESCALATED' else 'bg-warning-tint text-on-warning-tint' }} font-label text-label-sm shrink-0 font-medium">
+                      {{ r.status }}
+                    </span>
+                  </div>
+                  {% endfor %}
+                {% else %}
+                  <p class="text-on-surface-muted text-body-sm">No active requests logged.</p>
+                {% endif %}
+              </div>
+            </article>
+
+            <article class="bg-surface rounded-md border border-outline-subtle shadow-sm p-5 flex flex-col gap-4">
+              <h3 class="font-headline text-title-lg text-on-surface">Multi-Level Clinical Safeguards Policy</h3>
+              <div class="p-4 rounded border border-outline-subtle bg-surface-subtle flex flex-col gap-2 font-body text-body-sm text-on-surface">
+                <p><strong>1. Level 1 (Unverified):</strong> Initial registration, voluntary declaration signature, and OTP contact verification.</p>
+                <p><strong>2. Level 2 (Verified):</strong> Government ID document reviewed and approved by system administrators.</p>
+                <p><strong>3. Level 3 (Medically Confirmed):</strong> Exclusively recorded by authorized hospital medical personnel following clinical screening.</p>
+                <p class="text-on-surface-muted text-body-xs mt-1"><em>Notice: Software verification verifies identity only. Final clinical suitability is strictly evaluated by medical staff.</em></p>
+              </div>
+            </article>
+          </section>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 2: VERIFICATION MANAGEMENT -->
+        <!-- ============================================================== -->
+        <div id="tab-verification" class="tab-pane hidden flex flex-col gap-6">
+          <section class="bg-surface rounded-md border border-outline-subtle shadow-sm overflow-hidden p-6">
+            <h2 class="font-headline text-headline-md text-on-surface mb-2">Multi-Level Verification Console</h2>
+            <p class="font-body text-body-sm text-on-surface-muted mb-6">Review government ID documents, audit signed voluntary declarations, and inspect verification event logs.</p>
+            <div id="verification-alert" class="hidden mb-4 rounded border px-4 py-3 text-body-sm font-medium" role="alert"></div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-subtle border-b border-outline-subtle">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Donor Info</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Group</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">OTP</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">ID Status</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Badge</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="verification-queue-body" class="divide-y divide-outline-subtle">
+                  {% if queue %}
+                    {% for item in queue %}
+                    <tr class="hover:bg-surface-subtle" id="queue-row-donor-{{ item.donor_id }}">
+                      <td class="px-4 py-3.5">
+                        <p class="font-label text-label-md text-on-surface">{{ item.full_name }}</p>
+                        <p class="font-mono text-mono-sm text-on-surface-muted">{{ item.phone }} • {{ item.city }}</p>
+                      </td>
+                      <td class="px-4 py-3.5 font-headline text-title-md text-blood-red">{{ item.blood_group }}</td>
+                      <td class="px-4 py-3.5">
+                        <span class="inline-flex px-2 py-0.5 rounded-full {{ 'bg-success-tint text-on-success-tint' if item.otp_verified else 'bg-warning-tint text-on-warning-tint' }} text-label-sm">
+                          {{ 'Verified' if item.otp_verified else 'Pending' }}
+                        </span>
+                      </td>
+                      <td class="px-4 py-3.5 text-body-sm">
+                        <span class="font-medium {{ 'text-success' if item.id_status == 'VERIFIED' else ('text-blood-red' if item.id_status == 'REJECTED' else ('text-warning' if item.id_status == 'PENDING_REVIEW' else 'text-on-surface-muted')) }}">
+                          {{ item.id_status }}
+                        </span>
+                        {% if item.id_document_number %}<div class="text-on-surface-muted text-body-xs font-mono">#{{ item.id_document_number }}</div>{% endif %}
+                        {% if item.id_status == 'REJECTED' and item.id_rejection_reason %}
+                          <div class="text-blood-red text-body-xs mt-0.5">Reason: {{ item.id_rejection_reason }}</div>
+                        {% endif %}
+                      </td>
+                      <td class="px-4 py-3.5">
+                        <span class="inline-flex px-2.5 py-1 rounded-full {{ 'bg-info-tint text-on-info-tint' if item.verification_badge == 'MEDICALLY_CONFIRMED' else ('bg-success-tint text-on-success-tint' if item.verification_badge == 'VERIFIED' else 'bg-warning-tint text-on-warning-tint') }} text-label-sm font-semibold">
+                          {{ item.verification_badge or 'UNVERIFIED' }}
+                        </span>
+                      </td>
+                      <td class="px-4 py-3.5">
+                        {% if item.id_status == 'PENDING_REVIEW' %}
+                          <div class="flex items-center gap-2">
+                            <button type="button" onclick="reviewId({{ item.donor_id }}, 'APPROVE', this)" class="px-2.5 py-1 rounded bg-primary text-on-primary text-label-sm hover:opacity-90">Approve ID</button>
+                            <button type="button" onclick="openRejectIdModal({{ item.donor_id }}, '{{ item.full_name|e }}')" class="px-2.5 py-1 rounded bg-blood-red-tint text-on-blood-red-tint text-label-sm hover:opacity-90">Reject</button>
+                          </div>
+                        {% elif item.id_status == 'VERIFIED' %}
+                          <span class="font-label text-label-sm text-on-success-tint font-medium">ID Approved</span>
+                        {% elif item.id_status == 'REJECTED' %}
+                          <span class="font-label text-label-sm text-blood-red font-medium">Rejected (Awaiting Resubmission)</span>
+                        {% else %}
+                          <span class="font-label text-label-sm text-on-surface-muted">Awaiting Submission</span>
+                        {% endif %}
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  {% else %}
+                    <tr>
+                      <td colspan="6" class="px-4 py-6 text-center text-on-surface-muted font-body text-body-md">No donors currently queued for review.</td>
+                    </tr>
+                  {% endif %}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 3: DONOR MANAGEMENT -->
+        <!-- ============================================================== -->
+        <div id="tab-donors" class="tab-pane hidden flex flex-col gap-6">
+          <section class="bg-surface rounded-md border border-outline-subtle shadow-sm overflow-hidden p-6">
+            <h2 class="font-headline text-headline-md text-on-surface mb-2">Registered Donors</h2>
+            <p class="font-body text-body-sm text-on-surface-muted mb-6">Complete list of registered voluntary donors, verification badges, and availability status.</p>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-subtle border-b border-outline-subtle">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Donor Name</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Blood Group</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Contact</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">City</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Verification Badge</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Availability</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-subtle">
+                  {% for d in donors %}
+                  <tr class="hover:bg-surface-subtle">
+                    <td class="px-4 py-3.5">
+                      <p class="font-label text-label-md text-on-surface">{{ d.full_name }}</p>
+                      <p class="font-mono text-mono-sm text-on-surface-muted">{{ d.email }}</p>
+                    </td>
+                    <td class="px-4 py-3.5 font-headline text-title-md text-blood-red">{{ d.blood_group }}</td>
+                    <td class="px-4 py-3.5 font-body text-body-sm">{{ d.phone }}</td>
+                    <td class="px-4 py-3.5 font-body text-body-sm">{{ d.city }}</td>
+                    <td class="px-4 py-3.5">
+                      <span class="inline-flex px-2.5 py-1 rounded-full {{ 'bg-info-tint text-on-info-tint' if d.verification_badge == 'MEDICALLY_CONFIRMED' else ('bg-success-tint text-on-success-tint' if d.verification_badge == 'VERIFIED' else 'bg-warning-tint text-on-warning-tint') }} text-label-sm font-semibold">
+                        {{ d.verification_badge }}
+                      </span>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <span class="inline-flex px-2 py-0.5 rounded-full {{ 'bg-success-tint text-on-success-tint' if d.is_available else 'bg-outline-subtle text-on-surface-muted' }} text-label-sm">
+                        {{ 'Available' if d.is_available else 'Unavailable' }}
+                      </span>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 4: HOSPITAL MANAGEMENT -->
+        <!-- ============================================================== -->
+        <div id="tab-hospitals" class="tab-pane hidden flex flex-col gap-6">
+          <section class="bg-surface rounded-md border border-outline-subtle shadow-sm overflow-hidden p-6">
+            <h2 class="font-headline text-headline-md text-on-surface mb-2">Partner Hospitals &amp; Medical Centers</h2>
+            <p class="font-body text-body-sm text-on-surface-muted mb-6">Verified healthcare facilities authorized to dispatch emergency blood requests.</p>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-subtle border-b border-outline-subtle">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Hospital</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">License #</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Coordinator</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Phone</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">City</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-subtle">
+                  {% for h in hospitals %}
+                  <tr class="hover:bg-surface-subtle">
+                    <td class="px-4 py-3.5">
+                      <p class="font-label text-label-md text-on-surface">{{ h.hospital_name }}</p>
+                      <p class="font-mono text-mono-sm text-on-surface-muted">{{ h.email }}</p>
+                    </td>
+                    <td class="px-4 py-3.5 font-mono text-mono-sm">{{ h.license_number }}</td>
+                    <td class="px-4 py-3.5 font-body text-body-sm">{{ h.contact_person or 'Medical Desk' }}</td>
+                    <td class="px-4 py-3.5 font-body text-body-sm">{{ h.phone }}</td>
+                    <td class="px-4 py-3.5 font-body text-body-sm">{{ h.city or 'Bangalore' }}</td>
+                    <td class="px-4 py-3.5">
+                      <span class="inline-flex px-2 py-0.5 rounded-full {{ 'bg-success-tint text-on-success-tint' if h.is_verified else 'bg-warning-tint text-on-warning-tint' }} text-label-sm font-semibold">
+                        {{ 'Verified' if h.is_verified else 'Pending Review' }}
+                      </span>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 5: REQUEST MONITORING -->
+        <!-- ============================================================== -->
+        <div id="tab-requests" class="tab-pane hidden flex flex-col gap-6">
+          <section class="bg-surface rounded-md border border-outline-subtle shadow-sm overflow-hidden p-6">
+            <h2 class="font-headline text-headline-md text-on-surface mb-2">Emergency Request Monitoring</h2>
+            <p class="font-body text-body-sm text-on-surface-muted mb-6">System-wide overview of active blood requests, escalation stages, and donor response counts.</p>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-subtle border-b border-outline-subtle">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Request Code</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Hospital</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Blood Group</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Units</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Urgency</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Escalation</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-subtle">
+                  {% for r in requests %}
+                  <tr class="hover:bg-surface-subtle">
+                    <td class="px-4 py-3.5 font-mono text-mono-sm font-bold">{{ r.request_code }}</td>
+                    <td class="px-4 py-3.5 font-body text-body-sm font-medium">{{ r.hospital_name }}</td>
+                    <td class="px-4 py-3.5 font-headline text-title-md text-blood-red">{{ r.blood_group }}</td>
+                    <td class="px-4 py-3.5 font-body text-body-sm">{{ r.units_needed }}</td>
+                    <td class="px-4 py-3.5">
+                      <span class="inline-flex px-2 py-0.5 rounded-full {{ 'bg-blood-red-tint text-on-blood-red-tint' if r.urgency_level == 'CRITICAL' else 'bg-warning-tint text-on-warning-tint' }} text-label-sm font-semibold">
+                        {{ r.urgency_level }}
+                      </span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm">Stage {{ r.current_escalation_stage }} ({{ r.notified_count }} notified)</td>
+                    <td class="px-4 py-3.5">
+                      <span class="inline-flex px-2.5 py-1 rounded-full {{ 'bg-blood-red-tint text-on-blood-red-tint font-bold' if r.status == 'ESCALATED' else ('bg-success-tint text-on-success-tint' if r.status == 'FULFILLED' else 'bg-warning-tint text-on-warning-tint') }} text-label-sm">
+                        {{ r.status }}
+                      </span>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 6: REWARD MONITORING & REDEMPTIONS -->
+        <!-- ============================================================== -->
+        <div id="tab-rewards" class="tab-pane hidden flex flex-col gap-6">
+          <!-- Compliance Banner -->
+          <div class="bg-primary/5 border border-primary/20 rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary text-[24px] mt-0.5" aria-hidden="true">policy</span>
+              <div>
+                <h3 class="font-headline text-title-sm text-on-surface">Non-Monetary Donor Benefits & Ethical Safeguards</h3>
+                <p class="font-body text-body-sm text-on-surface-muted">All rewards are strictly non-monetary (goodies, certificates, health coupons). Cash incentives and commercial payments are legally prohibited. Points are awarded solely upon clinical confirmation by authorized medical staff.</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-info-tint text-on-info-tint font-label text-label-xs font-semibold shrink-0">Academic Demonstration</span>
+          </div>
+
+          <!-- Section 1: Redemption Requests Queue -->
+          <section class="bg-surface rounded-md border border-outline-subtle shadow-sm overflow-hidden">
+            <div class="p-5 border-b border-outline-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h2 class="font-headline text-title-md text-on-surface">Donor Redemption Requests</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Review, approve, fulfill, or reject donor benefit redemption claims.</p>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-subtle border-b border-outline-subtle text-on-surface-muted font-label text-label-xs uppercase tracking-wider">
+                    <th class="p-4">ID</th>
+                    <th class="p-4">Donor</th>
+                    <th class="p-4">Reward</th>
+                    <th class="p-4">Category</th>
+                    <th class="p-4">Points</th>
+                    <th class="p-4">Status</th>
+                    <th class="p-4">Redeemed At</th>
+                    <th class="p-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-subtle text-body-sm">
+                  {% if redemptions %}
+                    {% for r in redemptions %}
+                    <tr class="hover:bg-surface-subtle/50 transition-colors">
+                      <td class="p-4 font-mono font-medium text-on-surface">#{{ r.id }}</td>
+                      <td class="p-4">
+                        <div class="font-medium text-on-surface">{{ r.donor_name }}</div>
+                        <div class="text-label-xs text-on-surface-muted">{{ r.redemption_ref or '' }}{% if r.blood_group %} • {{ r.blood_group }}{% endif %}</div>
+                      </td>
+                      <td class="p-4 font-medium text-on-surface">{{ r.reward_name_snapshot }}</td>
+                      <td class="p-4">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded text-label-xs font-medium bg-surface-subtle text-on-surface-muted border border-outline-subtle">
+                          {{ r.category }}
+                        </span>
+                      </td>
+                      <td class="p-4 font-bold text-primary">{{ r.points_deducted }} pts</td>
+                      <td class="p-4">
+                        {% if r.status == 'PENDING' %}
+                          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-xs font-semibold bg-warning-tint text-on-warning-tint">Pending</span>
+                        {% elif r.status == 'APPROVED' %}
+                          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-xs font-semibold bg-info-tint text-on-info-tint">Approved</span>
+                        {% elif r.status == 'FULFILLED' %}
+                          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-xs font-semibold bg-success-tint text-on-success-tint">Fulfilled</span>
+                        {% elif r.status == 'REJECTED' %}
+                          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-xs font-semibold bg-blood-red-tint text-on-blood-red-tint">Rejected (Refunded)</span>
+                        {% elif r.status == 'CANCELLED' %}
+                          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-xs font-semibold bg-surface-subtle text-on-surface-muted">Cancelled (Refunded)</span>
+                        {% else %}
+                          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-xs font-semibold bg-surface-subtle text-on-surface">{{ r.status }}</span>
+                        {% endif %}
+                      </td>
+                      <td class="p-4 text-on-surface-muted text-label-xs">{{ (r.created_at|string)[:16] if r.created_at else '—' }}</td>
+                      <td class="p-4 text-right">
+                        {% if r.status == 'PENDING' %}
+                          <div class="flex items-center justify-end gap-1.5">
+                            <button onclick="processRedemption({{ r.id }}, 'APPROVED')" class="px-2.5 py-1 text-label-xs font-medium rounded bg-info text-on-info hover:opacity-90">Approve</button>
+                            <button onclick="processRedemption({{ r.id }}, 'REJECTED')" class="px-2.5 py-1 text-label-xs font-medium rounded border border-blood-red text-blood-red hover:bg-blood-red-tint">Reject</button>
+                          </div>
+                        {% elif r.status == 'APPROVED' %}
+                          <div class="flex items-center justify-end gap-1.5">
+                            <button onclick="processRedemption({{ r.id }}, 'FULFILLED')" class="px-2.5 py-1 text-label-xs font-medium rounded bg-success text-on-success hover:opacity-90">Mark Fulfilled</button>
+                            <button onclick="processRedemption({{ r.id }}, 'REJECTED')" class="px-2.5 py-1 text-label-xs font-medium rounded border border-outline-subtle text-on-surface-muted hover:bg-surface-subtle">Reject</button>
+                          </div>
+                        {% else %}
+                          <span class="text-on-surface-muted text-label-xs italic">Completed</span>
+                        {% endif %}
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  {% else %}
+                    <tr>
+                      <td colspan="8" class="p-8 text-center text-on-surface-muted">No donor redemptions recorded yet.</td>
+                    </tr>
+                  {% endif %}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section 2: Rewards Catalogue Management -->
+          <section class="bg-surface rounded-md border border-outline-subtle shadow-sm p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+              <div>
+                <h2 class="font-headline text-title-md text-on-surface">Rewards Catalogue Management</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Configure available benefits, point costs, and stock levels.</p>
+              </div>
+              <button onclick="document.getElementById('add-reward-form').classList.toggle('hidden')" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-sm font-medium hover:opacity-95 shadow-sm">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                <span>Add New Reward</span>
+              </button>
+            </div>
+
+            <!-- New Reward Form (Hidden by default) -->
+            <div id="add-reward-form" class="hidden mb-6 p-5 rounded-lg border border-primary/20 bg-surface-subtle">
+              <h3 class="font-headline text-title-sm text-on-surface mb-3">Create New Demonstration Benefit</h3>
+              <form id="createRewardForm" onsubmit="submitNewReward(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-label text-label-xs text-on-surface-muted mb-1">Reward Name *</label>
+                  <input type="text" name="reward_name" required placeholder="e.g. Donor Ceramic Coffee Mug" class="w-full text-body-sm rounded border-outline-subtle bg-surface text-on-surface">
+                </div>
+                <div>
+                  <label class="block font-label text-label-xs text-on-surface-muted mb-1">Category *</label>
+                  <select name="category" required class="w-full text-body-sm rounded border-outline-subtle bg-surface text-on-surface">
+                    <option value="GOODIE">GOODIE (Physical Recognition Merchandise)</option>
+                    <option value="CERTIFICATE">CERTIFICATE (Official Honors & Badges)</option>
+                    <option value="HEALTH_COUPON">HEALTH_COUPON (Wellness & Health Checkups)</option>
+                  </select>
+                </div>
+                <div class="md:col-span-2">
+                  <label class="block font-label text-label-xs text-on-surface-muted mb-1">Description *</label>
+                  <textarea name="description" rows="2" required placeholder="Describe the item and its non-monetary value..." class="w-full text-body-sm rounded border-outline-subtle bg-surface text-on-surface"></textarea>
+                </div>
+                <div>
+                  <label class="block font-label text-label-xs text-on-surface-muted mb-1">Points Required *</label>
+                  <input type="number" name="points_required" min="10" value="100" required class="w-full text-body-sm rounded border-outline-subtle bg-surface text-on-surface">
+                </div>
+                <div>
+                  <label class="block font-label text-label-xs text-on-surface-muted mb-1">Stock Quantity (-1 for unlimited) *</label>
+                  <input type="number" name="stock_quantity" value="25" required class="w-full text-body-sm rounded border-outline-subtle bg-surface text-on-surface">
+                </div>
+                <div class="md:col-span-2 flex justify-end gap-2 mt-2">
+                  <button type="button" onclick="document.getElementById('add-reward-form').classList.add('hidden')" class="px-4 py-2 text-label-sm rounded border border-outline-subtle text-on-surface hover:bg-surface">Cancel</button>
+                  <button type="submit" class="px-4 py-2 text-label-sm font-medium rounded bg-primary text-on-primary hover:opacity-95">Save Reward</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Catalogue Table -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-subtle border-b border-outline-subtle text-on-surface-muted font-label text-label-xs uppercase tracking-wider">
+                    <th class="p-4">Item</th>
+                    <th class="p-4">Category</th>
+                    <th class="p-4">Cost</th>
+                    <th class="p-4">Stock</th>
+                    <th class="p-4">Status</th>
+                    <th class="p-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-subtle text-body-sm">
+                  {% if rewards %}
+                    {% for item in rewards %}
+                    <tr class="hover:bg-surface-subtle/50 transition-colors">
+                      <td class="p-4">
+                        <div class="font-medium text-on-surface">{{ item.reward_name }}</div>
+                        <div class="text-label-xs text-on-surface-muted line-clamp-1">{{ item.description }}</div>
+                      </td>
+                      <td class="p-4">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded text-label-xs font-medium bg-surface-subtle text-on-surface-muted border border-outline-subtle">
+                          {{ item.category }}
+                        </span>
+                      </td>
+                      <td class="p-4 font-bold text-primary">{{ item.points_required }} pts</td>
+                      <td class="p-4 text-on-surface">
+                        {% if item.stock_quantity == -1 %}
+                          <span class="text-success font-medium">Unlimited</span>
+                        {% elif item.stock_quantity > 0 %}
+                          {{ item.stock_quantity }} available
+                        {% else %}
+                          <span class="text-blood-red font-medium">Out of stock</span>
+                        {% endif %}
+                      </td>
+                      <td class="p-4">
+                        {% if item.is_active == 1 %}
+                          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-xs font-semibold bg-success-tint text-on-success-tint">Active</span>
+                        {% else %}
+                          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-xs font-semibold bg-surface-subtle text-on-surface-muted">Inactive</span>
+                        {% endif %}
+                      </td>
+                      <td class="p-4 text-right">
+                        <button onclick="toggleRewardActive({{ item.id }}, {{ 0 if item.is_active == 1 else 1 }})" class="px-2.5 py-1 text-label-xs font-medium rounded border border-outline-subtle hover:bg-surface-subtle text-on-surface">
+                          {{ 'Deactivate' if item.is_active == 1 else 'Activate' }}
+                        </button>
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  {% else %}
+                    <tr>
+                      <td colspan="6" class="p-8 text-center text-on-surface-muted">No catalogue items found.</td>
+                    </tr>
+                  {% endif %}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section 3: Clinical Donation Confirmations Audit -->
+          <section class="bg-surface rounded-md border border-outline-subtle shadow-sm overflow-hidden">
+            <div class="p-5 border-b border-outline-subtle">
+              <h2 class="font-headline text-title-md text-on-surface">Clinical Donation Confirmations (Audit View)</h2>
+              <p class="font-body text-body-sm text-on-surface-muted">Read-only log of donations verified by licensed medical staff. Administrator accounts cannot manually award points.</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-subtle border-b border-outline-subtle text-on-surface-muted font-label text-label-xs uppercase tracking-wider">
+                    <th class="p-4">Conf #</th>
+                    <th class="p-4">Donor</th>
+                    <th class="p-4">Blood Group</th>
+                    <th class="p-4">Emergency Request</th>
+                    <th class="p-4">Hospital</th>
+                    <th class="p-4">Confirmed By</th>
+                    <th class="p-4">Points Awarded</th>
+                    <th class="p-4">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-subtle text-body-sm">
+                  {% if confirmations %}
+                    {% for c in confirmations %}
+                    <tr class="hover:bg-surface-subtle/50 transition-colors">
+                      <td class="p-4 font-mono text-on-surface">#{{ c.id }}</td>
+                      <td class="p-4 font-medium text-on-surface">{{ c.full_name }}</td>
+                      <td class="p-4 font-bold text-blood-red">{{ c.blood_group }}</td>
+                      <td class="p-4 font-mono text-label-xs text-primary">{{ c.request_code }}</td>
+                      <td class="p-4 text-on-surface">{{ c.hospital_name }}</td>
+                      <td class="p-4">
+                        <div class="font-medium text-on-surface">{{ c.doctor_name or 'Medical Staff' }}</div>
+                        <div class="text-label-xs text-on-surface-muted">{{ c.doctor_email }}</div>
+                      </td>
+                      <td class="p-4 font-bold text-success">+{{ c.points_awarded }} pts</td>
+                      <td class="p-4">
+                        {% if c.confirmation_status == 'REVOKED' or c.revoked_at %}
+                          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-xs font-semibold bg-blood-red-tint text-on-blood-red-tint">Revoked</span>
+                        {% else %}
+                          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-xs font-semibold bg-success-tint text-on-success-tint">Confirmed</span>
+                        {% endif %}
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  {% else %}
+                    <tr>
+                      <td colspan="8" class="p-8 text-center text-on-surface-muted">No medical donation confirmations recorded yet.</td>
+                    </tr>
+                  {% endif %}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section 4: Donation Completion Certificates Audit & Revocation -->
+          <section class="bg-surface rounded-md border border-outline-subtle shadow-sm overflow-hidden">
+            <div class="p-5 border-b border-outline-subtle">
+              <h2 class="font-headline text-title-md text-on-surface">Donation Completion Certificates (Audit, Revocation &amp; Restoration)</h2>
+              <p class="font-body text-body-sm text-on-surface-muted">Certificates are issued automatically upon medical staff donation confirmation (1st donation and 10/20/30/40/50 milestones). Administrators may audit, revoke erroneous certificates, or restore erroneously revoked certificates with a mandatory reason.</p>
+            </div>
+            <div id="cert-audit-alert" class="hidden mx-5 mt-4 rounded border px-4 py-3 text-body-sm font-medium" role="alert"></div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-subtle border-b border-outline-subtle text-on-surface-muted font-label text-label-xs uppercase tracking-wider">
+                    <th class="p-4">Certificate ID</th>
+                    <th class="p-4">Donor</th>
+                    <th class="p-4">Type &amp; Milestone</th>
+                    <th class="p-4">Confirmation Ref</th>
+                    <th class="p-4">Issued By</th>
+                    <th class="p-4">Issue Date</th>
+                    <th class="p-4">Status</th>
+                    <th class="p-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="cert-audit-body" class="divide-y divide-outline-subtle text-body-sm">
+                  {% if certificates %}
+                    {% for cert in certificates %}
+                    <tr class="hover:bg-surface-subtle/50 transition-colors">
+                      <td class="p-4 font-mono text-label-xs font-bold text-primary">{{ cert.certificate_id }}</td>
+                      <td class="p-4">
+                        <div class="font-medium text-on-surface">{{ cert.donor_name }}</div>
+                        <div class="text-label-xs text-on-surface-muted font-mono">{{ cert.donor_code }}</div>
+                      </td>
+                      <td class="p-4">
+                        <div class="font-medium text-on-surface">{{ cert.certificate_title }}</div>
+                        {% if cert.milestone_count %}<div class="text-label-xs text-on-surface-muted">{{ cert.milestone_count }} donations</div>{% endif %}
+                      </td>
+                      <td class="p-4 font-mono text-label-xs text-on-surface-muted">{{ cert.confirmation_ref }}</td>
+                      <td class="p-4 text-on-surface">{{ cert.issued_by_name }}</td>
+                      <td class="p-4 font-mono text-label-xs text-on-surface-muted">{{ cert.issue_date }}</td>
+                      <td class="p-4">
+                        {% if cert.status == 'VALID' %}
+                          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-xs font-semibold bg-success-tint text-on-success-tint">VALID</span>
+                        {% else %}
+                          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-xs font-semibold bg-blood-red-tint text-on-blood-red-tint" title="{{ cert.revoke_reason or '' }}">REVOKED</span>
+                          {% if cert.revoke_reason %}
+                            <div class="text-label-xs text-blood-red mt-1 max-w-[180px] truncate" title="{{ cert.revoke_reason }}">Reason: {{ cert.revoke_reason }}</div>
+                          {% endif %}
+                        {% endif %}
+                      </td>
+                      <td class="p-4 text-right">
+                        {% if cert.status == 'VALID' %}
+                          <button type="button" onclick="openRevokeCertModal('{{ cert.certificate_id }}', '{{ cert.donor_name|e }}', '{{ cert.donor_code|e }}')" class="px-2.5 py-1 text-label-xs font-medium rounded border border-blood-red text-blood-red hover:bg-blood-red-tint">Revoke</button>
+                        {% else %}
+                          <button type="button" onclick="openRestoreCertModal('{{ cert.certificate_id }}', '{{ cert.donor_name|e }}', '{{ cert.donor_code|e }}', '{{ (cert.revoke_reason or '')|e }}')" class="px-2.5 py-1 text-label-xs font-medium rounded border border-primary bg-primary text-on-primary hover:opacity-90">Restore Certificate</button>
+                        {% endif %}
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  {% else %}
+                    <tr>
+                      <td colspan="8" class="p-8 text-center text-on-surface-muted">No donation completion certificates issued yet.</td>
+                    </tr>
+                  {% endif %}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 7: BACKUP DONOR MONITORING -->
+        <!-- ============================================================== -->
+        <div id="tab-backup" class="tab-pane hidden flex flex-col gap-6">
+          <section class="bg-surface rounded-md border border-outline-subtle shadow-sm p-6">
+            <h2 class="font-headline text-headline-md text-on-surface mb-2">Backup Donor Monitoring (Objective 7 Preview)</h2>
+            <p class="font-body text-body-sm text-on-surface-muted">Automated standby standby pool activation and simulated blood bank stock sharing will be configured under Objective 7.</p>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Reject Donor ID Modal -->
+  <div id="reject-id-modal" class="hidden fixed inset-0 z-50 bg-primary/50 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="reject-modal-title">
+    <div class="bg-surface rounded-md border border-outline-subtle shadow-lg max-w-md w-full p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 id="reject-modal-title" class="font-headline text-headline-md text-on-surface">Reject Government ID</h3>
+        <button type="button" onclick="closeRejectIdModal()" aria-label="Close modal" class="text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-muted">Provide a clear rejection reason for <strong id="reject-donor-name" class="text-on-surface"></strong>. The donor will see this reason and can submit a corrected document.</p>
+      <form id="reject-id-form" onsubmit="submitRejectId(event)" class="flex flex-col gap-3" novalidate>
+        <input type="hidden" id="reject-donor-id" value="">
+        <label for="reject-reason-input" class="font-label text-label-md text-on-surface">Rejection Reason <span class="text-blood-red">*</span></label>
+        <textarea id="reject-reason-input" rows="3" required placeholder="e.g., Document image is blurry or ID number does not match registration." class="w-full rounded border border-outline bg-surface p-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"></textarea>
+        <p id="reject-reason-error" class="hidden text-blood-red font-body text-body-sm" role="alert"></p>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeRejectIdModal()" class="px-4 py-2 rounded border border-outline bg-surface font-label text-label-md text-on-surface hover:bg-surface-subtle">Cancel</button>
+          <button type="submit" id="confirm-reject-btn" class="px-4 py-2 rounded bg-blood-red text-on-blood-red font-label text-label-md hover:opacity-90">Confirm Rejection</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Revoke Certificate Modal -->
+  <div id="revoke-cert-modal" class="hidden fixed inset-0 z-50 bg-primary/50 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="revoke-cert-modal-title">
+    <div class="bg-surface rounded-md border border-outline-subtle shadow-lg max-w-md w-full p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 id="revoke-cert-modal-title" class="font-headline text-headline-md text-on-surface">Revoke Donation Certificate</h3>
+        <button type="button" onclick="closeRevokeCertModal()" aria-label="Close modal" class="text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="p-3 rounded bg-surface-subtle border border-outline-subtle text-body-sm">
+        <p><span class="text-on-surface-muted">Certificate:</span> <strong id="revoke-cert-id-display" class="font-mono text-primary"></strong></p>
+        <p class="mt-1"><span class="text-on-surface-muted">Donor:</span> <strong id="revoke-cert-donor-display" class="text-on-surface"></strong></p>
+      </div>
+      <form id="revoke-cert-form" onsubmit="submitRevokeCert(event)" class="flex flex-col gap-3" novalidate>
+        <input type="hidden" id="revoke-cert-code" value="">
+        <label for="revoke-cert-reason" class="font-label text-label-md text-on-surface">Revocation Reason <span class="text-blood-red">*</span> <span class="text-body-xs text-on-surface-muted">(min 10 characters)</span></label>
+        <textarea id="revoke-cert-reason" rows="3" required placeholder="Explain why this certificate is being revoked..." class="w-full rounded border border-outline bg-surface p-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"></textarea>
+        <label class="flex items-start gap-2 text-body-sm text-on-surface cursor-pointer">
+          <input type="checkbox" id="revoke-cert-confirm-check" class="mt-0.5 rounded border-outline text-blood-red focus:ring-blood-red">
+          <span>I confirm that this certificate should be marked <strong>REVOKED</strong> and blocked from valid use.</span>
+        </label>
+        <p id="revoke-cert-error" class="hidden text-blood-red font-body text-body-sm" role="alert"></p>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeRevokeCertModal()" class="px-4 py-2 rounded border border-outline bg-surface font-label text-label-md text-on-surface hover:bg-surface-subtle">Cancel</button>
+          <button type="submit" id="confirm-revoke-cert-btn" class="px-4 py-2 rounded bg-blood-red text-on-blood-red font-label text-label-md hover:opacity-90">Confirm Revocation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Restore Certificate Modal -->
+  <div id="restore-cert-modal" class="hidden fixed inset-0 z-50 bg-primary/50 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="restore-cert-modal-title">
+    <div class="bg-surface rounded-md border border-outline-subtle shadow-lg max-w-md w-full p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 id="restore-cert-modal-title" class="font-headline text-headline-md text-on-surface">Restore Donation Certificate</h3>
+        <button type="button" onclick="closeRestoreCertModal()" aria-label="Close modal" class="text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="p-3 rounded bg-surface-subtle border border-outline-subtle text-body-sm">
+        <p><span class="text-on-surface-muted">Certificate:</span> <strong id="restore-cert-id-display" class="font-mono text-primary"></strong></p>
+        <p class="mt-1"><span class="text-on-surface-muted">Donor:</span> <strong id="restore-cert-donor-display" class="text-on-surface"></strong></p>
+        <p id="restore-cert-prev-reason-wrap" class="mt-1 hidden"><span class="text-on-surface-muted">Previous Revocation Reason:</span> <span id="restore-cert-prev-reason" class="text-blood-red font-medium"></span></p>
+      </div>
+      <form id="restore-cert-form" onsubmit="submitRestoreCert(event)" class="flex flex-col gap-3" novalidate>
+        <input type="hidden" id="restore-cert-code" value="">
+        <label for="restore-cert-reason" class="font-label text-label-md text-on-surface">Restoration Reason <span class="text-blood-red">*</span> <span class="text-body-xs text-on-surface-muted">(min 10 characters)</span></label>
+        <textarea id="restore-cert-reason" rows="3" required placeholder="Explain why this certificate is being restored to VALID..." class="w-full rounded border border-outline bg-surface p-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"></textarea>
+        <p id="restore-cert-error" class="hidden text-blood-red font-body text-body-sm" role="alert"></p>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeRestoreCertModal()" class="px-4 py-2 rounded border border-outline bg-surface font-label text-label-md text-on-surface hover:bg-surface-subtle">Cancel</button>
+          <button type="submit" id="confirm-restore-cert-btn" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">Confirm Restoration</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const CSRF_TOKEN = "{{ csrf_token }}";
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('drawer-backdrop').classList.toggle('hidden');
+    }
+
+    // Theme (Dark / Light Mode)
+    function initTheme() {
+      const saved = localStorage.getItem('bloodcy-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+        document.getElementById('theme-toggle-icon').textContent = 'light_mode';
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.getElementById('theme-toggle-icon').textContent = 'dark_mode';
+      }
+    }
+
+    function toggleTheme() {
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('bloodcy-theme', 'light');
+        document.getElementById('theme-toggle-icon').textContent = 'dark_mode';
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('bloodcy-theme', 'dark');
+        document.getElementById('theme-toggle-icon').textContent = 'light_mode';
+      }
+    }
+    initTheme();
+
+    // Tab Navigation
+    function showTab(tabName) {
+      document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.nav-item').forEach(el => {
+        el.classList.remove('bg-surface/15');
+        el.classList.add('text-on-primary/80');
+      });
+
+      const targetPane = document.getElementById('tab-' + tabName);
+      if (targetPane) targetPane.classList.remove('hidden');
+
+      const targetNav = document.getElementById('nav-' + tabName);
+      if (targetNav) {
+        targetNav.classList.add('bg-surface/15');
+        targetNav.classList.remove('text-on-primary/80');
+      }
+
+      const titles = {
+        'dashboard': 'Administrator Dashboard',
+        'verification': 'Multi-Level Donor Verification Console',
+        'donors': 'Donor Management Directory',
+        'hospitals': 'Partner Hospital Directory',
+        'requests': 'Emergency Request Monitoring',
+        'rewards': 'Reward & Recognition Management',
+        'backup': 'Backup Donor Monitoring'
+      };
+      document.getElementById('page-title').textContent = titles[tabName] || 'Administrator Dashboard';
+      
+      // Close mobile drawer if open
+      if (!document.getElementById('sidebar').classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+        toggleSidebar();
+      }
+    }
+
+    // Administrative Review: Verify or Reject ID (in-place refresh, no redirect to Overview)
+    let idReviewInFlight = false;
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showVerificationAlert(type, message) {
+      ['verification-alert', 'overview-verification-alert'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove(
+          'hidden',
+          'bg-success-tint', 'border-success', 'text-on-success-tint',
+          'bg-blood-red-tint', 'border-blood-red', 'text-on-blood-red-tint',
+          'bg-warning-tint', 'border-warning', 'text-on-warning-tint'
+        );
+        if (type === 'error') {
+          el.classList.add('bg-blood-red-tint', 'border-blood-red', 'text-on-blood-red-tint');
+        } else if (type === 'warning') {
+          el.classList.add('bg-warning-tint', 'border-warning', 'text-on-warning-tint');
+        } else {
+          el.classList.add('bg-success-tint', 'border-success', 'text-on-success-tint');
+        }
+        el.textContent = message;
+      });
+    }
+
+    function openRejectIdModal(donorId, donorName) {
+      document.getElementById('reject-donor-id').value = donorId;
+      document.getElementById('reject-donor-name').textContent = donorName || `DNR-${donorId}`;
+      document.getElementById('reject-reason-input').value = '';
+      const errEl = document.getElementById('reject-reason-error');
+      errEl.textContent = '';
+      errEl.classList.add('hidden');
+      const modal = document.getElementById('reject-id-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('reject-reason-input').focus();
+    }
+
+    function closeRejectIdModal() {
+      const modal = document.getElementById('reject-id-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function submitRejectId(e) {
+      e.preventDefault();
+      const donorId = document.getElementById('reject-donor-id').value;
+      const reason = document.getElementById('reject-reason-input').value.trim();
+      const errEl = document.getElementById('reject-reason-error');
+      if (!reason) {
+        errEl.textContent = 'A rejection reason is required.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      const btn = document.getElementById('confirm-reject-btn');
+      const ok = await reviewId(donorId, 'REJECT', btn, reason);
+      if (ok) {
+        closeRejectIdModal();
+      }
+    }
+
+    function renderBadgePill(badge) {
+      const b = badge || 'UNVERIFIED';
+      if (b === 'MEDICALLY_CONFIRMED') {
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-info-tint text-on-info-tint font-label text-label-sm font-semibold">Medically Confirmed</span>';
+      }
+      if (b === 'VERIFIED') {
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-tint text-on-success-tint font-label text-label-sm font-semibold">Verified</span>';
+      }
+      return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-tint text-on-warning-tint font-label text-label-sm font-semibold">Unverified</span>';
+    }
+
+    async function refreshVerificationQueues() {
+      const res = await fetch('/api/admin/verification/queue');
+      if (!res.ok) return;
+      const payload = await res.json();
+      if (!payload.success || !Array.isArray(payload.queue)) return;
+
+      const overviewBody = document.getElementById('verification-table-body');
+      const queueBody = document.getElementById('verification-queue-body');
+
+      if (overviewBody) {
+        if (payload.queue.length === 0) {
+          overviewBody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center text-on-surface-muted font-body text-body-md">No donors currently queued for review.</td></tr>';
+        } else {
+          overviewBody.innerHTML = payload.queue.map(item => {
+            const otpBadge = item.otp_verified
+              ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-tint text-on-success-tint font-label text-label-sm">Verified</span>'
+              : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-label text-label-sm">Pending</span>';
+            let idHtml = '<span class="text-on-surface-muted">Not Submitted</span>';
+            if (item.id_status === 'VERIFIED') {
+              idHtml = `<span class="text-success font-medium">${escapeHtml(item.id_document_type || 'ID')} (Approved)</span>`;
+            } else if (item.id_status === 'PENDING_REVIEW') {
+              idHtml = `<span class="text-warning font-medium">${escapeHtml(item.id_document_type || 'Govt ID')} #${escapeHtml(item.id_document_number || '')} (Pending)</span>`;
+            } else if (item.id_status === 'REJECTED') {
+              idHtml = `<span class="text-blood-red font-medium">Rejected: ${escapeHtml(item.id_rejection_reason || '')}</span>`;
+            }
+            const medHtml = item.medically_confirmed
+              ? `<span class="text-info font-medium">${escapeHtml(item.medical_reviewer_name || 'Medical Officer')}</span>`
+              : '<span>Awaiting hospital clinical screening</span>';
+            let actionHtml = '<span class="font-label text-label-sm text-on-surface-muted">Awaiting Submission</span>';
+            if (item.id_status === 'PENDING_REVIEW') {
+              actionHtml = `<div class="flex items-center gap-2"><button type="button" onclick="reviewId(${item.donor_id}, 'APPROVE', this)" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm hover:opacity-90">Approve ID</button><button type="button" onclick="openRejectIdModal(${item.donor_id}, '${escapeHtml(item.full_name)}')" class="px-2.5 py-1.5 rounded bg-blood-red-tint text-on-blood-red-tint font-label text-label-sm hover:opacity-90">Reject</button></div>`;
+            } else if (item.id_status === 'VERIFIED') {
+              actionHtml = '<span class="font-label text-label-sm text-on-success-tint font-medium">ID Approved</span>';
+            } else if (item.id_status === 'REJECTED') {
+              actionHtml = '<span class="font-label text-label-sm text-blood-red font-medium">Rejected</span>';
+            }
+            return `<tr class="hover:bg-surface-subtle transition-colors duration-150" id="row-donor-${item.donor_id}">
+              <td class="px-4 py-3.5"><p class="font-label text-label-md text-on-surface">${escapeHtml(item.full_name)}</p><p class="font-mono text-mono-sm text-on-surface-muted">DNR-${item.donor_id} • ${escapeHtml(item.city)}</p></td>
+              <td class="px-4 py-3.5 font-headline text-title-md text-blood-red">${escapeHtml(item.blood_group)}</td>
+              <td class="px-4 py-3.5">${otpBadge}</td>
+              <td class="px-4 py-3.5 font-body text-body-sm text-on-surface">${idHtml}</td>
+              <td class="px-4 py-3.5">${renderBadgePill(item.verification_badge || item.badge)}</td>
+              <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted">${medHtml}</td>
+              <td class="px-4 py-3.5">${actionHtml}</td>
+            </tr>`;
+          }).join('');
+        }
+      }
+
+      if (queueBody) {
+        if (payload.queue.length === 0) {
+          queueBody.innerHTML = '<tr><td colspan="6" class="px-4 py-6 text-center text-on-surface-muted font-body text-body-md">No donors currently queued for review.</td></tr>';
+        } else {
+          queueBody.innerHTML = payload.queue.map(item => {
+            const otpBadge = item.otp_verified
+              ? '<span class="inline-flex px-2 py-0.5 rounded-full bg-success-tint text-on-success-tint text-label-sm">Verified</span>'
+              : '<span class="inline-flex px-2 py-0.5 rounded-full bg-warning-tint text-on-warning-tint text-label-sm">Pending</span>';
+            const statusColor = item.id_status === 'VERIFIED' ? 'text-success' : (item.id_status === 'REJECTED' ? 'text-blood-red' : (item.id_status === 'PENDING_REVIEW' ? 'text-warning' : 'text-on-surface-muted'));
+            const docNum = item.id_document_number ? `<div class="text-on-surface-muted text-body-xs font-mono">#${escapeHtml(item.id_document_number)}</div>` : '';
+            const rejReason = (item.id_status === 'REJECTED' && item.id_rejection_reason) ? `<div class="text-blood-red text-body-xs mt-0.5">Reason: ${escapeHtml(item.id_rejection_reason)}</div>` : '';
+            const badgeCls = (item.verification_badge === 'MEDICALLY_CONFIRMED') ? 'bg-info-tint text-on-info-tint' : (item.verification_badge === 'VERIFIED' ? 'bg-success-tint text-on-success-tint' : 'bg-warning-tint text-on-warning-tint');
+            let actionHtml = '<span class="font-label text-label-sm text-on-surface-muted">Awaiting Submission</span>';
+            if (item.id_status === 'PENDING_REVIEW') {
+              actionHtml = `<div class="flex items-center gap-2"><button type="button" onclick="reviewId(${item.donor_id}, 'APPROVE', this)" class="px-2.5 py-1 rounded bg-primary text-on-primary text-label-sm hover:opacity-90">Approve ID</button><button type="button" onclick="openRejectIdModal(${item.donor_id}, '${escapeHtml(item.full_name)}')" class="px-2.5 py-1 rounded bg-blood-red-tint text-on-blood-red-tint text-label-sm hover:opacity-90">Reject</button></div>`;
+            } else if (item.id_status === 'VERIFIED') {
+              actionHtml = '<span class="font-label text-label-sm text-on-success-tint font-medium">ID Approved</span>';
+            } else if (item.id_status === 'REJECTED') {
+              actionHtml = '<span class="font-label text-label-sm text-blood-red font-medium">Rejected (Awaiting Resubmission)</span>';
+            }
+            return `<tr class="hover:bg-surface-subtle" id="queue-row-donor-${item.donor_id}">
+              <td class="px-4 py-3.5"><p class="font-label text-label-md text-on-surface">${escapeHtml(item.full_name)}</p><p class="font-mono text-mono-sm text-on-surface-muted">${escapeHtml(item.phone)} • ${escapeHtml(item.city)}</p></td>
+              <td class="px-4 py-3.5 font-headline text-title-md text-blood-red">${escapeHtml(item.blood_group)}</td>
+              <td class="px-4 py-3.5">${otpBadge}</td>
+              <td class="px-4 py-3.5 text-body-sm"><span class="font-medium ${statusColor}">${escapeHtml(item.id_status)}</span>${docNum}${rejReason}</td>
+              <td class="px-4 py-3.5"><span class="inline-flex px-2.5 py-1 rounded-full ${badgeCls} text-label-sm font-semibold">${escapeHtml(item.verification_badge || 'UNVERIFIED')}</span></td>
+              <td class="px-4 py-3.5">${actionHtml}</td>
+            </tr>`;
+          }).join('');
+        }
+      }
+    }
+
+    async function reviewId(donorId, action, btnEl = null, notesOverride = '') {
+      if (idReviewInFlight) return false;
+      const notes = (notesOverride || '').trim();
+      if (action === 'REJECT' && !notes) {
+        showVerificationAlert('error', 'A rejection reason is required.');
+        return false;
+      }
+
+      idReviewInFlight = true;
+      if (btnEl) btnEl.disabled = true;
+
+      try {
+        const res = await fetch(`/api/admin/verification/id/${donorId}/review`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': CSRF_TOKEN
+          },
+          body: JSON.stringify({ action: action, notes: notes })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          const emailNote = data.email_notification ? ` (${data.email_notification.message})` : '';
+          const alertType = (data.email_notification && data.email_notification.status === 'FAILED') ? 'warning' : 'success';
+          showVerificationAlert(alertType, `${data.message}${emailNote}`);
+          await refreshVerificationQueues();
+          return true;
+        } else {
+          showVerificationAlert('error', data.error || 'Failed to review ID.');
+          return false;
+        }
+      } catch (err) {
+        console.error(err);
+        showVerificationAlert('error', 'Network error while processing verification review.');
+        return false;
+      } finally {
+        idReviewInFlight = false;
+        if (btnEl) btnEl.disabled = false;
+      }
+    }
+
+    // Objective 5: Reward Management JS
+    async function processRedemption(redemptionId, newStatus) {
+      let notes = '';
+      if (newStatus === 'REJECTED') {
+        notes = prompt('Reason for rejecting redemption (points will be refunded to donor):');
+        if (notes === null) return;
+      }
+      try {
+        const res = await fetch(`/api/admin/redemptions/${redemptionId}/process`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': CSRF_TOKEN
+          },
+          body: JSON.stringify({ status: newStatus, notes: notes })
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert(`Success: ${data.message}`);
+          window.location.reload();
+        } else {
+          alert(`Error: ${data.error || 'Failed to process redemption.'}`);
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Network error while processing redemption.');
+      }
+    }
+
+    async function toggleRewardActive(rewardId, newActiveStatus) {
+      try {
+        const res = await fetch(`/api/admin/rewards/${rewardId}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': CSRF_TOKEN
+          },
+          body: JSON.stringify({ is_active: newActiveStatus })
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert(`Success: Reward ${newActiveStatus === 1 ? 'activated' : 'deactivated'}.`);
+          window.location.reload();
+        } else {
+          alert(`Error: ${data.error || 'Failed to update reward status.'}`);
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Network error while updating reward.');
+      }
+    }
+
+    async function submitNewReward(e) {
+      e.preventDefault();
+      const form = e.target;
+      const payload = {
+        reward_name: form.reward_name.value.trim(),
+        category: form.category.value,
+        description: form.description.value.trim(),
+        points_required: parseInt(form.points_required.value, 10),
+        stock_quantity: parseInt(form.stock_quantity.value, 10)
+      };
+
+      try {
+        const res = await fetch('/api/admin/rewards', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': CSRF_TOKEN
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert('Success: New demonstration reward created.');
+          window.location.reload();
+        } else {
+          alert(`Error: ${data.error || 'Failed to create reward.'}`);
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Network error while creating reward.');
+      }
+    }
+
+    let certActionInFlight = false;
+
+    function showCertAuditAlert(type, message) {
+      const el = document.getElementById('cert-audit-alert');
+      if (!el) return;
+      el.classList.remove(
+        'hidden',
+        'bg-success-tint', 'border-success', 'text-on-success-tint',
+        'bg-blood-red-tint', 'border-blood-red', 'text-on-blood-red-tint'
+      );
+      if (type === 'error') {
+        el.classList.add('bg-blood-red-tint', 'border-blood-red', 'text-on-blood-red-tint');
+      } else {
+        el.classList.add('bg-success-tint', 'border-success', 'text-on-success-tint');
+      }
+      el.textContent = message;
+    }
+
+    function openRevokeCertModal(certCode, donorName, donorCode) {
+      document.getElementById('revoke-cert-code').value = certCode;
+      document.getElementById('revoke-cert-id-display').textContent = certCode;
+      document.getElementById('revoke-cert-donor-display').textContent = `${donorName} (${donorCode})`;
+      document.getElementById('revoke-cert-reason').value = '';
+      document.getElementById('revoke-cert-confirm-check').checked = false;
+      const errEl = document.getElementById('revoke-cert-error');
+      errEl.textContent = '';
+      errEl.classList.add('hidden');
+      const modal = document.getElementById('revoke-cert-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('revoke-cert-reason').focus();
+    }
+
+    function closeRevokeCertModal() {
+      const modal = document.getElementById('revoke-cert-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openRestoreCertModal(certCode, donorName, donorCode, prevReason) {
+      document.getElementById('restore-cert-code').value = certCode;
+      document.getElementById('restore-cert-id-display').textContent = certCode;
+      document.getElementById('restore-cert-donor-display').textContent = `${donorName} (${donorCode})`;
+      document.getElementById('restore-cert-reason').value = '';
+      const prevWrap = document.getElementById('restore-cert-prev-reason-wrap');
+      const prevEl = document.getElementById('restore-cert-prev-reason');
+      if (prevReason) {
+        prevEl.textContent = prevReason;
+        prevWrap.classList.remove('hidden');
+      } else {
+        prevWrap.classList.add('hidden');
+      }
+      const errEl = document.getElementById('restore-cert-error');
+      errEl.textContent = '';
+      errEl.classList.add('hidden');
+      const modal = document.getElementById('restore-cert-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('restore-cert-reason').focus();
+    }
+
+    function closeRestoreCertModal() {
+      const modal = document.getElementById('restore-cert-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function refreshCertificateAuditTable() {
+      const res = await fetch('/api/admin/certificates');
+      if (!res.ok) return;
+      const payload = await res.json();
+      if (!payload.success || !Array.isArray(payload.certificates)) return;
+      const tbody = document.getElementById('cert-audit-body');
+      if (!tbody) return;
+      if (payload.certificates.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="p-8 text-center text-on-surface-muted">No donation completion certificates issued yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = payload.certificates.map(cert => {
+        const milestoneSub = cert.milestone_count ? `<div class="text-label-xs text-on-surface-muted">${cert.milestone_count} donations</div>` : '';
+        const statusHtml = cert.status === 'VALID'
+          ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-xs font-semibold bg-success-tint text-on-success-tint">VALID</span>'
+          : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-xs font-semibold bg-blood-red-tint text-on-blood-red-tint" title="${escapeHtml(cert.revoke_reason || '')}">REVOKED</span>` +
+            (cert.revoke_reason ? `<div class="text-label-xs text-blood-red mt-1 max-w-[180px] truncate" title="${escapeHtml(cert.revoke_reason)}">Reason: ${escapeHtml(cert.revoke_reason)}</div>` : '');
+        const actionHtml = cert.status === 'VALID'
+          ? `<button type="button" onclick="openRevokeCertModal('${escapeHtml(cert.certificate_id)}', '${escapeHtml(cert.donor_name)}', '${escapeHtml(cert.donor_code)}')" class="px-2.5 py-1 text-label-xs font-medium rounded border border-blood-red text-blood-red hover:bg-blood-red-tint">Revoke</button>`
+          : `<button type="button" onclick="openRestoreCertModal('${escapeHtml(cert.certificate_id)}', '${escapeHtml(cert.donor_name)}', '${escapeHtml(cert.donor_code)}', '${escapeHtml(cert.revoke_reason || '')}')" class="px-2.5 py-1 text-label-xs font-medium rounded border border-primary bg-primary text-on-primary hover:opacity-90">Restore Certificate</button>`;
+        return `<tr class="hover:bg-surface-subtle/50 transition-colors">
+          <td class="p-4 font-mono text-label-xs font-bold text-primary">${escapeHtml(cert.certificate_id)}</td>
+          <td class="p-4"><div class="font-medium text-on-surface">${escapeHtml(cert.donor_name)}</div><div class="text-label-xs text-on-surface-muted font-mono">${escapeHtml(cert.donor_code)}</div></td>
+          <td class="p-4"><div class="font-medium text-on-surface">${escapeHtml(cert.certificate_title)}</div>${milestoneSub}</td>
+          <td class="p-4 font-mono text-label-xs text-on-surface-muted">${escapeHtml(cert.confirmation_ref)}</td>
+          <td class="p-4 text-on-surface">${escapeHtml(cert.issued_by_name)}</td>
+          <td class="p-4 font-mono text-label-xs text-on-surface-muted">${escapeHtml(cert.issue_date)}</td>
+          <td class="p-4">${statusHtml}</td>
+          <td class="p-4 text-right">${actionHtml}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    async function submitRevokeCert(e) {
+      e.preventDefault();
+      if (certActionInFlight) return;
+      const certCode = document.getElementById('revoke-cert-code').value;
+      const reason = document.getElementById('revoke-cert-reason').value.trim();
+      const confirmed = document.getElementById('revoke-cert-confirm-check').checked;
+      const errEl = document.getElementById('revoke-cert-error');
+
+      if (reason.replace(/\s+/g, '').length < 10) {
+        errEl.textContent = 'Revocation reason must contain at least 10 non-whitespace characters.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!confirmed) {
+        errEl.textContent = 'Please check the final confirmation box before revoking.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      const btn = document.getElementById('confirm-revoke-cert-btn');
+      certActionInFlight = true;
+      btn.disabled = true;
+      try {
+        const res = await fetch(`/api/admin/certificates/${encodeURIComponent(certCode)}/revoke`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': CSRF_TOKEN
+          },
+          body: JSON.stringify({ reason })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          closeRevokeCertModal();
+          showCertAuditAlert('success', data.message);
+          await refreshCertificateAuditTable();
+        } else {
+          errEl.textContent = data.error || 'Failed to revoke certificate.';
+          errEl.classList.remove('hidden');
+        }
+      } catch (err) {
+        console.error(err);
+        errEl.textContent = 'Network error while revoking certificate.';
+        errEl.classList.remove('hidden');
+      } finally {
+        certActionInFlight = false;
+        btn.disabled = false;
+      }
+    }
+
+    async function submitRestoreCert(e) {
+      e.preventDefault();
+      if (certActionInFlight) return;
+      const certCode = document.getElementById('restore-cert-code').value;
+      const reason = document.getElementById('restore-cert-reason').value.trim();
+      const errEl = document.getElementById('restore-cert-error');
+
+      if (reason.replace(/\s+/g, '').length < 10) {
+        errEl.textContent = 'Restoration reason must contain at least 10 non-whitespace characters.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      const btn = document.getElementById('confirm-restore-cert-btn');
+      certActionInFlight = true;
+      btn.disabled = true;
+      try {
+        const res = await fetch(`/api/admin/certificates/${encodeURIComponent(certCode)}/restore`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': CSRF_TOKEN
+          },
+          body: JSON.stringify({ reason })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          closeRestoreCertModal();
+          showCertAuditAlert('success', data.message);
+          await refreshCertificateAuditTable();
+        } else {
+          errEl.textContent = data.error || 'Failed to restore certificate.';
+          errEl.classList.remove('hidden');
+        }
+      } catch (err) {
+        console.error(err);
+        errEl.textContent = 'Network error while restoring certificate.';
+        errEl.classList.remove('hidden');
+      } finally {
+        certActionInFlight = false;
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body></html>

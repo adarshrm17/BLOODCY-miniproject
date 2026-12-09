@@ -1,0 +1,1007 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Dashboard — BLOODCY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3ca23e5b8859deb5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#17365D',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#EBF1FF',
+        'on-primary-tint': '#103158',
+        'blood-red': '#D62839',
+        'on-blood-red': '#FFFFFF',
+        'blood-red-tint': '#FFEDEB',
+        'on-blood-red-tint': '#92001C',
+        'success': '#219653',
+        'on-success': '#00210D',
+        'success-tint': '#E8F7EE',
+        'on-success-tint': '#005228',
+        'warning': '#F2994A',
+        'on-warning': '#2F1500',
+        'warning-tint': '#FFEDE3',
+        'on-warning-tint': '#6E3900',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-tint': '#EEF0FF',
+        'on-info-tint': '#002A78',
+        'background': '#F5F7FA',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F8FAFC',
+        'on-surface': '#172B4D',
+        'on-surface-muted': '#667085',
+        'outline': '#D0D5DD',
+        'outline-subtle': '#EAECF0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen flex lg:h-screen lg:overflow-hidden">
+    <div id="drawer-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-primary/40 z-40 hidden lg:hidden"></div>
+
+    <!-- Hospital Sidebar -->
+    <aside id="sidebar" class="fixed lg:static top-0 left-0 z-50 w-64 h-screen bg-primary text-on-primary flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter shrink-0">
+      <div class="p-5 flex flex-col gap-6 flex-1 min-h-0 overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded bg-blood-red text-on-blood-red flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span>
+            </div>
+            <span class="font-headline text-title-lg text-on-primary">BLOODCY</span>
+          </div>
+          <button type="button" onclick="toggleSidebar()" aria-label="Close navigation" class="lg:hidden text-on-primary/80 hover:text-on-primary">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <div class="px-3 py-2 rounded bg-surface/10 flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-primary/80">Role</span>
+          <span class="font-label text-label-sm text-on-primary">{{ 'Medical Staff' if user_role == 'medical_staff' else 'Hospital Portal' }}</span>
+        </div>
+
+        <nav aria-label="Hospital navigation" class="flex flex-col gap-1">
+          {% if user_role == 'medical_staff' %}
+          <a href="#medical-confirmation" class="flex items-center gap-3 px-3 py-2.5 rounded bg-surface/15 text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medical_services</span>
+            <span>Medical Donation Confirmation</span>
+          </a>
+          <a href="#confirmation-history" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span>Confirmation History</span>
+          </a>
+          {% else %}
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded bg-surface/15 text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="#create-request" onclick="openRequestModal(event)" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_alert</span>
+            <span>Create Blood Request</span>
+          </a>
+          <a href="/hospital/requests" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timeline</span>
+            <span>Request Tracking</span>
+          </a>
+          <a href="#request-history" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span>Request History</span>
+          </a>
+          <a href="/hospital/backup-donors" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">diversity_3</span>
+            <span>Backup Donors</span>
+          </a>
+          <a href="#staff-management" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+            <span>Medical Staff Accounts</span>
+          </a>
+          {% endif %}
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-on-primary/15 shrink-0">
+        <a href="/logout" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0 lg:h-screen lg:min-h-0 lg:overflow-y-auto">
+      <header class="sticky top-0 z-30 bg-surface border-b border-outline-subtle h-16 shrink-0 px-4 sm:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleSidebar()" aria-label="Open navigation" class="lg:hidden w-9 h-9 rounded flex items-center justify-center text-on-surface hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[22px]">menu</span>
+          </button>
+          <h1 class="font-headline text-title-lg text-on-surface">Hospital Dashboard</h1>
+          {% if user_role == 'medical_staff' %}
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-info-tint text-on-info-tint font-label text-label-sm font-semibold">Medical Staff</span>
+          {% endif %}
+        </div>
+
+        <div class="flex items-center gap-3">
+          {% include '_notification_bell.html' %}
+          <div class="hidden sm:block text-right">
+            <p class="font-label text-label-md text-on-surface">{{ hospital.hospital_name if hospital else 'Unassigned Hospital' }}</p>
+            <p class="font-body text-body-sm text-on-surface-muted">{% if user_role == 'medical_staff' %}Authorized Medical Staff{% else %}Coordinator: {{ hospital.contact_person if hospital else 'Dr. Elena Vance' }}{% endif %}</p>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">{{ (hospital.hospital_name[:2] if hospital and hospital.hospital_name else 'MS')|upper }}</div>
+        </div>
+      </header>
+
+      <main id="dashboard" class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        {% if user_role == 'medical_staff' %}
+        <!-- Medical Staff Header Banner -->
+        <section class="bg-surface rounded-md border border-outline-subtle shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="font-headline text-headline-md text-on-surface">{{ hospital.hospital_name if hospital else 'Hospital Assignment Pending' }}</h2>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-info-tint text-on-info-tint font-label text-label-sm font-semibold">
+                <span class="material-symbols-outlined text-[14px]">medical_services</span> Medical Staff Role
+              </span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-muted mt-1">Verify completed voluntary blood donations for your assigned hospital. Confirmations atomically award recognition points and trigger eligible certificates.</p>
+          </div>
+        </section>
+
+        <div id="med-confirm-alert" class="hidden rounded border px-4 py-3 text-body-sm font-medium" role="alert"></div>
+
+        <!-- Medical Donation Confirmation Section -->
+        <section id="medical-confirmation" class="bg-surface rounded-md border border-outline-subtle shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-outline-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-headline text-title-lg text-on-surface">Medical Donation Confirmation</h3>
+              <p class="font-body text-body-sm text-on-surface-muted">Accepted donor responses awaiting clinical completion confirmation at {{ hospital.hospital_name if hospital else 'your hospital' }}.</p>
+            </div>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-tint text-on-warning-tint font-label text-label-sm font-semibold w-fit">{{ pending_confirmations|length }} Pending</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-outline-subtle">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Donor</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Blood Group</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Request Code</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Hospital / Blood Bank</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Accepted Date</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Status</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-subtle">
+                {% if pending_confirmations %}
+                  {% for p in pending_confirmations %}
+                  <tr class="hover:bg-surface-subtle transition-colors">
+                    <td class="px-4 py-3.5">
+                      <p class="font-label text-label-md text-on-surface">{{ p.donor_name }}</p>
+                      <p class="font-mono text-mono-sm text-on-surface-muted">DNR-{{ '%04d'|format(p.donor_id) }}</p>
+                    </td>
+                    <td class="px-4 py-3.5 font-headline text-title-md text-blood-red">{{ p.blood_group }}</td>
+                    <td class="px-4 py-3.5 font-mono text-mono-md text-primary">{{ p.request_code }}</td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-on-surface">{{ p.hospital_name }}{% if p.location_details %} • {{ p.location_details }}{% endif %}</td>
+                    <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-muted">{{ (p.responded_at|string)[:10] if p.responded_at else '—' }}</td>
+                    <td class="px-4 py-3.5">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-label text-label-sm">Pending Confirmation</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right">
+                      <button type="button"
+                        data-donor-id="{{ p.donor_id }}"
+                        data-donor-name="{{ p.donor_name }}"
+                        data-request-id="{{ p.request_id }}"
+                        data-request-code="{{ p.request_code }}"
+                        onclick="openConfirmDonationModal(this)"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm hover:opacity-95">
+                        <span class="material-symbols-outlined text-[16px]">verified</span>
+                        <span>Confirm Completed Donation</span>
+                      </button>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                {% else %}
+                  <tr>
+                    <td colspan="7" class="px-4 py-8 text-center font-body text-body-md text-on-surface-muted">No pending donation confirmations for {{ hospital.hospital_name if hospital else 'your hospital' }}.</td>
+                  </tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Medical Staff Confirmation History -->
+        <section id="confirmation-history" class="bg-surface rounded-md border border-outline-subtle shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-outline-subtle flex items-center justify-between">
+            <div>
+              <h3 class="font-headline text-title-lg text-on-surface">Confirmation History</h3>
+              <p class="font-body text-body-sm text-on-surface-muted">Completed donations confirmed by authorized medical staff at {{ hospital.hospital_name if hospital else 'your hospital' }}.</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-outline-subtle">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Ref</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Donor</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Blood Group</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Request Code</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Donation Date</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Points</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Certificate</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-subtle">
+                {% if confirmation_history %}
+                  {% for ch in confirmation_history %}
+                  <tr class="hover:bg-surface-subtle transition-colors">
+                    <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-muted">{{ ch.confirmation_ref }}</td>
+                    <td class="px-4 py-3.5">
+                      <p class="font-label text-label-md text-on-surface">{{ ch.donor_name }}</p>
+                      <p class="font-mono text-mono-sm text-on-surface-muted">DNR-{{ '%04d'|format(ch.donor_id) }}</p>
+                    </td>
+                    <td class="px-4 py-3.5 font-headline text-title-md text-blood-red">{{ ch.blood_group }}</td>
+                    <td class="px-4 py-3.5 font-mono text-mono-sm text-primary">{{ ch.request_code }}</td>
+                    <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-muted">{{ ch.donation_date }}</td>
+                    <td class="px-4 py-3.5 font-mono text-mono-sm text-success font-bold">+{{ ch.points_awarded }}</td>
+                    <td class="px-4 py-3.5 font-mono text-mono-sm text-primary">{{ ch.certificate_id or '—' }}</td>
+                    <td class="px-4 py-3.5">
+                      {% if ch.confirmation_status == 'CONFIRMED' %}
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-tint text-on-success-tint font-label text-label-sm font-semibold">CONFIRMED</span>
+                      {% else %}
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-blood-red-tint text-on-blood-red-tint font-label text-label-sm font-semibold">REVOKED</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                  {% endfor %}
+                {% else %}
+                  <tr>
+                    <td colspan="8" class="px-4 py-8 text-center font-body text-body-md text-on-surface-muted">No completed donations confirmed yet.</td>
+                  </tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+        {% else %}
+        <!-- Welcome Header + Emergency CTA -->
+        <section class="bg-surface rounded-md border border-outline-subtle shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">{{ hospital.hospital_name if hospital else 'St. Jude Regional Medical Center' }}</h2>
+            <p class="font-body text-body-md text-on-surface-muted mt-1">Coordinate emergency blood requests, monitor live donor responses, and activate backup pools.</p>
+          </div>
+          <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" onclick="openRequestModal()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-blood-red text-on-blood-red font-label text-label-lg hover:opacity-95 transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emergency</span>
+            <span data-design-text-token="label-lg">Create Emergency Request</span>
+          </button>
+        </section>
+
+        <!-- KPI Summary Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+          <article class="bg-surface rounded-md border border-outline-subtle shadow-sm p-5 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between">
+              <div>
+                <h3 class="font-label text-label-md text-on-surface-muted">Total Blood Requests</h3>
+                <p id="kpi-total" class="font-headline text-headline-lg text-on-surface tabular-nums mt-1">{{ stats.total if stats is defined else 42 }}</p>
+              </div>
+              <div class="w-10 h-10 rounded-md bg-primary-tint text-on-primary-tint flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+              </div>
+            </header>
+            <p class="font-body text-body-sm text-on-surface-muted">Across all blood groups this quarter</p>
+          </article>
+
+          <article class="bg-surface rounded-md border border-outline-subtle shadow-sm p-5 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between">
+              <div>
+                <h3 class="font-label text-label-md text-on-surface-muted">Pending Requests</h3>
+                <p id="kpi-pending" class="font-headline text-headline-lg text-on-surface tabular-nums mt-1">{{ stats.pending if stats is defined else 3 }}</p>
+              </div>
+              <div class="w-10 h-10 rounded-md bg-warning-tint text-on-warning-tint flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hourglass_top</span>
+              </div>
+            </header>
+            <p class="font-body text-body-sm text-on-surface-muted">Live requests awaiting fulfillment</p>
+          </article>
+
+          <article class="bg-surface rounded-md border border-outline-subtle shadow-sm p-5 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between">
+              <div>
+                <h3 class="font-label text-label-md text-on-surface-muted">Donor Responses</h3>
+                <p id="kpi-responses" class="font-headline text-headline-lg text-on-surface tabular-nums mt-1">{{ stats.responses if stats is defined else 18 }}</p>
+              </div>
+              <div class="w-10 h-10 rounded-md bg-info-tint text-on-info-tint flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+              </div>
+            </header>
+            <p class="font-body text-body-sm text-on-surface-muted">Logged donor responses</p>
+          </article>
+
+          <article class="bg-surface rounded-md border border-outline-subtle shadow-sm p-5 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between">
+              <div>
+                <h3 class="font-label text-label-md text-on-surface-muted">Confirmed Requests</h3>
+                <p id="kpi-confirmed" class="font-headline text-headline-lg text-on-surface tabular-nums mt-1">{{ stats.confirmed if stats is defined else 36 }}</p>
+              </div>
+              <div class="w-10 h-10 rounded-md bg-success-tint text-on-success-tint flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+              </div>
+            </header>
+            <p class="font-body text-body-sm text-on-surface-muted">Fulfilled emergency requests</p>
+          </article>
+        </section>
+
+        <!-- Recent Blood Requests Table + Donor Response Summary -->
+        <div id="request-history" class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <section class="xl:col-span-8 bg-surface rounded-md border border-outline-subtle shadow-sm overflow-hidden">
+            <div class="p-5 border-b border-outline-subtle flex items-center justify-between gap-4">
+              <h3 class="font-headline text-title-lg text-on-surface">Recent Blood Requests</h3>
+              <span class="font-label text-label-sm text-on-surface-muted">Live Queue</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-subtle border-b border-outline-subtle">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Request ID</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Group</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Units</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Urgency</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Escalation</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Responses</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="hospital-requests-tbody" class="divide-y divide-outline-subtle">
+                  {% if requests is defined and requests %}
+                  {% for r in requests %}
+                  <tr class="hover:bg-surface-subtle transition-colors duration-state-change cursor-pointer" onclick="window.location='{{ url_for('main.request_tracking') }}?id={{ r.id }}'">
+                    <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">{{ r.request_code }}</td>
+                    <td class="px-4 py-3.5 font-headline text-title-md text-blood-red">{{ r.blood_group }}</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-on-surface tabular-nums">{{ r.units_needed }}</td>
+                    <td class="px-4 py-3.5">
+                      {% if r.urgency_level == 'CRITICAL' %}
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blood-red-tint text-on-blood-red-tint font-label text-label-sm">Critical</span>
+                      {% elif r.urgency_level == 'URGENT' %}
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-label text-label-sm">Urgent</span>
+                      {% else %}
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-info-tint text-on-info-tint font-label text-label-sm">Standard</span>
+                      {% endif %}
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full {{ 'bg-blood-red-tint text-on-blood-red-tint' if r.current_escalation_stage > 1 else 'bg-primary-tint text-on-primary-tint' }} font-label text-label-sm">
+                        Stage {{ r.current_escalation_stage }}
+                      </span>
+                      <span class="text-[12px] block text-on-surface-muted mt-0.5">{{ r.donors_notified_count }} notified</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-on-surface tabular-nums">
+                      {% if r.accepted_responses > 0 %}
+                        <strong class="text-success font-semibold">{{ r.accepted_responses }} Accepted</strong>
+                        {% if r.total_responses > r.accepted_responses %}<span class="text-on-surface-muted text-[12px] block">({{ r.total_responses - r.accepted_responses }} declined)</span>{% endif %}
+                      {% else %}
+                        <span class="text-on-surface-muted">0 Accepted</span>
+                      {% endif %}
+                    </td>
+                    <td class="px-4 py-3.5">
+                      {% if r.status in ('FULFILLED', 'CLOSED') %}
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-tint text-on-success-tint font-label text-label-sm font-semibold">Fulfilled</span>
+                      {% elif r.accepted_responses > 0 %}
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-info-tint text-on-info-tint font-label text-label-sm font-semibold">{{ r.accepted_responses }}/{{ r.units_needed }} Accepted</span>
+                      {% elif r.status == 'ESCALATED' %}
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blood-red-tint text-on-blood-red-tint font-label text-label-sm font-semibold">Escalated</span>
+                      {% elif r.status == 'CANCELLED' %}
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-outline-subtle text-on-surface font-label text-label-sm">Cancelled</span>
+                      {% else %}
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-label text-label-sm">Awaiting Responses</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                  {% endfor %}
+                  {% else %}
+                  <tr>
+                    <td colspan="7" class="px-4 py-6 text-center font-body text-body-md text-on-surface-muted">No blood requests yet. Click "Create Emergency Request" to start.</td>
+                  </tr>
+                  {% endif %}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Donor Response Summary -->
+          <section class="xl:col-span-4 bg-surface rounded-md border border-outline-subtle shadow-sm p-5 flex flex-col gap-4">
+            <h3 class="font-headline text-title-lg text-on-surface">Donor Response Summary</h3>
+            <div class="flex flex-col gap-3">
+              <div class="p-3.5 rounded bg-surface-subtle border border-outline-subtle flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-md text-on-surface">Donor Accepted (YES)</span>
+                </div>
+                <span class="font-mono text-mono-md text-success tabular-nums font-bold">{{ stats.total_accepted if stats is defined else 0 }}</span>
+              </div>
+              <div class="p-3.5 rounded bg-surface-subtle border border-outline-subtle flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">hourglass_empty</span>
+                  <span class="font-label text-label-md text-on-surface">Pending Units Needed</span>
+                </div>
+                <span class="font-mono text-mono-md text-warning tabular-nums font-bold">{{ stats.pending_units if stats is defined else 0 }}</span>
+              </div>
+              <div class="p-3.5 rounded bg-surface-subtle border border-outline-subtle flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">forum</span>
+                  <span class="font-label text-label-md text-on-surface">Total Donor Responses</span>
+                </div>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums font-bold">{{ stats.responses if stats is defined else 0 }}</span>
+              </div>
+              <div class="p-3.5 rounded bg-success-tint/40 border border-success/20 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">task_alt</span>
+                  <span class="font-label text-label-md text-on-surface">Fulfilled Requests</span>
+                </div>
+                <span class="font-mono text-mono-md text-success tabular-nums font-bold">{{ stats.confirmed if stats is defined else 0 }}</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Medical Staff Management (Hospital Coordinator Only) -->
+        <section id="staff-management" class="bg-surface rounded-md border border-outline-subtle shadow-sm p-5 flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-outline-subtle pb-4">
+            <div>
+              <h3 class="font-headline text-title-lg text-on-surface">Medical Staff Accounts</h3>
+              <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Create and manage separate login accounts for your hospital's clinical medical staff. Staff created here are automatically authorized for your hospital.</p>
+            </div>
+            <button type="button" onclick="openCreateStaffModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95 shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+              <span>Create Medical Staff</span>
+            </button>
+          </div>
+
+          <div id="staff-alert" class="hidden rounded border px-4 py-3 text-body-sm font-medium" role="alert"></div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-subtle bg-surface-subtle">
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Name</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Email</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Designation &amp; Dept</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Account Status</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Association</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Created</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-muted uppercase tracking-wider text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="hospital-staff-tbody" class="divide-y divide-outline-subtle">
+                <tr>
+                  <td colspan="7" class="px-4 py-6 text-center font-body text-body-md text-on-surface-muted">Loading medical staff accounts...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        {% endif %}
+      </main>
+    </div>
+  </div>
+
+  {% if user_role == 'medical_staff' %}
+  <!-- Confirm Completed Donation Modal (Medical Staff Only) -->
+  <div id="confirm-donation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-primary/50 p-4" role="dialog" aria-modal="true" aria-labelledby="conf-modal-title">
+    <div class="bg-surface rounded-md border border-outline-subtle shadow-xl max-w-lg w-full p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <h3 id="conf-modal-title" class="font-headline text-headline-md text-on-surface">Confirm Completed Donation</h3>
+        <button type="button" onclick="closeConfirmDonationModal()" aria-label="Close modal" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <p class="font-body text-body-sm text-on-surface-muted">
+        Confirming donation for <strong id="conf-donor-label" class="text-on-surface"></strong> on request <strong id="conf-req-label" class="font-mono text-primary"></strong>.
+      </p>
+
+      <form onsubmit="submitDonationConfirmation(event)" class="flex flex-col gap-4">
+        <input type="hidden" id="conf-donor-id">
+        <input type="hidden" id="conf-request-id">
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Attending Medical Officer Name *</span>
+          <input id="conf-doctor-name" type="text" value="Dr. S. Kapoor (MD)" required class="rounded border border-outline bg-surface px-3.5 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Donation Date *</span>
+            <input id="conf-donation-date" type="date" required class="rounded border border-outline bg-surface px-3.5 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Units Donated *</span>
+            <input id="conf-units" type="number" min="1" max="5" value="1" required class="rounded border border-outline bg-surface px-3.5 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Clinical Notes</span>
+          <textarea id="conf-notes" rows="2" placeholder="Optional clinical completion notes..." class="rounded border border-outline bg-surface px-3.5 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20"></textarea>
+        </label>
+
+        <div id="conf-modal-error" class="hidden rounded border border-blood-red bg-blood-red-tint text-on-blood-red-tint px-3 py-2 text-body-sm"></div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="closeConfirmDonationModal()" class="px-4 py-2 rounded border border-outline bg-surface font-label text-label-md text-on-surface hover:bg-surface-subtle">Cancel</button>
+          <button type="submit" id="conf-submit-btn" class="inline-flex items-center gap-2 px-5 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95">
+            <span class="material-symbols-outlined text-[18px]">verified</span>
+            <span>Confirm Completed Donation</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  {% else %}
+  <!-- Create Emergency Blood Request Modal -->
+  <div id="request-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-primary/50 p-4" role="dialog" aria-modal="true" aria-labelledby="req-modal-title">
+    <div class="bg-surface rounded-md border border-outline-subtle shadow-xl max-w-lg w-full p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <h3 id="req-modal-title" class="font-headline text-headline-md text-on-surface">Create Emergency Blood Request</h3>
+        <button type="button" onclick="closeRequestModal()" aria-label="Close modal" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <form onsubmit="submitBloodRequest(event)" class="flex flex-col gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Blood Group</span>
+            <select id="req-blood-group" class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <option value="O-">O-</option>
+              <option value="O+">O+</option>
+              <option value="A-">A-</option>
+              <option value="A+">A+</option>
+              <option value="B-">B-</option>
+              <option value="B+">B+</option>
+              <option value="AB-">AB-</option>
+              <option value="AB+">AB+</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Units Required</span>
+            <input id="req-units" type="number" min="1" max="10" value="2" required class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </label>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Urgency Level</span>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex items-center gap-2 p-3 rounded border border-blood-red bg-blood-red-tint/30 cursor-pointer">
+              <input type="radio" name="urgency" value="Critical" checked class="text-blood-red focus:ring-blood-red">
+              <span class="font-label text-label-md text-on-blood-red-tint">Critical (Immediate)</span>
+            </label>
+            <label class="flex items-center gap-2 p-3 rounded border border-outline bg-surface cursor-pointer">
+              <input type="radio" name="urgency" value="Urgent" class="text-primary focus:ring-primary">
+              <span class="font-label text-label-md text-on-surface">Urgent (Within 2 hrs)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="closeRequestModal()" class="px-4 py-2.5 rounded border border-outline bg-surface font-label text-label-md text-on-surface hover:bg-surface-subtle">Cancel</button>
+          <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-blood-red text-on-blood-red font-label text-label-lg hover:opacity-95">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            <span>Dispatch Emergency Request</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('drawer-backdrop').classList.toggle('hidden');
+    }
+
+    function openConfirmDonationModal(btn) {
+      const m = document.getElementById('confirm-donation-modal');
+      if (!m) return;
+      document.getElementById('conf-donor-id').value = btn.dataset.donorId;
+      document.getElementById('conf-request-id').value = btn.dataset.requestId;
+      document.getElementById('conf-donor-label').textContent = btn.dataset.donorName;
+      document.getElementById('conf-req-label').textContent = btn.dataset.requestCode;
+      document.getElementById('conf-donation-date').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('conf-modal-error').classList.add('hidden');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeConfirmDonationModal() {
+      const m = document.getElementById('confirm-donation-modal');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    async function submitDonationConfirmation(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('conf-modal-error');
+      const submitBtn = document.getElementById('conf-submit-btn');
+      errBox.classList.add('hidden');
+      submitBtn.disabled = true;
+
+      const payload = {
+        donor_id: parseInt(document.getElementById('conf-donor-id').value, 10),
+        request_id: parseInt(document.getElementById('conf-request-id').value, 10),
+        doctor_name: document.getElementById('conf-doctor-name').value.trim(),
+        donation_date: document.getElementById('conf-donation-date').value,
+        units_donated: parseInt(document.getElementById('conf-units').value, 10),
+        notes: document.getElementById('conf-notes').value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/medical/donations/confirm', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          closeConfirmDonationModal();
+          const alertBox = document.getElementById('med-confirm-alert');
+          const certNote = data.certificate && data.certificate.message ? ' ' + data.certificate.message : '';
+          alertBox.className = 'rounded border border-success bg-success-tint text-on-success-tint px-4 py-3 text-body-sm font-medium';
+          alertBox.textContent = data.message + certNote;
+          alertBox.classList.remove('hidden');
+          setTimeout(() => window.location.reload(), 1200);
+        } else {
+          errBox.textContent = data.error || 'Failed to confirm donation.';
+          errBox.classList.remove('hidden');
+          submitBtn.disabled = false;
+        }
+      } catch (err) {
+        console.error(err);
+        errBox.textContent = 'Network error while confirming donation.';
+        errBox.classList.remove('hidden');
+        submitBtn.disabled = false;
+      }
+    }
+    function openRequestModal(e) {
+      if (e) e.preventDefault();
+      const m = document.getElementById('request-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeRequestModal() {
+      const m = document.getElementById('request-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function submitBloodRequest(e) {
+      e.preventDefault();
+      const group = document.getElementById('req-blood-group').value;
+      const units = document.getElementById('req-units').value;
+      const urgency = document.querySelector('input[name="urgency"]:checked').value.toUpperCase();
+
+      fetch('/api/hospital/requests', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}' },
+        body: JSON.stringify({ blood_group: group, units_needed: parseInt(units), urgency_level: urgency })
+      })
+      .then(resp => resp.json())
+      .then(data => {
+        if (data.success) {
+          // Reload the page to show the new request from the database
+          window.location.reload();
+        } else {
+          alert(data.error || 'Failed to create request');
+        }
+      })
+      .catch(err => {
+        console.error('Request creation failed:', err);
+        alert('Network error. Please try again.');
+      });
+    }
+
+    let hospitalStaffCache = [];
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    }
+
+    async function loadHospitalStaff() {
+      const tbody = document.getElementById('hospital-staff-tbody');
+      if (!tbody) return;
+      try {
+        const res = await fetch('/api/hospital/staff', { credentials: 'same-origin' });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center text-body-sm text-on-blood-red-tint">' + escapeHtml(data.error || 'Failed to load medical staff.') + '</td></tr>';
+          return;
+        }
+        hospitalStaffCache = data.staff || [];
+        if (hospitalStaffCache.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center font-body text-body-md text-on-surface-muted">No medical staff accounts created yet. Click "Create Medical Staff" to onboard clinical staff.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = hospitalStaffCache.map(s => {
+          const activeBadge = s.is_active
+            ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-tint text-on-success-tint font-label text-label-sm font-semibold">ACTIVE</span>'
+            : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-blood-red-tint text-on-blood-red-tint font-label text-label-sm font-semibold">INACTIVE</span>';
+          const assocBadge = s.association_status === 'APPROVED'
+            ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-info-tint text-on-info-tint font-label text-label-sm font-semibold">APPROVED</span>'
+            : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-label text-label-sm font-semibold">' + escapeHtml(s.association_status) + '</span>';
+          const toggleLabel = s.is_active ? 'Deactivate' : 'Activate';
+          const toggleCls = s.is_active ? 'border-blood-red text-on-blood-red-tint hover:bg-blood-red-tint' : 'border-success text-on-success-tint hover:bg-success-tint';
+          return '<tr class="hover:bg-surface-subtle transition-colors">' +
+            '<td class="px-4 py-3.5 font-label text-label-md text-on-surface">' + escapeHtml(s.full_name) + (s.registration_number ? '<div class="font-body text-body-sm text-on-surface-muted">Reg: ' + escapeHtml(s.registration_number) + '</div>' : '') + '</td>' +
+            '<td class="px-4 py-3.5 font-body text-body-sm text-on-surface">' + escapeHtml(s.email) + '</td>' +
+            '<td class="px-4 py-3.5 font-body text-body-sm text-on-surface">' + escapeHtml(s.designation) + '<div class="text-on-surface-muted">' + escapeHtml(s.department) + '</div></td>' +
+            '<td class="px-4 py-3.5">' + activeBadge + '</td>' +
+            '<td class="px-4 py-3.5">' + assocBadge + '</td>' +
+            '<td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted">' + escapeHtml((s.created_at || '').slice(0, 10)) + '</td>' +
+            '<td class="px-4 py-3.5 text-right space-x-2 whitespace-nowrap">' +
+              '<button type="button" onclick="openEditStaffModal(' + s.user_id + ')" class="px-2.5 py-1 rounded border border-outline bg-surface font-label text-label-sm text-on-surface hover:bg-surface-subtle">Edit</button>' +
+              '<button type="button" onclick="toggleStaffStatus(' + s.user_id + ', ' + (!s.is_active) + ')" class="px-2.5 py-1 rounded border font-label text-label-sm ' + toggleCls + '">' + toggleLabel + '</button>' +
+            '</td></tr>';
+        }).join('');
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center text-body-sm text-on-blood-red-tint">Network error loading medical staff accounts.</td></tr>';
+      }
+    }
+
+    function openCreateStaffModal() {
+      const m = document.getElementById('staff-modal');
+      if (!m) return;
+      document.getElementById('staff-modal-title').textContent = 'Create Medical Staff Account';
+      document.getElementById('staff-user-id').value = '';
+      document.getElementById('staff-full-name').value = '';
+      document.getElementById('staff-email').value = '';
+      document.getElementById('staff-email').disabled = false;
+      document.getElementById('staff-phone').value = '';
+      document.getElementById('staff-designation').value = '';
+      document.getElementById('staff-reg-no').value = '';
+      document.getElementById('staff-department').value = 'Blood Bank & Transfusion Medicine';
+      document.getElementById('staff-password').value = '';
+      document.getElementById('staff-password-wrap').classList.remove('hidden');
+      document.getElementById('staff-decl-wrap').classList.remove('hidden');
+      document.getElementById('staff-decl').checked = false;
+      document.getElementById('staff-modal-error').classList.add('hidden');
+      document.getElementById('staff-submit-btn').disabled = false;
+      document.getElementById('staff-submit-btn').textContent = 'Create & Authorize Staff';
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function openEditStaffModal(userId) {
+      const s = hospitalStaffCache.find(x => x.user_id === userId);
+      const m = document.getElementById('staff-modal');
+      if (!s || !m) return;
+      document.getElementById('staff-modal-title').textContent = 'Edit Medical Staff Details';
+      document.getElementById('staff-user-id').value = String(s.user_id);
+      document.getElementById('staff-full-name').value = s.full_name || '';
+      document.getElementById('staff-email').value = s.email || '';
+      document.getElementById('staff-email').disabled = true;
+      document.getElementById('staff-phone').value = s.phone || '';
+      document.getElementById('staff-designation').value = s.designation || '';
+      document.getElementById('staff-reg-no').value = s.registration_number || '';
+      document.getElementById('staff-department').value = s.department || '';
+      document.getElementById('staff-password-wrap').classList.add('hidden');
+      document.getElementById('staff-decl-wrap').classList.add('hidden');
+      document.getElementById('staff-modal-error').classList.add('hidden');
+      document.getElementById('staff-submit-btn').disabled = false;
+      document.getElementById('staff-submit-btn').textContent = 'Save Changes';
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeStaffModal() {
+      const m = document.getElementById('staff-modal');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function showStaffAlert(isSuccess, msg) {
+      const box = document.getElementById('staff-alert');
+      if (!box) return;
+      box.className = isSuccess
+        ? 'rounded border border-success bg-success-tint text-on-success-tint px-4 py-3 text-body-sm font-medium'
+        : 'rounded border border-blood-red bg-blood-red-tint text-on-blood-red-tint px-4 py-3 text-body-sm font-medium';
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    async function submitStaffForm(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('staff-modal-error');
+      const submitBtn = document.getElementById('staff-submit-btn');
+      errBox.classList.add('hidden');
+      submitBtn.disabled = true;
+
+      const userId = document.getElementById('staff-user-id').value.trim();
+      const isEdit = Boolean(userId);
+      const payload = {
+        full_name: document.getElementById('staff-full-name').value.trim(),
+        phone: document.getElementById('staff-phone').value.trim(),
+        designation: document.getElementById('staff-designation').value.trim(),
+        registration_number: document.getElementById('staff-reg-no').value.trim(),
+        department: document.getElementById('staff-department').value.trim()
+      };
+      if (!isEdit) {
+        payload.email = document.getElementById('staff-email').value.trim();
+        payload.password = document.getElementById('staff-password').value;
+        payload.declaration = document.getElementById('staff-decl').checked;
+      }
+
+      try {
+        const res = await fetch(isEdit ? '/api/hospital/staff/' + userId : '/api/hospital/staff', {
+          method: isEdit ? 'PATCH' : 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          closeStaffModal();
+          showStaffAlert(true, data.message || 'Medical staff saved.');
+          await loadHospitalStaff();
+        } else {
+          errBox.textContent = data.error || 'Failed to save medical staff account.';
+          errBox.classList.remove('hidden');
+          submitBtn.disabled = false;
+        }
+      } catch (err) {
+        errBox.textContent = 'Network error while saving medical staff account.';
+        errBox.classList.remove('hidden');
+        submitBtn.disabled = false;
+      }
+    }
+
+    async function toggleStaffStatus(userId, activate) {
+      const actionText = activate ? 'activate' : 'deactivate';
+      if (!window.confirm('Are you sure you want to ' + actionText + ' this medical staff account?')) return;
+      try {
+        const res = await fetch('/api/hospital/staff/' + userId + '/status', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}' },
+          body: JSON.stringify({ is_active: activate })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showStaffAlert(true, data.message);
+          await loadHospitalStaff();
+        } else {
+          showStaffAlert(false, data.error || 'Failed to update staff status.');
+        }
+      } catch (err) {
+        showStaffAlert(false, 'Network error while updating staff status.');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadHospitalStaff);
+  </script>
+
+  <!-- Create / Edit Medical Staff Modal -->
+  <div id="staff-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/50 p-4" role="dialog" aria-modal="true" aria-labelledby="staff-modal-title">
+    <div class="bg-surface rounded-md border border-outline-subtle shadow-lg max-w-lg w-full p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-outline-subtle pb-3">
+        <h3 id="staff-modal-title" class="font-headline text-title-lg text-on-surface">Create Medical Staff Account</h3>
+        <button type="button" onclick="closeStaffModal()" aria-label="Close modal" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div id="staff-modal-error" class="hidden rounded border border-blood-red bg-blood-red-tint text-on-blood-red-tint px-3 py-2 text-body-sm" role="alert"></div>
+      <form onsubmit="submitStaffForm(event)" class="flex flex-col gap-3.5">
+        <input type="hidden" id="staff-user-id">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Full Name</span>
+          <input id="staff-full-name" type="text" required placeholder="Dr. Ananya Rao" class="rounded border border-outline bg-surface px-3 py-2 text-body-md">
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Work Email</span>
+            <input id="staff-email" type="email" required placeholder="dr.rao@hospital.org" class="rounded border border-outline bg-surface px-3 py-2 text-body-md disabled:bg-surface-subtle">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Phone</span>
+            <input id="staff-phone" type="tel" placeholder="+91 98765 43210" class="rounded border border-outline bg-surface px-3 py-2 text-body-md">
+          </label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Clinical Designation</span>
+            <input id="staff-designation" type="text" required placeholder="Medical Officer / Hematologist" class="rounded border border-outline bg-surface px-3 py-2 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Medical Reg. Number</span>
+            <input id="staff-reg-no" type="text" placeholder="KMC-90412 (optional)" class="rounded border border-outline bg-surface px-3 py-2 text-body-md">
+          </label>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Department</span>
+          <input id="staff-department" type="text" placeholder="Blood Bank & Transfusion Medicine" class="rounded border border-outline bg-surface px-3 py-2 text-body-md">
+        </label>
+        <div id="staff-password-wrap" class="flex flex-col gap-1">
+          <label for="staff-password" class="font-label text-label-md text-on-surface">Temporary Password</label>
+          <input id="staff-password" type="password" placeholder="Minimum 8 characters" class="rounded border border-outline bg-surface px-3 py-2 text-body-md">
+        </div>
+        <label id="staff-decl-wrap" class="flex items-start gap-2.5 bg-surface-subtle border border-outline-subtle rounded p-3 cursor-pointer">
+          <input id="staff-decl" type="checkbox" class="mt-1 rounded border-outline text-primary">
+          <span class="font-body text-body-sm text-on-surface-muted">I authorize this medical staff member to perform Level 3 clinical verification and donation confirmations strictly for {{ hospital.hospital_name if hospital else 'this hospital' }}.</span>
+        </label>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeStaffModal()" class="px-4 py-2 rounded border border-outline bg-surface font-label text-label-md text-on-surface hover:bg-surface-subtle">Cancel</button>
+          <button id="staff-submit-btn" type="submit" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95">Create &amp; Authorize Staff</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+</body></html>

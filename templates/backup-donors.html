@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Backup Donors — BLOODCY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3ca23e5b8859deb5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#17365D',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#EBF1FF',
+        'on-primary-tint': '#103158',
+        'blood-red': '#D62839',
+        'on-blood-red': '#FFFFFF',
+        'blood-red-tint': '#FFEDEB',
+        'on-blood-red-tint': '#92001C',
+        'success': '#219653',
+        'on-success': '#00210D',
+        'success-tint': '#E8F7EE',
+        'on-success-tint': '#005228',
+        'warning': '#F2994A',
+        'on-warning': '#2F1500',
+        'warning-tint': '#FFEDE3',
+        'on-warning-tint': '#6E3900',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-tint': '#EEF0FF',
+        'on-info-tint': '#002A78',
+        'background': '#F5F7FA',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F8FAFC',
+        'on-surface': '#172B4D',
+        'on-surface-muted': '#667085',
+        'outline': '#D0D5DD',
+        'outline-subtle': '#EAECF0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <div id="drawer-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-primary/40 z-40 hidden lg:hidden"></div>
+
+    <!-- Hospital Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 w-64 min-h-screen bg-primary text-on-primary flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter shrink-0">
+      <div class="p-5 flex flex-col gap-6">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded bg-blood-red text-on-blood-red flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span>
+            </div>
+            <span class="font-headline text-title-lg text-on-primary">BLOODCY</span>
+          </div>
+          <button type="button" onclick="toggleSidebar()" aria-label="Close navigation" class="lg:hidden text-on-primary/80 hover:text-on-primary">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <div class="px-3 py-2 rounded bg-surface/10 flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-primary/80">Role</span>
+          <span class="font-label text-label-sm text-on-primary">Hospital Portal</span>
+        </div>
+
+        <nav aria-label="Hospital navigation" class="flex flex-col gap-1">
+          <a href="/hospital/dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="/hospital/dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_alert</span>
+            <span>Create Blood Request</span>
+          </a>
+          <a href="/hospital/requests" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timeline</span>
+            <span>Request Tracking</span>
+          </a>
+          <a href="/hospital/dashboard#request-history" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span>Request History</span>
+          </a>
+          <a href="/hospital/backup-donors" class="flex items-center gap-3 px-3 py-2.5 rounded bg-surface/15 text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">diversity_3</span>
+            <span>Backup Donors</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-on-primary/15">
+        <a href="/logout" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 bg-surface border-b border-outline-subtle h-16 px-4 sm:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleSidebar()" aria-label="Open navigation" class="lg:hidden w-9 h-9 rounded flex items-center justify-center text-on-surface hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[22px]">menu</span>
+          </button>
+          <h1 class="font-headline text-title-lg text-on-surface">Backup Donor Mechanism (Objective 7)</h1>
+        </div>
+        <span class="font-mono text-mono-md text-on-surface tabular-nums">
+          {% if current_req %}{{ current_req.request_code }} • {{ current_req.blood_group }}{% else %}Emergency Standby Pool{% endif %}
+        </span>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <!-- Primary Donor & Medical Ineligibility Card -->
+        {% if activations and activations|length > 0 %}
+          {% set act = activations[0] %}
+          <section class="bg-surface rounded-md border border-blood-red/30 shadow-sm p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-mono-sm text-on-surface-muted">Primary Donor: {{ act.donor_name }} ({{ act.donor_blood_group }})</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-blood-red-tint text-on-blood-red-tint font-label text-label-sm font-semibold">Medically Ineligible on Arrival (Staff Recorded)</span>
+              </div>
+              <h2 class="font-headline text-title-lg text-on-surface">Deferred: {{ act.reason_category|replace('_', ' ')|title }}</h2>
+              <p class="font-body text-body-sm text-on-surface-muted">
+                {{ act.notes or 'Recorded during screening by authorized hospital medical staff.' }} • Activated at {{ act.activated_at }}.
+              </p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full bg-success-tint text-on-success-tint font-label text-label-sm font-semibold self-start sm:self-center shrink-0 flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]">check_circle</span> Backup Protocol Active
+            </span>
+          </section>
+        {% else %}
+          <section class="bg-surface rounded-md border border-outline-subtle shadow-sm p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-info-tint text-on-info-tint font-label text-label-sm font-semibold">Standby Protocol Ready</span>
+              </div>
+              <h2 class="font-headline text-title-lg text-on-surface">Emergency Backup Pool Armed</h2>
+              <p class="font-body text-body-sm text-on-surface-muted">
+                When a donor arrives and is evaluated as ineligible by hospital staff, reporting ineligibility will automatically trigger re-alerts to standby compatible donors and recommend nearby blood bank stock.
+              </p>
+            </div>
+            <a href="/hospital/requests{% if current_req %}?id={{ current_req.id }}{% endif %}" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-sm font-semibold hover:bg-primary/90 transition-colors shrink-0">
+              Go to Request Tracking
+            </a>
+          </section>
+        {% endif %}
+
+        <!-- 6-Step Visual Workflow -->
+        <section class="bg-surface rounded-md border border-outline-subtle shadow-sm p-6 flex flex-col gap-4">
+          <h2 class="font-headline text-title-lg text-on-surface">Backup Activation Workflow</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+            <div class="p-3 rounded bg-success-tint/50 border border-success/30 font-body text-body-sm text-on-surface">1. Primary donor selected</div>
+            <div class="p-3 rounded bg-blood-red-tint/50 border border-blood-red/30 font-body text-body-sm text-on-surface">2. Staff records ineligibility</div>
+            <div class="p-3 rounded bg-primary-tint/60 border border-primary/30 font-body text-body-sm text-on-surface">3. Backup pool activated</div>
+            <div class="p-3 rounded bg-primary-tint/60 border border-primary/30 font-body text-body-sm text-on-surface">4. Standby donors notified</div>
+            <div class="p-3 rounded bg-warning-tint/60 border border-warning/30 font-body text-body-sm text-on-surface">5. Sample stock suggested</div>
+            <div class="p-3 rounded bg-success-tint/50 border border-success/30 font-body text-body-sm text-on-surface">6. Hospital updated</div>
+          </div>
+        </section>
+
+        <!-- Standby Compatible Donor Cards -->
+        <section class="flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-on-surface">Standby Compatible Donors (Objective 6 &amp; 7)</h2>
+            <span class="font-body text-body-sm text-on-surface-muted">Minimum Verification Level: 2 (Verified)</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {% if standby_donors and standby_donors|length > 0 %}
+              {% for d in standby_donors %}
+              <article class="bg-surface rounded-md border border-outline-subtle shadow-sm p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-md text-on-surface">{{ d.full_name }}</span>
+                  <span class="font-headline text-title-md text-blood-red font-bold">{{ d.blood_group }}</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted">{{ d.city }} • {{ d.phone }}</p>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  {% if d.verification_badge == 'MEDICALLY_CONFIRMED' %}
+                    <span class="px-2.5 py-0.5 rounded-full bg-info-tint text-on-info-tint font-label text-label-sm font-semibold">Medically Confirmed</span>
+                  {% elif d.verification_badge == 'VERIFIED' %}
+                    <span class="px-2.5 py-0.5 rounded-full bg-success-tint text-on-success-tint font-label text-label-sm font-semibold">Verified</span>
+                  {% else %}
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-subtle text-on-surface-muted font-label text-label-sm">Unverified</span>
+                  {% endif %}
+                  {% if d.standby_status == 'STANDBY' %}
+                    <span class="px-2.5 py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-label text-label-sm font-semibold">Standby Pool</span>
+                  {% elif d.standby_status == 'ACTIVATED' %}
+                    <span class="px-2.5 py-0.5 rounded-full bg-success-tint text-on-success-tint font-label text-label-sm font-semibold">Alerted</span>
+                  {% else %}
+                    <span class="px-2.5 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm">Compatible</span>
+                  {% endif %}
+                </div>
+              </article>
+              {% endfor %}
+            {% else %}
+              <div class="col-span-full p-6 text-center rounded border border-dashed border-outline text-on-surface-muted">
+                <p class="font-body text-body-md">No additional standby verified donors available in this blood pool.</p>
+                <p class="font-body text-body-sm mt-1">Please refer to nearby blood bank suggestions below.</p>
+              </div>
+            {% endif %}
+          </div>
+        </section>
+
+        <!-- Nearby Blood Bank Stock Suggestions (Clearly Labeled Simulated) -->
+        <section class="bg-surface rounded-md border border-outline-subtle shadow-sm p-6 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface">Nearby Blood Bank Stock Suggestions</h2>
+              <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Automated facility suggestions matching requested blood group and compatibility.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-warning-tint text-on-warning-tint font-label text-label-sm font-semibold flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]">science</span> Simulated Academic Demo Data
+            </span>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {% if suggested_blood_banks and suggested_blood_banks|length > 0 %}
+              {% for bb in suggested_blood_banks %}
+              <div class="p-4 rounded border border-outline-subtle bg-surface-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <p class="font-label text-label-md text-on-surface font-semibold">{{ bb.name }}</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">{{ bb.address }}, {{ bb.city }}</p>
+                  <div class="flex items-center gap-3 mt-1 text-body-xs text-on-surface-muted font-mono">
+                    <span>📞 {{ bb.phone }}</span>
+                    <span>📍 {{ bb.distance_display }}</span>
+                  </div>
+                  <span class="text-[11px] text-on-surface-muted block mt-1 italic">Updated: {{ bb.last_updated }}</span>
+                </div>
+                <div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center shrink-0">
+                  <span class="font-mono text-mono-md text-success font-bold tabular-nums">{{ bb.units_available }} Unit(s)</span>
+                  <span class="px-2 py-0.5 rounded font-mono text-xs font-bold {% if bb.is_exact_match %}bg-blood-red-tint text-on-blood-red-tint{% else %}bg-primary-tint text-on-primary-tint{% endif %}">
+                    {{ bb.blood_group }}
+                  </span>
+                </div>
+              </div>
+              {% endfor %}
+            {% else %}
+              <div class="col-span-full p-4 text-center rounded bg-surface-subtle text-on-surface-muted">
+                <p class="font-body text-body-sm">No nearby blood banks currently reporting stock for this blood group.</p>
+              </div>
+            {% endif %}
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('drawer-backdrop').classList.toggle('hidden');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,533 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Medical Staff Dashboard — BLOODCY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#17365D', 'on-primary': '#FFFFFF', 'primary-tint': '#EBF1FF', 'on-primary-tint': '#103158',
+            'blood-red': '#D62839', 'on-blood-red': '#FFFFFF', 'blood-red-tint': '#FFEDEB', 'on-blood-red-tint': '#92001C',
+            'success': '#219653', 'on-success': '#FFFFFF', 'success-tint': '#E8F7EE', 'on-success-tint': '#005228',
+            'warning': '#F2994A', 'warning-tint': '#FFEDE3', 'on-warning-tint': '#6E3900',
+            'info': '#2563EB', 'info-tint': '#EEF0FF', 'on-info-tint': '#002A78',
+            'background': '#F5F7FA', 'surface': '#FFFFFF', 'surface-subtle': '#F8FAFC',
+            'on-surface': '#172B4D', 'on-surface-muted': '#667085', 'outline': '#D0D5DD', 'outline-subtle': '#EAECF0'
+          },
+          fontFamily: { 'headline': ['"Inter"', 'sans-serif'], 'body': ['"Inter"', 'sans-serif'], 'label': ['"Inter"', 'sans-serif'], 'mono': ['"Source Code Pro"', 'monospace'] }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen flex lg:h-screen lg:overflow-hidden">
+    <div id="drawer-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-primary/40 z-40 hidden lg:hidden"></div>
+
+    <!-- Medical Staff Sidebar -->
+    <aside id="sidebar" class="fixed lg:static top-0 left-0 z-50 w-64 h-screen bg-primary text-on-primary flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+      <div class="p-5 flex flex-col gap-6 flex-1 min-h-0 overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded bg-blood-red text-on-blood-red flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span>
+            </div>
+            <span class="font-headline text-lg font-bold text-on-primary">BLOODCY</span>
+          </div>
+          <button type="button" onclick="toggleSidebar()" aria-label="Close navigation" class="lg:hidden text-on-primary/80 hover:text-on-primary">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <div class="px-3 py-2 rounded bg-surface/10 flex items-center justify-between">
+          <span class="font-label text-xs text-on-primary/80">Role</span>
+          <span class="font-label text-xs font-semibold text-on-primary">Medical Staff</span>
+        </div>
+
+        <nav aria-label="Medical staff navigation" class="flex flex-col gap-1">
+          <a href="#level3-verification" class="flex items-center gap-3 px-3 py-2.5 rounded bg-surface/15 text-on-primary font-label text-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">clinical_notes</span>
+            <span>Level 3 Verification</span>
+          </a>
+          <a href="#medical-confirmation" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-sm transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+            <span>Donation Confirmations</span>
+          </a>
+          <a href="#confirmation-history" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-sm transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span>Confirmation History</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-on-primary/15 shrink-0">
+        <a href="/logout" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-sm transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0 lg:h-screen lg:min-h-0 lg:overflow-y-auto">
+      <header class="sticky top-0 z-30 bg-surface border-b border-outline-subtle h-16 shrink-0 px-4 sm:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleSidebar()" aria-label="Open navigation" class="lg:hidden w-9 h-9 rounded flex items-center justify-center text-on-surface hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[22px]">menu</span>
+          </button>
+          <h1 class="font-headline text-lg font-semibold text-on-surface">Medical Staff Dashboard</h1>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-info-tint text-on-info-tint font-label text-xs font-semibold">Medical Staff</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          {% include '_notification_bell.html' %}
+          <div class="hidden sm:block text-right">
+            <p class="font-label text-sm font-medium text-on-surface">{{ hospital.hospital_name if hospital else 'Unassigned Hospital' }}</p>
+            <p class="font-body text-xs text-on-surface-muted">Authorized Clinical Personnel</p>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-sm font-semibold">{{ (hospital.hospital_name[:2] if hospital and hospital.hospital_name else 'MS')|upper }}</div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <section class="bg-surface rounded-md border border-outline-subtle shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="font-headline text-xl font-semibold text-on-surface">{{ hospital.hospital_name if hospital else 'Hospital Assignment Pending' }}</h2>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-info-tint text-on-info-tint font-label text-xs font-semibold">
+                <span class="material-symbols-outlined text-[14px]">medical_services</span> Clinical Screening &amp; Confirmations
+              </span>
+            </div>
+            <p class="font-body text-sm text-on-surface-muted mt-1">Level 3 Clinical Verification is separate from Completed Donation Confirmation. Level 3 approval never confirms a donation, awards points, or issues certificates.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 1: LEVEL 3 CLINICAL VERIFICATION QUEUE -->
+        <section id="level3-verification" class="bg-surface rounded-md border border-outline-subtle shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-outline-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-headline text-lg font-semibold text-on-surface">Level 3 Clinical Verification Queue</h3>
+              <p class="font-body text-sm text-on-surface-muted">Review Level 1 &amp; Level 2 verified donors and record authorized clinical screening decisions (Approve, Reject, or Request Further Review).</p>
+            </div>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-xs font-semibold w-fit">{{ level3_queue|length }} Record(s)</span>
+          </div>
+
+          <div id="l3-alert" class="hidden mx-5 mt-4 rounded border px-4 py-3 text-sm font-medium" role="alert"></div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-outline-subtle">
+                <tr>
+                  <th class="px-4 py-3 font-label text-xs font-semibold text-on-surface-muted">Donor</th>
+                  <th class="px-4 py-3 font-label text-xs font-semibold text-on-surface-muted">Group</th>
+                  <th class="px-4 py-3 font-label text-xs font-semibold text-on-surface-muted">Level 1 &amp; 2</th>
+                  <th class="px-4 py-3 font-label text-xs font-semibold text-on-surface-muted">Submitted Info</th>
+                  <th class="px-4 py-3 font-label text-xs font-semibold text-on-surface-muted">Level 3 Status</th>
+                  <th class="px-4 py-3 font-label text-xs font-semibold text-on-surface-muted">Submitted / Decided</th>
+                  <th class="px-4 py-3 font-label text-xs font-semibold text-on-surface-muted text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="l3-queue-body" class="divide-y divide-outline-subtle">
+                {% if level3_queue %}
+                  {% for item in level3_queue %}
+                  <tr class="hover:bg-surface-subtle">
+                    <td class="px-4 py-3.5">
+                      <p class="font-label text-sm font-medium text-on-surface">{{ item.full_name }}</p>
+                      <p class="font-mono text-xs text-on-surface-muted">{{ item.donor_code }} • {{ item.city or '—' }}</p>
+                    </td>
+                    <td class="px-4 py-3.5 font-headline text-sm font-bold text-blood-red">{{ item.blood_group }}</td>
+                    <td class="px-4 py-3.5 text-xs">
+                      <span class="inline-flex px-2 py-0.5 rounded bg-success-tint text-on-success-tint font-medium">L1: {{ item.level1_status }}</span>
+                      <span class="inline-flex px-2 py-0.5 rounded bg-success-tint text-on-success-tint font-medium ml-1">L2: {{ item.level2_status }}</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-xs text-on-surface-muted">
+                      <div>{{ item.id_document_type or 'ID' }}</div>
+                      {% if item.id_document_number %}<div class="font-mono">#{{ item.id_document_number }}</div>{% endif %}
+                    </td>
+                    <td class="px-4 py-3.5 text-xs">
+                      {% if item.medical_status == 'APPROVED' %}
+                        <span class="inline-flex px-2.5 py-0.5 rounded-full bg-info-tint text-on-info-tint font-semibold">APPROVED</span>
+                      {% elif item.medical_status == 'REJECTED' %}
+                        <span class="inline-flex px-2.5 py-0.5 rounded-full bg-blood-red-tint text-on-blood-red-tint font-semibold">REJECTED</span>
+                      {% elif item.medical_status == 'FURTHER_REVIEW_REQUIRED' %}
+                        <span class="inline-flex px-2.5 py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-semibold">FURTHER REVIEW</span>
+                      {% else %}
+                        <span class="inline-flex px-2.5 py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-semibold">PENDING REVIEW</span>
+                      {% endif %}
+                      {% if item.medical_decision_reason %}
+                        <div class="text-on-surface-muted mt-1 max-w-[200px] truncate" title="{{ item.medical_decision_reason }}">{{ item.medical_decision_reason }}</div>
+                      {% endif %}
+                    </td>
+                    <td class="px-4 py-3.5 font-mono text-xs text-on-surface-muted">
+                      <div>Sub: {{ item.submitted_at[:16] if item.submitted_at else '—' }}</div>
+                      {% if item.medical_decided_at %}<div>Dec: {{ item.medical_decided_at[:16] }}</div>{% endif %}
+                    </td>
+                    <td class="px-4 py-3.5 text-right">
+                      <button type="button"
+                              data-donor-id="{{ item.donor_id }}"
+                              data-donor-name="{{ item.full_name }}"
+                              data-donor-code="{{ item.donor_code }}"
+                              data-blood-group="{{ item.blood_group }}"
+                              data-l3-status="{{ item.medical_status }}"
+                              data-l3-reason="{{ item.medical_decision_reason or '' }}"
+                              data-l3-decided="{{ item.medical_decided_at or '' }}"
+                              data-l3-reviewer="{{ item.medical_reviewer_name or '' }}"
+                              onclick="openLevel3Modal(this)"
+                              class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-xs font-medium hover:opacity-95">
+                        Review Level 3
+                      </button>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                {% else %}
+                  <tr>
+                    <td colspan="7" class="px-4 py-8 text-center text-on-surface-muted text-sm">No donors currently queued for Level 3 clinical verification.</td>
+                  </tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div id="med-confirm-alert" class="hidden rounded border px-4 py-3 text-sm font-medium" role="alert"></div>
+
+        <!-- SECTION 2: MEDICAL DONATION CONFIRMATION -->
+        <section id="medical-confirmation" class="bg-surface rounded-md border border-outline-subtle shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-outline-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-headline text-lg font-semibold text-on-surface">Medical Donation Confirmation</h3>
+              <p class="font-body text-sm text-on-surface-muted">Confirm completed blood donations for {{ hospital.hospital_name if hospital else 'your assigned hospital' }}. Triggers points and eligible certificates atomically.</p>
+            </div>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-xs font-semibold w-fit">{{ pending_confirmations|length }} Pending</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-outline-subtle">
+                <tr>
+                  <th class="px-4 py-3 font-label text-xs font-semibold text-on-surface-muted">Donor</th>
+                  <th class="px-4 py-3 font-label text-xs font-semibold text-on-surface-muted">Group</th>
+                  <th class="px-4 py-3 font-label text-xs font-semibold text-on-surface-muted">Request Code</th>
+                  <th class="px-4 py-3 font-label text-xs font-semibold text-on-surface-muted">Hospital / Blood Bank</th>
+                  <th class="px-4 py-3 font-label text-xs font-semibold text-on-surface-muted">Accepted At</th>
+                  <th class="px-4 py-3 font-label text-xs font-semibold text-on-surface-muted text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-subtle">
+                {% if pending_confirmations %}
+                  {% for item in pending_confirmations %}
+                  <tr class="hover:bg-surface-subtle">
+                    <td class="px-4 py-3.5">
+                      <p class="font-label text-sm font-medium text-on-surface">{{ item.donor_name }}</p>
+                      <p class="font-mono text-xs text-on-surface-muted">DNR-{{ item.donor_id }}</p>
+                    </td>
+                    <td class="px-4 py-3.5 font-headline text-sm font-bold text-blood-red">{{ item.blood_group }}</td>
+                    <td class="px-4 py-3.5 font-mono text-xs text-on-surface">{{ item.request_code }}</td>
+                    <td class="px-4 py-3.5 text-sm text-on-surface">{{ item.hospital_name }}</td>
+                    <td class="px-4 py-3.5 font-mono text-xs text-on-surface-muted">{{ item.responded_at }}</td>
+                    <td class="px-4 py-3.5 text-right">
+                      <button type="button"
+                              data-donor-id="{{ item.donor_id }}"
+                              data-donor-name="{{ item.donor_name }}"
+                              data-request-id="{{ item.request_id }}"
+                              data-request-code="{{ item.request_code }}"
+                              onclick="openConfirmDonationModal(this)"
+                              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary text-on-primary font-label text-xs font-medium hover:opacity-95">
+                        <span class="material-symbols-outlined text-[15px]">verified</span>
+                        <span>Confirm Completed Donation</span>
+                      </button>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                {% else %}
+                  <tr>
+                    <td colspan="6" class="px-4 py-8 text-center text-on-surface-muted text-sm">No pending accepted donations awaiting medical confirmation.</td>
+                  </tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 3: CONFIRMATION HISTORY -->
+        <section id="confirmation-history" class="bg-surface rounded-md border border-outline-subtle shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-outline-subtle flex items-center justify-between">
+            <div>
+              <h3 class="font-headline text-lg font-semibold text-on-surface">Confirmation History</h3>
+              <p class="font-body text-sm text-on-surface-muted">Completed donation confirmations recorded at {{ hospital.hospital_name if hospital else 'your hospital' }}.</p>
+            </div>
+            <span class="font-mono text-xs text-on-surface-muted">{{ confirmation_history|length }} Record(s)</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-outline-subtle">
+                <tr>
+                  <th class="px-4 py-3 font-label text-xs font-semibold text-on-surface-muted">Reference</th>
+                  <th class="px-4 py-3 font-label text-xs font-semibold text-on-surface-muted">Donor</th>
+                  <th class="px-4 py-3 font-label text-xs font-semibold text-on-surface-muted">Request</th>
+                  <th class="px-4 py-3 font-label text-xs font-semibold text-on-surface-muted">Donation Date</th>
+                  <th class="px-4 py-3 font-label text-xs font-semibold text-on-surface-muted">Status</th>
+                  <th class="px-4 py-3 font-label text-xs font-semibold text-on-surface-muted">Certificate</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-subtle">
+                {% if confirmation_history %}
+                  {% for c in confirmation_history %}
+                  <tr class="hover:bg-surface-subtle">
+                    <td class="px-4 py-3 font-mono text-xs font-semibold text-primary">{{ c.confirmation_ref }}</td>
+                    <td class="px-4 py-3 text-sm text-on-surface">{{ c.donor_name }} ({{ c.blood_group }})</td>
+                    <td class="px-4 py-3 font-mono text-xs text-on-surface-muted">{{ c.request_code }}</td>
+                    <td class="px-4 py-3 font-mono text-xs text-on-surface-muted">{{ c.donation_date }}</td>
+                    <td class="px-4 py-3">
+                      <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold {{ 'bg-success-tint text-on-success-tint' if c.confirmation_status == 'CONFIRMED' else 'bg-blood-red-tint text-on-blood-red-tint' }}">{{ c.confirmation_status }}</span>
+                    </td>
+                    <td class="px-4 py-3 font-mono text-xs text-primary">{{ c.certificate_id or '—' }}</td>
+                  </tr>
+                  {% endfor %}
+                {% else %}
+                  <tr>
+                    <td colspan="6" class="px-4 py-8 text-center text-on-surface-muted text-sm">No confirmation history recorded yet.</td>
+                  </tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Level 3 Clinical Verification Modal -->
+  <div id="level3-review-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-primary/50 p-4" role="dialog" aria-modal="true" aria-labelledby="l3-modal-title">
+    <div class="bg-surface rounded-md border border-outline-subtle shadow-xl max-w-lg w-full p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 id="l3-modal-title" class="font-headline text-lg font-semibold text-on-surface">Level 3 Clinical Verification Review</h3>
+        <button type="button" onclick="closeLevel3Modal()" aria-label="Close modal" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="p-3 rounded bg-surface-subtle border border-outline-subtle text-sm">
+        <p><span class="text-on-surface-muted">Donor:</span> <strong id="l3-donor-label" class="text-on-surface"></strong></p>
+        <p class="mt-1"><span class="text-on-surface-muted">Current Status:</span> <strong id="l3-current-status" class="font-mono text-primary"></strong></p>
+        <p id="l3-prev-decision-wrap" class="mt-1 hidden text-xs text-on-surface-muted"></p>
+      </div>
+      <form onsubmit="submitLevel3Review(event)" class="flex flex-col gap-3">
+        <input type="hidden" id="l3-donor-id">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-sm font-medium text-on-surface">Attending Medical Officer *</span>
+          <input id="l3-doctor-name" type="text" value="Dr. S. Kapoor (MD)" required class="rounded border border-outline bg-surface px-3 py-2 text-sm text-on-surface">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-sm font-medium text-on-surface">Clinical Decision *</span>
+          <select id="l3-decision" required class="rounded border border-outline bg-surface px-3 py-2 text-sm text-on-surface">
+            <option value="APPROVE">Approve (Level 3 Medically Confirmed)</option>
+            <option value="REJECT">Reject (Clinical Deferral / Ineligible)</option>
+            <option value="FURTHER_REVIEW">Request Further Review</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-sm font-medium text-on-surface">Clinical Reason / Notes <span class="text-xs text-on-surface-muted">(mandatory for Reject or Further Review)</span></span>
+          <textarea id="l3-reason" rows="3" placeholder="Enter clinical screening findings, deferral reason, or follow-up instructions..." class="rounded border border-outline bg-surface px-3 py-2 text-sm text-on-surface"></textarea>
+        </label>
+        <div id="l3-modal-error" class="hidden rounded border border-blood-red bg-blood-red-tint text-on-blood-red-tint px-3 py-2 text-sm"></div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeLevel3Modal()" class="px-4 py-2 rounded border border-outline bg-surface text-sm font-medium text-on-surface hover:bg-surface-subtle">Cancel</button>
+          <button type="submit" id="l3-submit-btn" class="px-4 py-2 rounded bg-primary text-on-primary text-sm font-medium hover:opacity-95">Record Level 3 Decision</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Medical Donation Confirmation Modal -->
+  <div id="confirm-donation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-primary/50 p-4" role="dialog" aria-modal="true" aria-labelledby="conf-modal-title">
+    <div class="bg-surface rounded-md border border-outline-subtle shadow-xl max-w-lg w-full p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <h3 id="conf-modal-title" class="font-headline text-lg font-semibold text-on-surface">Confirm Completed Donation</h3>
+        <button type="button" onclick="closeConfirmDonationModal()" aria-label="Close modal" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <p class="font-body text-sm text-on-surface-muted">
+        Confirming donation for <strong id="conf-donor-label" class="text-on-surface"></strong> on request <strong id="conf-req-label" class="font-mono text-primary"></strong>.
+      </p>
+      <form onsubmit="submitDonationConfirmation(event)" class="flex flex-col gap-4">
+        <input type="hidden" id="conf-donor-id">
+        <input type="hidden" id="conf-request-id">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-sm font-medium text-on-surface">Attending Medical Officer Name *</span>
+          <input id="conf-doctor-name" type="text" value="Dr. S. Kapoor (MD)" required class="rounded border border-outline bg-surface px-3.5 py-2 text-sm text-on-surface">
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-sm font-medium text-on-surface">Donation Date *</span>
+            <input id="conf-donation-date" type="date" required class="rounded border border-outline bg-surface px-3.5 py-2 text-sm text-on-surface">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-sm font-medium text-on-surface">Units Donated *</span>
+            <input id="conf-units" type="number" min="1" max="5" value="1" required class="rounded border border-outline bg-surface px-3.5 py-2 text-sm text-on-surface">
+          </label>
+        </div>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-sm font-medium text-on-surface">Clinical Notes</span>
+          <textarea id="conf-notes" rows="2" placeholder="Optional clinical completion notes..." class="rounded border border-outline bg-surface px-3.5 py-2 text-sm text-on-surface"></textarea>
+        </label>
+        <div id="conf-modal-error" class="hidden rounded border border-blood-red bg-blood-red-tint text-on-blood-red-tint px-3 py-2 text-sm"></div>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="closeConfirmDonationModal()" class="px-4 py-2 rounded border border-outline bg-surface text-sm font-medium text-on-surface hover:bg-surface-subtle">Cancel</button>
+          <button type="submit" id="conf-submit-btn" class="inline-flex items-center gap-2 px-5 py-2 rounded bg-primary text-on-primary text-sm font-medium hover:opacity-95">
+            <span class="material-symbols-outlined text-[18px]">verified</span>
+            <span>Confirm Completed Donation</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('drawer-backdrop').classList.toggle('hidden');
+    }
+
+    function openLevel3Modal(btn) {
+      document.getElementById('l3-donor-id').value = btn.dataset.donorId;
+      document.getElementById('l3-donor-label').textContent = `${btn.dataset.donorName} (${btn.dataset.donorCode} • ${btn.dataset.bloodGroup})`;
+      document.getElementById('l3-current-status').textContent = btn.dataset.l3Status || 'PENDING_REVIEW';
+      document.getElementById('l3-reason').value = '';
+      const prevWrap = document.getElementById('l3-prev-decision-wrap');
+      if (btn.dataset.l3Decided || btn.dataset.l3Reason) {
+        prevWrap.textContent = `Previous Decision: ${btn.dataset.l3Status} (${btn.dataset.l3Decided || '—'}) by ${btn.dataset.l3Reviewer || 'Medical Staff'} — ${btn.dataset.l3Reason || ''}`;
+        prevWrap.classList.remove('hidden');
+      } else {
+        prevWrap.classList.add('hidden');
+      }
+      document.getElementById('l3-modal-error').classList.add('hidden');
+      const m = document.getElementById('level3-review-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeLevel3Modal() {
+      const m = document.getElementById('level3-review-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    async function submitLevel3Review(e) {
+      e.preventDefault();
+      const donorId = document.getElementById('l3-donor-id').value;
+      const doctorName = document.getElementById('l3-doctor-name').value.trim();
+      const decision = document.getElementById('l3-decision').value;
+      const reason = document.getElementById('l3-reason').value.trim();
+      const errBox = document.getElementById('l3-modal-error');
+      const submitBtn = document.getElementById('l3-submit-btn');
+
+      if ((decision === 'REJECT' || decision === 'FURTHER_REVIEW') && reason.replace(/\s+/g, '').length < 5) {
+        errBox.textContent = 'Please provide a clinical reason (at least 5 characters) for rejection or further review.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      errBox.classList.add('hidden');
+      submitBtn.disabled = true;
+
+      const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+      try {
+        const res = await fetch(`/api/medical/verification/${encodeURIComponent(donorId)}/review`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken },
+          body: JSON.stringify({ doctor_name: doctorName, decision, reason })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          closeLevel3Modal();
+          const alertBox = document.getElementById('l3-alert');
+          alertBox.className = 'mx-5 mt-4 rounded border px-4 py-3 text-sm font-medium bg-success-tint border-success text-on-success-tint';
+          alertBox.textContent = data.message;
+          alertBox.classList.remove('hidden');
+          setTimeout(() => window.location.reload(), 900);
+        } else {
+          errBox.textContent = data.error || 'Failed to record Level 3 decision.';
+          errBox.classList.remove('hidden');
+        }
+      } catch (err) {
+        errBox.textContent = 'Network error while submitting Level 3 review.';
+        errBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    }
+
+    function openConfirmDonationModal(btn) {
+      document.getElementById('conf-donor-id').value = btn.dataset.donorId;
+      document.getElementById('conf-request-id').value = btn.dataset.requestId;
+      document.getElementById('conf-donor-label').textContent = btn.dataset.donorName;
+      document.getElementById('conf-req-label').textContent = btn.dataset.requestCode;
+      document.getElementById('conf-donation-date').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('conf-modal-error').classList.add('hidden');
+      const m = document.getElementById('confirm-donation-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeConfirmDonationModal() {
+      const m = document.getElementById('confirm-donation-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    async function submitDonationConfirmation(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('conf-modal-error');
+      const submitBtn = document.getElementById('conf-submit-btn');
+      errBox.classList.add('hidden');
+      submitBtn.disabled = true;
+
+      const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+      const payload = {
+        donor_id: Number(document.getElementById('conf-donor-id').value),
+        request_id: Number(document.getElementById('conf-request-id').value),
+        doctor_name: document.getElementById('conf-doctor-name').value.trim(),
+        donation_date: document.getElementById('conf-donation-date').value,
+        units_donated: Number(document.getElementById('conf-units').value || 1),
+        notes: document.getElementById('conf-notes').value.trim()
+      };
+
+      try {
+        const response = await fetch('/api/medical/donations/confirm', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+        if (response.ok && data.success) {
+          closeConfirmDonationModal();
+          const alertBox = document.getElementById('med-confirm-alert');
+          const certNote = data.certificate && data.certificate.issued
+            ? ` Certificate issued: ${data.certificate.certificate_id}.`
+            : '';
+          alertBox.className = 'rounded border px-4 py-3 text-sm font-medium bg-success-tint border-success text-on-success-tint';
+          alertBox.textContent = `${data.message || 'Donation confirmed.'}${certNote}`;
+          alertBox.classList.remove('hidden');
+          setTimeout(() => window.location.reload(), 900);
+        } else {
+          errBox.textContent = data.error || 'Could not confirm donation.';
+          errBox.classList.remove('hidden');
+        }
+      } catch (err) {
+        errBox.textContent = 'Network error while confirming donation.';
+        errBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    }
+  </script>
+</body></html>

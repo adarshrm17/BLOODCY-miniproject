@@ -1,0 +1,67 @@
+{
+  "status": "success",
+  "templates": [
+    "landing-login.html",
+    "donor-dashboard.html",
+    "hospital-dashboard.html",
+    "administrator-dashboard.html",
+    "donor-registration.html",
+    "hospital-registration.html",
+    "donor-verification.html",
+    "donor-rewards.html",
+    "request-tracking-escalation.html",
+    "backup-donors.html",
+    "index.html"
+  ],
+  "changes": {
+    "landing-login.html": [
+      "Replaced 2 occurrences of 'href=\"#register-donor\"' with 'href=\"donor-registration.html\"'",
+      "Replaced 2 occurrences of 'href=\"#register-hospital\"' with 'href=\"hospital-registration.html\"'",
+      "Added client-side dashboard redirection timer on successful role login"
+    ],
+    "donor-dashboard.html": [
+      "Wired sidebar links for verification, rewards, and logout"
+    ],
+    "hospital-dashboard.html": [
+      "Wired sidebar links for request tracking, backup donors, and logout"
+    ],
+    "administrator-dashboard.html": [
+      "Wired sidebar links for verification, request monitoring, rewards, backup monitoring, and logout"
+    ],
+    "donor-registration.html": [
+      "Replaced 3 occurrences of '\\.\\./landing-login/LandingLogin\\.html' with 'landing-login.html'",
+      "Replaced 1 occurrences of '\\.\\./donor-dashboard/DonorDashboard\\.html' with 'donor-dashboard.html'",
+      "Replaced 1 occurrences of '\\.\\./donor-verification/DonorVerification\\.html' with 'donor-verification.html'"
+    ],
+    "hospital-registration.html": [
+      "Replaced 3 occurrences of '\\.\\./landing-login/LandingLogin\\.html' with 'landing-login.html'",
+      "Replaced 1 occurrences of '\\.\\./hospital-dashboard/HospitalDashboard\\.html' with 'hospital-dashboard.html'"
+    ],
+    "donor-verification.html": [
+      "Replaced 1 occurrences of '\\.\\./landing-login/LandingLogin\\.html' with 'landing-login.html'",
+      "Replaced 1 occurrences of '\\.\\./donor-dashboard/DonorDashboard\\.html#emergency-card' with 'donor-dashboard.html#emergency-card'",
+      "Replaced 2 occurrences of '\\.\\./donor-dashboard/DonorDashboard\\.html' with 'donor-dashboard.html'",
+      "Replaced 1 occurrences of 'DonorVerification\\.html' with 'donor-verification.html'",
+      "Replaced 1 occurrences of '\\.\\./donor-rewards/DonorRewards\\.html' with 'donor-rewards.html'"
+    ],
+    "donor-rewards.html": [
+      "Replaced 1 occurrences of '\\.\\./landing-login/LandingLogin\\.html' with 'landing-login.html'",
+      "Replaced 1 occurrences of '\\.\\./donor-dashboard/DonorDashboard\\.html#emergency-card' with 'donor-dashboard.html#emergency-card'",
+      "Replaced 2 occurrences of '\\.\\./donor-dashboard/DonorDashboard\\.html' with 'donor-dashboard.html'",
+      "Replaced 1 occurrences of '\\.\\./donor-verification/DonorVerification\\.html' with 'donor-verification.html'",
+      "Replaced 1 occurrences of 'DonorRewards\\.html' with 'donor-rewards.html'"
+    ],
+    "request-tracking-escalation.html": [
+      "Replaced 1 occurrences of '\\.\\./landing-login/LandingLogin\\.html' with 'landing-login.html'",
+      "Replaced 3 occurrences of '\\.\\./hospital-dashboard/HospitalDashboard\\.html' with 'hospital-dashboard.html'",
+      "Replaced 1 occurrences of 'RequestTracking\\.html' with 'request-tracking-escalation.html'",
+      "Replaced 1 occurrences of '\\.\\./backup-donors/BackupDonors\\.html' with 'backup-donors.html'"
+    ],
+    "backup-donors.html": [
+      "Replaced 1 occurrences of '\\.\\./landing-login/LandingLogin\\.html' with 'landing-login.html'",
+      "Replaced 3 occurrences of '\\.\\./hospital-dashboard/HospitalDashboard\\.html' with 'hospital-dashboard.html'",
+      "Replaced 1 occurrences of '\\.\\./request-tracking/RequestTracking\\.html' with 'request-tracking-escalation.html'",
+      "Replaced 1 occurrences of 'BackupDonors\\.html' with 'backup-donors.html'"
+    ]
+  }
+}

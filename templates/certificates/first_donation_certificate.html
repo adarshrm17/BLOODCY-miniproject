@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BLOODCY Certificate of Appreciation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital@1&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  :root {
+    --navy: #17365D;
+    --gold: #C69A45;
+    --red: #D62839;
+    --ivory: #FBF8F1;
+    --serif: "Playfair Display", Georgia, serif;
+    --italic: "Lora", Georgia, serif;
+    --sans: "Montserrat", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e6df; }
+  body { display: flex; justify-content: center; }
+  @media print { html, body { background: none; } }
+
+  .certificate {
+    position: relative;
+    width: 297mm; height: 210mm;
+    background: var(--ivory);
+    color: var(--navy);
+    overflow: hidden;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  /* double gold border */
+  .certificate::before {
+    content: ""; position: absolute; inset: 7mm;
+    border: 1.6mm solid var(--gold);
+  }
+  .certificate::after {
+    content: ""; position: absolute; inset: 11.5mm;
+    border: 0.35mm solid var(--gold);
+  }
+  .corner { position: absolute; width: 17mm; height: 17mm; z-index: 2; }
+  .corner.tl { top: 11mm; left: 11mm; }
+  .corner.tr { top: 11mm; right: 11mm; transform: scaleX(-1); }
+  .corner.bl { bottom: 11mm; left: 11mm; transform: scaleY(-1); }
+  .corner.br { bottom: 11mm; right: 11mm; transform: scale(-1, -1); }
+
+  .watermark {
+    position: absolute; left: 50%; top: 62%;
+    width: 62mm; transform: translate(-50%, -50%);
+    opacity: .16; z-index: 0;
+  }
+
+  .revoked-stamp {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%) rotate(-18deg);
+    border: 2mm solid rgba(214, 40, 57, 0.78);
+    color: rgba(214, 40, 57, 0.82);
+    background: rgba(251, 248, 241, 0.9);
+    padding: 4mm 12mm;
+    font: 800 14mm/1 var(--sans);
+    letter-spacing: 1.5mm;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .content {
+    position: absolute; inset: 14mm 22mm 12mm;
+    z-index: 1; text-align: center;
+  }
+
+  /* header */
+  .emblem { width: 14mm; display: block; margin: 0 auto; }
+  .brand { font: 800 10.5mm/1 var(--sans); letter-spacing: .5mm; margin-top: 1.5mm; }
+  .tagline { font: 600 2.15mm/1 var(--sans); letter-spacing: .55mm; margin-top: 2.2mm; }
+  .divider { display: flex; align-items: center; justify-content: center; gap: 2mm; margin-top: 3.2mm; }
+  .divider i { display: block; width: 33mm; height: .35mm; background: var(--gold); }
+  .divider i:first-child { background: linear-gradient(90deg, transparent, var(--gold)); }
+  .divider i:last-child { background: linear-gradient(270deg, transparent, var(--gold)); }
+  .divider svg { width: 3.2mm; }
+
+  /* titles */
+  h1 { font: 500 14.2mm/1 var(--serif); letter-spacing: .2mm; margin-top: 5mm; white-space: nowrap; }
+  h2 { font: 600 5.2mm/1 var(--sans); letter-spacing: 1.15mm; color: var(--gold); margin-top: 3mm; padding-left: 1.15mm; }
+
+  /* recipient */
+  .presented { font: italic 400 5mm/1 var(--italic); margin-top: 11mm; }
+  .name {
+    margin: 0 auto; width: 203mm; height: 16mm;
+    border-bottom: .35mm solid var(--gold);
+    display: flex; align-items: flex-end; justify-content: center;
+    font: 500 {{ name_font_mm or '11mm' }}/1.1 var(--serif); padding-bottom: 1.5mm;
+    overflow: hidden; text-align: center; overflow-wrap: anywhere;
+  }
+  .recognition { font: italic 400 4.2mm/1 var(--italic); margin-top: 4mm; }
+
+  /* info fields */
+  .info { display: flex; justify-content: space-between; width: 203mm; margin: 12mm auto 0; }
+  .field { width: 43.5mm; }
+  .field .value { height: 7mm; display: flex; align-items: flex-end; justify-content: center;
+    font: 600 3.2mm/1.1 var(--sans); padding-bottom: 1mm; border-bottom: .35mm solid var(--gold);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .label { font: 600 3.1mm/1 var(--sans); letter-spacing: .1mm; margin-top: 3mm; }
+
+  /* authorisation */
+  .auth { position: absolute; left: 0; right: 0; top: 150mm; margin-top: -14mm; }
+  .auth .row { display: flex; justify-content: space-between; width: 203mm; margin-left: -4mm; }
+  .auth .field { width: 56mm; }
+
+  .qr { position: absolute; right: 3mm; top: 110.5mm; width: 25mm; text-align: center; }
+  .qr .box { position: relative; width: 25mm; height: 25mm; padding: 1.5mm; background: #fff; }
+  .qr .box span { position: absolute; width: 5.5mm; height: 5.5mm; border: .5mm solid var(--gold); pointer-events: none; }
+  .qr .box .a { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+  .qr .box .b { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+  .qr .box .c { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+  .qr .box .d { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+  .qr .label { margin-top: 3mm; white-space: nowrap; margin-left: -4mm; margin-right: -4mm; }
+
+  /* footer */
+  .thanks { position: absolute; left: 0; right: 0; bottom: 8.5mm; font: italic 400 4.9mm/1 var(--italic); }
+  .disclaimer { position: absolute; left: 0; right: 0; bottom: 3mm; font: 400 2.6mm/1 var(--sans); color: #2c3a4f; }
+</style>
+</head>
+<body>
+<div class="certificate">
+  {% if cert.status == 'REVOKED' %}
+  <div class="revoked-stamp">REVOKED — NOT VALID</div>
+  {% endif %}
+
+  <!-- corner ornament (reused) -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <g id="orn" fill="none" stroke="#C69A45" stroke-width="1.1" stroke-linecap="round">
+        <path d="M3 3 H30"/><path d="M3 3 V30"/>
+        <path d="M8 8 H20 C26 8 26 14 21 14 C17 14 17 10 20 10"/>
+        <path d="M8 8 V20 C8 26 14 26 14 21 C14 17 10 17 10 20"/>
+        <path d="M13 13 C19 13 22 19 17 23 C22 24 27 21 28 16" />
+        <path d="M13 13 C13 19 19 22 23 17 C24 22 21 27 16 28" />
+        <circle cx="13" cy="13" r="1.6" fill="#C69A45" stroke="none"/>
+      </g>
+    </defs>
+  </svg>
+  <svg class="corner tl" viewBox="0 0 34 34"><use href="#orn"/></svg>
+  <svg class="corner tr" viewBox="0 0 34 34"><use href="#orn"/></svg>
+  <svg class="corner bl" viewBox="0 0 34 34"><use href="#orn"/></svg>
+  <svg class="corner br" viewBox="0 0 34 34"><use href="#orn"/></svg>
+
+  <!-- watermark: blood drop with heart -->
+  <svg class="watermark" viewBox="0 0 100 130">
+    <path d="M50 4 C50 4 8 52 8 82 A42 42 0 0 0 92 82 C92 52 50 4 50 4Z" fill="#17365D"/>
+    <path d="M50 100 C30 86 28 70 40 66 C45 64.500 49 67 50 71 C51 67 55 64.500 60 66 C72 70 70 86 50 100Z" fill="#FBF8F1"/>
+  </svg>
+
+  <div class="content">
+    <!-- emblem -->
+    <svg class="emblem" viewBox="0 0 100 120">
+      <path d="M50 4 C50 4 10 48 10 76 A40 40 0 0 0 90 76 C90 48 50 4 50 4Z" fill="#D62839" stroke="#C69A45" stroke-width="3"/>
+      <path d="M50 22 C38 40 22 56 22 74" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+      <path d="M58 98 C40 86 38 72 48 68 C53 66.500 57 69 58 73 C59 69 63 66.500 68 68 C78 72 76 86 58 98Z" fill="#D62839" stroke="#FBF8F1" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+    <div class="brand">BLOODCY</div>
+    <div class="tagline">SMART BLOOD EMERGENCY COORDINATION SYSTEM</div>
+    <div class="divider">
+      <i></i>
+      <svg viewBox="0 0 20 28"><path d="M10 1 C10 1 2 11 2 18 A8 8 0 0 0 18 18 C18 11 10 1 10 1Z" fill="#D62839"/></svg>
+      <i></i>
+    </div>
+
+    <h1>CERTIFICATE OF APPRECIATION</h1>
+    <h2>BLOOD DONATION COMPLETION</h2>
+
+    <p class="presented">This certificate is proudly presented to</p>
+    <div class="name" data-field="donor_name">{{ cert.donor_name }}</div>
+    <p class="recognition">In recognition of a successfully completed blood donation, confirmed by authorised medical personnel.</p>
+
+    <div class="info">
+      <div class="field"><div class="value" data-field="donor_id">{{ cert.donor_code }}</div><div class="label">DONOR ID</div></div>
+      <div class="field"><div class="value" data-field="certificate_id">{{ cert.certificate_id }}</div><div class="label">CERTIFICATE ID</div></div>
+      <div class="field"><div class="value" data-field="donation_date">{{ cert.donation_date }}</div><div class="label">DONATION DATE</div></div>
+      <div class="field"><div class="value" data-field="blood_bank_name">{{ cert.blood_bank_name }}</div><div class="label">BLOOD BANK</div></div>
+    </div>
+
+    <div class="auth">
+      <div class="row">
+        <div class="field"><div class="value" data-field="medical_staff">{{ cert.issued_by_name }}</div><div class="label">AUTHORISED MEDICAL STAFF</div></div>
+        <div class="field"><div class="value" data-field="hospital_name">{{ cert.hospital_name }}</div><div class="label">BLOOD BANK / HOSPITAL NAME</div></div>
+        <div class="field"><div class="value" data-field="issue_date">{{ cert.issue_date }}</div><div class="label">CERTIFICATE ISSUE DATE</div></div>
+      </div>
+    </div>
+
+    <div class="qr" data-field="qr_code" title="Scan to verify at {{ verify_url }}">
+      <div class="box">
+        {{ qr_svg | safe }}
+        <span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span>
+      </div>
+      <div class="label">VERIFICATION QR</div>
+    </div>
+
+    <p class="thanks">Thank you for being part of the BLOODCY blood donation initiative.</p>
+    <p class="disclaimer">This certificate acknowledges a completed donation recorded and confirmed by authorised medical personnel. It is not a medical fitness certificate.</p>
+  </div>
+</div>
+</body>
+</html>

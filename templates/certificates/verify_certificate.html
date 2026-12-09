@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLOODCY Certificate Verification</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+</head>
+<body class="bg-[#F5F7FA] text-[#172B4D] font-['Inter',sans-serif] min-h-screen flex flex-col">
+  <header class="bg-white border-b border-[#EAECF0] px-4 sm:px-8 h-16 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded bg-[#D62839] text-white flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">water_drop</span>
+      </div>
+      <div>
+        <span class="font-bold text-[18px] text-[#17365D] tracking-tight">BLOODCY</span>
+        <span class="hidden sm:inline-block text-[13px] text-[#667085] ml-2">Smart Blood Emergency Coordination System</span>
+      </div>
+    </a>
+    <span class="px-3 py-1 rounded-full bg-[#EBF1FF] text-[#103158] text-xs font-semibold">Public Certificate Verification</span>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center p-4 sm:p-8">
+    <section class="bg-white rounded-xl border border-[#EAECF0] shadow-sm max-w-lg w-full p-6 sm:p-8 flex flex-col gap-5">
+      {% if cert %}
+        <div class="flex items-center justify-between border-b border-[#EAECF0] pb-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#667085]">BLOODCY Platform Acknowledgement</p>
+            <h1 class="text-xl font-bold text-[#17365D] mt-1">Certificate Record</h1>
+          </div>
+          {% if cert.status == 'VALID' %}
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E8F7EE] text-[#005228] text-xs font-bold">
+              <span class="material-symbols-outlined text-[16px]">verified</span>
+              VALID
+            </span>
+          {% else %}
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFEDEB] text-[#92001C] text-xs font-bold">
+              <span class="material-symbols-outlined text-[16px]">block</span>
+              REVOKED
+            </span>
+          {% endif %}
+        </div>
+
+        <dl class="grid grid-cols-1 gap-3.5 text-sm">
+          <div class="p-3.5 rounded-lg bg-[#F8FAFC] border border-[#EAECF0] flex justify-between items-center gap-4">
+            <dt class="text-[#667085] font-medium">Certificate ID</dt>
+            <dd class="font-['Source_Code_Pro',monospace] font-bold text-[#17365D]">{{ cert.certificate_id }}</dd>
+          </div>
+          <div class="p-3.5 rounded-lg bg-[#F8FAFC] border border-[#EAECF0] flex justify-between items-center gap-4">
+            <dt class="text-[#667085] font-medium">Certificate Type</dt>
+            <dd class="font-semibold text-[#172B4D]">{{ cert.certificate_title }}</dd>
+          </div>
+          {% if cert.milestone_count %}
+          <div class="p-3.5 rounded-lg bg-[#F8FAFC] border border-[#EAECF0] flex justify-between items-center gap-4">
+            <dt class="text-[#667085] font-medium">Milestone Count</dt>
+            <dd class="font-bold text-[#17365D]">{{ cert.milestone_count }} Confirmed Donations</dd>
+          </div>
+          {% endif %}
+          <div class="p-3.5 rounded-lg bg-[#F8FAFC] border border-[#EAECF0] flex justify-between items-center gap-4">
+            <dt class="text-[#667085] font-medium">Issue Date</dt>
+            <dd class="font-['Source_Code_Pro',monospace] font-semibold text-[#172B4D]">{{ cert.issue_date }}</dd>
+          </div>
+          <div class="p-3.5 rounded-lg bg-[#F8FAFC] border border-[#EAECF0] flex justify-between items-center gap-4">
+            <dt class="text-[#667085] font-medium">Status</dt>
+            <dd class="font-bold {{ 'text-[#219653]' if cert.status == 'VALID' else 'text-[#D62839]' }}">{{ cert.status }}</dd>
+          </div>
+        </dl>
+
+        <p class="text-xs text-[#667085] leading-relaxed border-t border-[#EAECF0] pt-4">
+          Verified by the <strong>BLOODCY</strong> Smart Blood Emergency Coordination System.
+          For donor privacy, personal contact and medical details are not displayed publicly.
+          This acknowledgement is not a medical fitness certificate.
+        </p>
+      {% else %}
+        <div class="text-center py-6 flex flex-col items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-[#FFEDEB] text-[#92001C] flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]">search_off</span>
+          </div>
+          <h1 class="text-lg font-bold text-[#17365D]">Certificate Not Found</h1>
+          <p class="text-sm text-[#667085]">No BLOODCY certificate matches the requested identifier.</p>
+        </div>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

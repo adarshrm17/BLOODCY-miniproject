@@ -1,0 +1,536 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Donor Verification — BLOODCY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3ca23e5b8859deb5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#17365D',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#EBF1FF',
+        'on-primary-tint': '#103158',
+        'blood-red': '#D62839',
+        'on-blood-red': '#FFFFFF',
+        'blood-red-tint': '#FFEDEB',
+        'on-blood-red-tint': '#92001C',
+        'success': '#219653',
+        'on-success': '#00210D',
+        'success-tint': '#E8F7EE',
+        'on-success-tint': '#005228',
+        'warning': '#F2994A',
+        'on-warning': '#2F1500',
+        'warning-tint': '#FFEDE3',
+        'on-warning-tint': '#6E3900',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-tint': '#EEF0FF',
+        'on-info-tint': '#002A78',
+        'background': '#F5F7FA',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F8FAFC',
+        'on-surface': '#172B4D',
+        'on-surface-muted': '#667085',
+        'outline': '#D0D5DD',
+        'outline-subtle': '#EAECF0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      }
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
+    
+    /* Dark Mode (Black & White Theme) Overrides */
+    html.dark, html.dark body {
+      background-color: #0F172A !important;
+      color: #F8FAFC !important;
+    }
+    html.dark .bg-surface {
+      background-color: #1E293B !important;
+      color: #F8FAFC !important;
+    }
+    html.dark .bg-surface-subtle {
+      background-color: #0F172A !important;
+      color: #CBD5E1 !important;
+    }
+    html.dark .bg-background {
+      background-color: #0F172A !important;
+    }
+    html.dark .text-on-surface {
+      color: #F8FAFC !important;
+    }
+    html.dark .text-on-surface-muted {
+      color: #94A3B8 !important;
+    }
+    html.dark .border-outline-subtle {
+      border-color: #334155 !important;
+    }
+    html.dark .border-outline {
+      border-color: #475569 !important;
+    }
+    html.dark header {
+      background-color: #1E293B !important;
+      border-color: #334155 !important;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen flex lg:h-screen lg:overflow-hidden">
+    <div id="drawer-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-primary/40 z-40 hidden lg:hidden"></div>
+
+    <!-- Donor Sidebar -->
+    <aside id="sidebar" class="fixed lg:static top-0 left-0 z-50 w-64 h-screen bg-primary text-on-primary flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+      <div class="p-4 flex flex-col gap-4 flex-1 min-h-0 overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded bg-blood-red text-on-blood-red flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span>
+            </div>
+            <span class="font-headline text-title-lg text-on-primary">BLOODCY</span>
+          </div>
+          <button type="button" onclick="toggleSidebar()" aria-label="Close navigation" class="lg:hidden text-on-primary/80 hover:text-on-primary">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <div class="px-3 py-2 rounded bg-surface/10 flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-primary/80">Role</span>
+          <span class="font-label text-label-sm text-on-primary">Donor Portal</span>
+        </div>
+
+        <nav aria-label="Donor navigation" class="flex flex-col gap-0.5">
+          <a href="/donor/dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="/donor/dashboard#emergency-requests" class="flex items-center justify-between px-3 py-2 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emergency</span>
+              <span>Emergency Requests</span>
+            </span>
+          </a>
+          <a href="/donor/dashboard#donation-history" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span>Donation History</span>
+          </a>
+          <a href="/donor/dashboard#certificates" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">workspace_premium</span>
+            <span>Certificates</span>
+          </a>
+          <a href="/donor/verification" class="flex items-center gap-3 px-3 py-2 rounded bg-surface/15 text-on-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+            <span>Verification</span>
+          </a>
+          <a href="/donor/rewards" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">card_giftcard</span>
+            <span>Rewards</span>
+          </a>
+          <a href="/donor/dashboard#profile" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span>Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary/15 shrink-0">
+        <a href="/logout" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0 lg:h-screen lg:min-h-0 lg:overflow-y-auto">
+      <header class="sticky top-0 z-30 bg-surface border-b border-outline-subtle h-16 shrink-0 px-4 sm:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleSidebar()" aria-label="Open navigation" class="lg:hidden w-9 h-9 rounded flex items-center justify-center text-on-surface hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[22px]">menu</span>
+          </button>
+          <h1 class="font-headline text-title-lg text-on-surface">Multi-Level Donor Verification</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          {% include '_notification_bell.html' %}
+          <!-- Dark / Light Mode Toggle -->
+          <button type="button" onclick="toggleTheme()" id="theme-toggle-btn" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-subtle border border-outline-subtle" title="Toggle Dark / Light Mode">
+            <span class="material-symbols-outlined text-[20px]" id="theme-toggle-icon">dark_mode</span>
+          </button>
+
+          <!-- Current Real Status Badge -->
+          {% set cur_badge = verification.verification_badge if verification else 'UNVERIFIED' %}
+          {% if cur_badge == 'MEDICALLY_CONFIRMED' %}
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-info-tint text-on-info-tint font-label text-label-sm font-semibold">
+              <span class="material-symbols-outlined text-[14px]">medical_services</span>
+              <span>Medically Confirmed</span>
+            </span>
+          {% elif cur_badge == 'VERIFIED' %}
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-tint text-on-success-tint font-label text-label-sm font-semibold">
+              <span class="material-symbols-outlined text-[14px]">verified_user</span>
+              <span>Verified</span>
+            </span>
+          {% else %}
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-tint text-on-warning-tint font-label text-label-sm font-semibold">
+              <span class="material-symbols-outlined text-[14px]">schedule</span>
+              <span>Unverified</span>
+            </span>
+          {% endif %}
+          <div class="w-9 h-9 rounded-full bg-primary-tint text-on-primary-tint flex items-center justify-center font-label text-label-md">{{ (donor.full_name[:2] if donor and donor.full_name else 'AM')|upper }}</div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto flex flex-col gap-6">
+        <!-- Clinical Safeguard Policy Notice -->
+        <section class="bg-info-tint/60 border border-info/30 rounded-md p-4 flex items-start gap-3">
+          <span class="material-symbols-outlined text-[20px] text-on-info-tint shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <p class="font-body text-body-sm text-on-info-tint">
+            <strong>Medical Safeguard Policy:</strong> Contact and Government ID verification confirm identity and contact reliability only. Level 3 Medical Confirmation is exclusively recorded by qualified hospital medical personnel after clinical safety screening.
+          </p>
+        </section>
+
+        <!-- 3-Step Verification Cards -->
+        <section class="bg-surface rounded-md border border-outline-subtle shadow-sm p-6 flex flex-col gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Your Verification Journey</h2>
+              <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Complete each verification tier to qualify for emergency blood coordination alerts.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Level 1: Account & OTP -->
+            <article class="rounded-md border border-outline-subtle bg-surface-subtle p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-muted font-bold">LEVEL 1</span>
+                {% if verification and verification.otp_verified %}
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-tint text-on-success-tint font-label text-label-sm font-semibold">Verified</span>
+                {% else %}
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-label text-label-sm font-semibold">Pending OTP</span>
+                {% endif %}
+              </div>
+              <h3 class="font-headline text-title-md text-on-surface">Contact &amp; Declaration</h3>
+              <ul class="flex flex-col gap-2 font-body text-body-sm text-on-surface-muted">
+                <li class="flex items-center gap-2 text-on-surface">
+                  <span class="material-symbols-outlined text-[16px] text-success">check_circle</span> Registration completed
+                </li>
+                <li class="flex items-center gap-2 text-on-surface">
+                  <span class="material-symbols-outlined text-[16px] text-success">check_circle</span> Voluntary declaration signed
+                </li>
+                <li class="flex items-center gap-2 text-on-surface">
+                  {% if verification and verification.otp_verified %}
+                    <span class="material-symbols-outlined text-[16px] text-success">check_circle</span> OTP verified
+                  {% else %}
+                    <span class="material-symbols-outlined text-[16px] text-warning">pending</span> Phone verification pending
+                  {% endif %}
+                </li>
+              </ul>
+
+              <!-- Interactive OTP Verification Box (if unverified) -->
+              {% if not verification or not verification.otp_verified %}
+              <div class="mt-3 pt-3 border-t border-outline-subtle flex flex-col gap-2.5">
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="requestOtpCode()" id="btn-request-otp" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm hover:opacity-90">
+                    Send Code
+                  </button>
+                  <span id="otp-timer-msg" class="text-on-surface-muted text-body-xs font-mono"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="text" id="otp-input" maxlength="6" placeholder="6-digit OTP" class="w-32 px-2.5 py-1.5 text-center font-mono text-mono-md border border-outline rounded bg-surface text-on-surface">
+                  <button type="button" onclick="verifyOtpCode()" class="px-3 py-1.5 rounded bg-success text-on-success font-label text-label-sm hover:opacity-90">
+                    Verify
+                  </button>
+                </div>
+                <p id="otp-feedback" class="text-body-xs"></p>
+              </div>
+              {% endif %}
+            </article>
+
+            <!-- Level 2: Government ID Review -->
+            <article class="rounded-md border border-outline-subtle bg-surface-subtle p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-muted font-bold">LEVEL 2</span>
+                {% if verification and verification.id_status == 'VERIFIED' %}
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-tint text-on-success-tint font-label text-label-sm font-semibold">Verified</span>
+                {% elif verification and verification.id_status == 'PENDING_REVIEW' %}
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-label text-label-sm font-semibold">Under Review</span>
+                {% elif verification and verification.id_status == 'REJECTED' %}
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blood-red-tint text-on-blood-red-tint font-label text-label-sm font-semibold">Rejected</span>
+                {% else %}
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-outline-subtle text-on-surface-muted font-label text-label-sm font-semibold">Not Submitted</span>
+                {% endif %}
+              </div>
+              <h3 class="font-headline text-title-md text-on-surface">Identity Review</h3>
+              
+              {% if verification and verification.id_status == 'VERIFIED' %}
+                <ul class="flex flex-col gap-2 font-body text-body-sm text-on-surface-muted">
+                  <li class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined text-[16px] text-success">check_circle</span> {{ verification.id_document_type }} (#{{ verification.id_document_number }})</li>
+                  <li class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined text-[16px] text-success">check_circle</span> Identity Status: Approved</li>
+                  <li class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined text-[16px] text-success">check_circle</span> Admin review cleared</li>
+                </ul>
+              {% elif verification and verification.id_status == 'PENDING_REVIEW' %}
+                <p class="font-body text-body-sm text-warning font-medium">Your {{ verification.id_document_type }} (#{{ verification.id_document_number }}) has been submitted and is currently queued for administrator verification.</p>
+              {% elif verification and verification.id_status == 'REJECTED' %}
+                <div class="p-2.5 rounded bg-blood-red-tint text-on-blood-red-tint font-body text-body-sm">
+                  <strong>ID Rejected:</strong> {{ verification.id_rejection_reason }}
+                </div>
+                <button type="button" onclick="document.getElementById('id-upload-form').classList.toggle('hidden')" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm hover:opacity-90">
+                  Resubmit ID
+                </button>
+              {% endif %}
+
+              <!-- ID Upload Form (if NOT_SUBMITTED or REJECTED) -->
+              <form id="id-upload-form" class="{{ 'hidden' if verification and verification.id_status in ('VERIFIED', 'PENDING_REVIEW') else 'flex' }} flex-col gap-2.5 mt-2" onsubmit="submitIdDocument(event)">
+                <label class="font-label text-label-xs text-on-surface-muted">Document Type</label>
+                <select id="doc-type-input" required class="px-2.5 py-1.5 border border-outline rounded bg-surface text-on-surface font-body text-body-sm">
+                  <option value="NATIONAL_ID">National ID / Aadhaar</option>
+                  <option value="PASSPORT">Passport</option>
+                  <option value="DRIVING_LICENSE">Driving License</option>
+                  <option value="VOTER_ID">Voter ID</option>
+                </select>
+
+                <label class="font-label text-label-xs text-on-surface-muted">Document Number</label>
+                <input type="text" id="doc-number-input" required placeholder="e.g. NAT-4410-BLR" class="px-2.5 py-1.5 border border-outline rounded bg-surface text-on-surface font-mono text-body-sm">
+
+                <button type="submit" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm hover:opacity-90 mt-1">
+                  Submit ID
+                </button>
+                <p id="id-feedback" class="text-body-xs"></p>
+              </form>
+            </article>
+
+            <!-- Level 3: Medical Confirmation -->
+            {% set l3_status = verification.medical_status if verification and verification.medical_status else ('APPROVED' if verification and verification.verification_badge == 'MEDICALLY_CONFIRMED' else 'PENDING_REVIEW') %}
+            <article class="rounded-md border {{ 'border-info bg-info-tint/20' if l3_status == 'APPROVED' else ('border-blood-red/40 bg-blood-red-tint/15' if l3_status == 'REJECTED' else 'border-outline-subtle bg-surface-subtle') }} p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm font-bold {{ 'text-on-info-tint' if l3_status == 'APPROVED' else ('text-on-blood-red-tint' if l3_status == 'REJECTED' else 'text-on-surface-muted') }}">LEVEL 3</span>
+                {% if l3_status == 'APPROVED' or (verification and verification.verification_badge == 'MEDICALLY_CONFIRMED') %}
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-info-tint text-on-info-tint font-label text-label-sm font-semibold">Confirmed</span>
+                {% elif l3_status == 'REJECTED' %}
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blood-red-tint text-on-blood-red-tint font-label text-label-sm font-semibold">Rejected</span>
+                {% elif l3_status == 'FURTHER_REVIEW_REQUIRED' %}
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-label text-label-sm font-semibold">Further Review</span>
+                {% else %}
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-outline-subtle text-on-surface-muted font-label text-label-sm">Clinical Review</span>
+                {% endif %}
+              </div>
+              <h3 class="font-headline text-title-md text-on-surface">Medical Staff Confirmation</h3>
+              <ul class="flex flex-col gap-2 font-body text-body-sm text-on-surface-muted">
+                {% if l3_status == 'APPROVED' or (verification and verification.verification_badge == 'MEDICALLY_CONFIRMED') %}
+                  <li class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined text-[16px] text-info">medical_services</span> Eligible for emergency pool</li>
+                  <li class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined text-[16px] text-info">person</span> Verified by: {{ verification.medical_reviewer_name or 'Medical Staff' }}</li>
+                  {% if verification.medical_decided_at or verification.medically_confirmed_at %}
+                  <li class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined text-[16px] text-info">event</span> Decision Date: {{ (verification.medical_decided_at or verification.medically_confirmed_at)|string }}</li>
+                  {% endif %}
+                  <li class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined text-[16px] text-info">notes</span> Notes: {{ verification.medical_decision_reason or verification.medical_notes or 'Screened & confirmed' }}</li>
+                {% elif l3_status == 'REJECTED' %}
+                  <li class="p-2.5 rounded bg-blood-red-tint text-on-blood-red-tint">
+                    <strong>Clinical Review Rejected:</strong> {{ verification.medical_decision_reason or verification.medical_notes or 'Deferred during clinical screening.' }}
+                  </li>
+                  {% if verification.medical_decided_at %}
+                  <li class="text-on-surface-muted text-body-xs">Decision Date: {{ verification.medical_decided_at }}</li>
+                  {% endif %}
+                {% elif l3_status == 'FURTHER_REVIEW_REQUIRED' %}
+                  <li class="p-2.5 rounded bg-warning-tint text-on-warning-tint">
+                    <strong>Further Clinical Review Required:</strong> {{ verification.medical_decision_reason or verification.medical_notes or 'Please visit a partner hospital for follow-up screening.' }}
+                  </li>
+                  {% if verification.medical_decided_at %}
+                  <li class="text-on-surface-muted text-body-xs">Updated: {{ verification.medical_decided_at }}</li>
+                  {% endif %}
+                {% else %}
+                  <li class="flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined text-[16px] text-on-surface-muted">info</span> Level 3 requires hospital medical staff review.</li>
+                  <li class="text-on-surface-muted text-body-xs">When you visit a partner hospital for donation or health screening, an authorized medical officer records this status.</li>
+                {% endif %}
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- Declaration & Audit Trail -->
+        {% if declaration %}
+        <section class="bg-surface rounded-md border border-outline-subtle shadow-sm p-6 flex flex-col gap-3">
+          <h3 class="font-headline text-title-md text-on-surface">Signed Voluntary Declaration</h3>
+          <p class="font-body text-body-sm text-on-surface-muted italic">"{{ declaration.declaration_text }}"</p>
+          <div class="flex items-center justify-between text-body-xs text-on-surface-muted mt-2">
+            <span>Signed by: <strong>{{ declaration.signer_name }}</strong></span>
+            <span>Version: <strong>{{ declaration.declaration_version }}</strong></span>
+            <span>Date: <strong>{{ declaration.submitted_at }}</strong></span>
+          </div>
+        </section>
+        {% endif %}
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const CSRF_TOKEN = "{{ csrf_token }}";
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('drawer-backdrop').classList.toggle('hidden');
+    }
+
+    // Theme (Dark / Light Mode)
+    function initTheme() {
+      const saved = localStorage.getItem('bloodcy-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+        document.getElementById('theme-toggle-icon').textContent = 'light_mode';
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.getElementById('theme-toggle-icon').textContent = 'dark_mode';
+      }
+    }
+
+    function toggleTheme() {
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('bloodcy-theme', 'light');
+        document.getElementById('theme-toggle-icon').textContent = 'dark_mode';
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('bloodcy-theme', 'dark');
+        document.getElementById('theme-toggle-icon').textContent = 'light_mode';
+      }
+    }
+    initTheme();
+
+    // OTP Request
+    async function requestOtpCode() {
+      const btn = document.getElementById('btn-request-otp');
+      const feedback = document.getElementById('otp-feedback');
+      btn.disabled = true;
+      feedback.textContent = 'Requesting verification code...';
+      feedback.className = 'text-body-xs text-info';
+
+      try {
+        const res = await fetch('/api/donor/otp/request', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': CSRF_TOKEN
+          }
+        });
+        const data = await res.json();
+        if (data.success) {
+          feedback.textContent = data.message;
+          feedback.className = 'text-body-xs text-success';
+          if (data.dev_otp) {
+            document.getElementById('otp-input').value = data.dev_otp;
+            feedback.textContent += ` [Development Demo Code: ${data.dev_otp}]`;
+          }
+        } else {
+          feedback.textContent = data.error || 'Failed to send verification code.';
+          feedback.className = 'text-body-xs text-blood-red';
+        }
+      } catch (err) {
+        console.error(err);
+        feedback.textContent = 'Network error while requesting code.';
+        feedback.className = 'text-body-xs text-blood-red';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // OTP Verify
+    async function verifyOtpCode() {
+      const code = document.getElementById('otp-input').value.trim();
+      const feedback = document.getElementById('otp-feedback');
+      if (!code || code.length !== 6) {
+        feedback.textContent = 'Please enter a valid 6-digit verification code.';
+        feedback.className = 'text-body-xs text-blood-red';
+        return;
+      }
+
+      feedback.textContent = 'Verifying...';
+      feedback.className = 'text-body-xs text-info';
+
+      try {
+        const res = await fetch('/api/donor/otp/verify', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': CSRF_TOKEN
+          },
+          body: JSON.stringify({ otp: code })
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert('Success: ' + data.message);
+          window.location.reload();
+        } else {
+          feedback.textContent = data.error || 'Verification failed.';
+          feedback.className = 'text-body-xs text-blood-red';
+        }
+      } catch (err) {
+        console.error(err);
+        feedback.textContent = 'Network error during verification.';
+        feedback.className = 'text-body-xs text-blood-red';
+      }
+    }
+
+    // ID Document Submission
+    async function submitIdDocument(e) {
+      e.preventDefault();
+      const docType = document.getElementById('doc-type-input').value;
+      const docNumber = document.getElementById('doc-number-input').value.trim();
+      const feedback = document.getElementById('id-feedback');
+
+      if (!docNumber) {
+        feedback.textContent = 'Document number is required.';
+        feedback.className = 'text-body-xs text-blood-red';
+        return;
+      }
+
+      feedback.textContent = 'Submitting government ID...';
+      feedback.className = 'text-body-xs text-info';
+
+      try {
+        const res = await fetch('/api/donor/verification/id', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': CSRF_TOKEN
+          },
+          body: JSON.stringify({ document_type: docType, document_number: docNumber })
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert('Success: ' + data.message);
+          window.location.reload();
+        } else {
+          feedback.textContent = data.error || 'Failed to submit ID.';
+          feedback.className = 'text-body-xs text-blood-red';
+        }
+      } catch (err) {
+        console.error(err);
+        feedback.textContent = 'Network error during ID submission.';
+        feedback.className = 'text-body-xs text-blood-red';
+      }
+    }
+  </script>
+</body></html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BLOODCY Milestone Certificate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital@1&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  :root {
+    --navy: #17365D; --gold: #C69A45; --red: #D62839; --ivory: #FBF8F1;
+    --sans: "Montserrat", Arial, sans-serif;
+    --script: "Great Vibes", "Brush Script MT", cursive;
+    --italic: "Lora", Georgia, serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e6df; }
+  body { display: flex; justify-content: center; }
+  @media print { html, body { background: none; } }
+
+  .certificate {
+    position: relative; width: 297mm; height: 210mm; overflow: hidden;
+    background: var(--ivory); color: var(--navy); text-align: center;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .revoked-stamp {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%) rotate(-18deg);
+    border: 2mm solid rgba(214, 40, 57, 0.78);
+    color: rgba(214, 40, 57, 0.82);
+    background: rgba(251, 248, 241, 0.9);
+    padding: 4mm 12mm;
+    font: 800 14mm/1 var(--sans);
+    letter-spacing: 1.5mm;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  /* badge */
+  .badge { position: absolute; top: 15mm; right: 27mm; width: 30mm; }
+  .badge .n { font: 800 11px var(--sans); }
+
+  .content { position: absolute; left: 50mm; right: 50mm; top: 36mm; }
+  h1 { font: 800 17mm/1 var(--sans); letter-spacing: .6mm; }
+  .sub { display: inline-block; margin-top: 3mm; padding: 0 8mm 1.6mm;
+    font: 500 5mm/1 var(--sans); letter-spacing: 1.2mm; border-bottom: .35mm solid var(--navy); }
+  .kind { font: 700 4mm/1 var(--sans); letter-spacing: 1.1mm; color: var(--gold); margin-top: 4mm; padding-left: 1.1mm; }
+  .presented { font: 500 3mm/1 var(--sans); letter-spacing: .35mm; margin-top: 7mm; }
+
+  .name {
+    height: 22mm; margin: 2mm auto 0; width: 150mm;
+    display: flex; align-items: flex-end; justify-content: center;
+    font: 400 {{ name_font_mm or '15mm' }}/1.05 var(--script); padding-bottom: 1mm;
+    border-bottom: .35mm solid var(--gold);
+    overflow: hidden; text-align: center; overflow-wrap: anywhere;
+  }
+  .achieved { font: 700 4.4mm/1 var(--sans); letter-spacing: .5mm; margin-top: 6mm; }
+  .text { font: italic 400 3.9mm/1.55 var(--italic); margin: 3mm auto 0; width: 165mm; }
+  .blank { display: inline-block; min-width: 14mm; height: 4.2mm; vertical-align: bottom;
+    border-bottom: .3mm solid var(--gold); text-align: center; font: 700 3.6mm/1 var(--sans); font-style: normal; }
+
+  /* fields */
+  .field .value { height: 6.5mm; display: flex; align-items: flex-end; justify-content: center;
+    font: 600 3.1mm/1.1 var(--sans); padding-bottom: 1mm; border-bottom: .35mm solid var(--navy);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .label { font: 600 2.8mm/1 var(--sans); letter-spacing: .3mm; margin-top: 2mm; }
+  .info { display: flex; justify-content: center; gap: 12mm; margin-top: 9mm; }
+  .info .field { width: 44mm; }
+
+  .sign { position: absolute; bottom: 24mm; width: 48mm; }
+  .sign.l { left: 48mm; } .sign.r { right: 48mm; }
+
+  .qr { position: absolute; bottom: 16mm; left: 50%; margin-left: -9mm; width: 18mm; }
+  .qr .box { position: relative; width: 18mm; height: 18mm; padding: 1mm; background: #fff; }
+  .qr .box span { position: absolute; width: 4mm; height: 4mm; border: .45mm solid var(--gold); pointer-events: none; }
+  .qr .a { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+  .qr .b { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+  .qr .c { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+  .qr .d { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+  .qr .label { margin: 1.5mm -6mm 0; white-space: nowrap; }
+
+  .disclaimer { position: absolute; left: 0; right: 0; bottom: 6mm; font: 400 2.4mm/1.3 var(--sans); color: #2c3a4f; padding: 0 60mm; }
+</style>
+</head>
+<body>
+<div class="certificate">
+  {% if cert.status == 'REVOKED' %}
+  <div class="revoked-stamp">REVOKED — NOT VALID</div>
+  {% endif %}
+
+  <!-- background: triangle pattern + navy/gold waves -->
+  <svg class="bg" viewBox="0 0 297 210" preserveAspectRatio="none">
+    <defs>
+      <pattern id="tri" width="16" height="13.8" patternUnits="userSpaceOnUse">
+        <path d="M0 13.8 L8 0 L16 13.8 Z M-8 0 H8 M8 0 H24" fill="none" stroke="#17365D" stroke-opacity=".06" stroke-width=".25"/>
+      </pattern>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#E8C877"/><stop offset=".45" stop-color="#C69A45"/><stop offset="1" stop-color="#8F6A24"/>
+      </linearGradient>
+      <g id="wave">
+        <path d="M0 0 H152 C122 14 96 22 74 44 C54 64 56 88 34 108 C22 118 10 126 0 131 Z" fill="#17365D"/>
+        <path d="M152 0 H176 C150 18 120 26 98 46 C76 66 78 92 52 114 C36 127 16 134 0 137 V131 C10 126 22 118 34 108 C56 88 54 64 74 44 C96 22 122 14 152 0 Z" fill="url(#gold)"/>
+        <path d="M176 0 H190 C162 22 136 30 114 50 C94 68 96 94 68 118 C50 133 26 140 0 142 V138 C26 136 50 129 66 115 C94 91 92 66 112 48 C134 28 160 20 176 0 Z" fill="#17365D"/>
+      </g>
+    </defs>
+    <rect width="297" height="210" fill="url(#tri)"/>
+    <use href="#wave"/>
+    <use href="#wave" transform="rotate(180 148.5 105)"/>
+    <rect x="3.5" y="3.5" width="290" height="203" fill="none" stroke="#C69A45" stroke-width=".4" stroke-opacity=".55"/>
+  </svg>
+
+  <!-- milestone badge -->
+  <div class="badge">
+    <svg viewBox="0 0 100 130">
+      <path d="M28 82 L18 124 L36 114 L44 128 L52 88Z M72 82 L82 124 L64 114 L56 128 L48 88Z" fill="#17365D"/>
+      <circle cx="50" cy="48" r="44" fill="url(#gold)"/>
+      <circle cx="50" cy="48" r="38" fill="#17365D" stroke="#FBF8F1" stroke-width="1.2"/>
+      <circle cx="50" cy="48" r="33" fill="none" stroke="#C69A45" stroke-width=".8" stroke-dasharray="1.5 2.5"/>
+      <path d="M50 12 C50 12 40 24 40 31 A10 10 0 0 0 60 31 C60 24 50 12 50 12Z" fill="#D62839"/>
+      <text x="50" y="58" text-anchor="middle" font-family="Montserrat, Arial" font-weight="800" font-size="19" fill="#FBF8F1" data-field="milestone_count">{{ cert.milestone_count }}</text>
+      <text x="50" y="69" text-anchor="middle" font-family="Montserrat, Arial" font-weight="700" font-size="6.5" letter-spacing=".8" fill="#E8C877">DONATIONS</text>
+      <text x="50" y="77" text-anchor="middle" font-family="Montserrat, Arial" font-weight="600" font-size="4.8" letter-spacing="1" fill="#FBF8F1">BLOODCY</text>
+    </svg>
+  </div>
+
+  <div class="content">
+    <h1>CERTIFICATE</h1>
+    <div class="sub">OF MILESTONE</div>
+    <div class="kind">BLOOD DONATION MILESTONE</div>
+    <p class="presented">THIS CERTIFICATE IS PROUDLY PRESENTED TO</p>
+    <div class="name" data-field="donor_name">{{ cert.donor_name }}</div>
+    <p class="achieved">HAS ACHIEVED THE MILESTONE</p>
+    <p class="text">
+      For completing <span class="blank" data-field="milestone_count">{{ cert.milestone_count }}</span> separate voluntary blood donations through the
+      BLOODCY platform, each recorded and confirmed by authorised medical personnel.
+      Your contribution supports voluntary blood donation through the BLOODCY platform.
+    </p>
+    <div class="info">
+      <div class="field"><div class="value" data-field="donor_id">{{ cert.donor_code }}</div><div class="label">DONOR ID</div></div>
+      <div class="field"><div class="value" data-field="certificate_id">{{ cert.certificate_id }}</div><div class="label">CERTIFICATE ID</div></div>
+      <div class="field"><div class="value" data-field="issue_date">{{ cert.issue_date }}</div><div class="label">ISSUE DATE</div></div>
+    </div>
+  </div>
+
+  <div class="sign l"><div class="field"><div class="value" data-field="issued_by">{{ cert.issued_by_name }}</div><div class="label">AUTHORISED SIGNATORY</div></div></div>
+  <div class="sign r"><div class="field"><div class="value" data-field="organisation_name">{{ cert.hospital_name }}</div><div class="label">BLOOD BANK / HOSPITAL NAME</div></div></div>
+
+  <div class="qr" data-field="qr_code" title="Scan to verify at {{ verify_url }}">
+    <div class="box">
+      {{ qr_svg | safe }}
+      <span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span>
+    </div>
+    <div class="label">VERIFICATION QR</div>
+  </div>
+
+  <p class="disclaimer">Thank you for being part of the BLOODCY blood donation initiative. This certificate acknowledges completed donations recorded by authorised medical personnel and is not a medical fitness certificate.</p>
+</div>
+</body>
+</html>

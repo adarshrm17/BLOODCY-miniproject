@@ -1,0 +1,41 @@
+<!-- Centralized Top-Right Notification Bell & Dropdown -->
+<div id="notif-bell-root" class="relative">
+  <button type="button"
+          id="notif-bell-btn"
+          onclick="window.BloodcyNotifications && window.BloodcyNotifications.toggleDropdown()"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-label="Notifications"
+          class="relative w-9 h-9 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-subtle border border-outline-subtle transition-colors">
+    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+    <span id="notif-unread-badge"
+          class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-blood-red text-on-blood-red font-label text-[11px] font-bold flex items-center justify-center tabular-nums">0</span>
+  </button>
+
+  <div id="notif-dropdown"
+       role="region"
+       aria-label="Recent notifications"
+       class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-surface rounded-md border border-outline-subtle shadow-lg z-50 overflow-hidden">
+    <div class="px-4 py-3 border-b border-outline-subtle flex items-center justify-between bg-surface-subtle">
+      <div class="flex items-center gap-2">
+        <span class="font-headline text-sm font-semibold text-on-surface">Notifications</span>
+        <span id="notif-dropdown-count" class="text-xs text-on-surface-muted"></span>
+      </div>
+      <button type="button"
+              onclick="window.BloodcyNotifications && window.BloodcyNotifications.markAllRead()"
+              class="font-label text-xs font-medium text-primary hover:underline">
+        Mark all read
+      </button>
+    </div>
+
+    <div id="notif-dropdown-list" class="max-h-96 overflow-y-auto divide-y divide-outline-subtle">
+      <div class="px-4 py-8 text-center text-sm text-on-surface-muted">Loading notifications...</div>
+    </div>
+
+    <div class="px-4 py-2.5 border-t border-outline-subtle bg-surface-subtle text-center">
+      <a href="/notifications" class="font-label text-xs font-semibold text-primary hover:underline">View All Notifications</a>
+    </div>
+  </div>
+</div>
+<div id="notif-toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+<script src="/static/js/notifications.js"></script>

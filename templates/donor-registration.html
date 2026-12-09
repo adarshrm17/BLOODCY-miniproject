@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Donor Registration — BLOODCY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3ca23e5b8859deb5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#17365D',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#EBF1FF',
+        'on-primary-tint': '#103158',
+        'blood-red': '#D62839',
+        'on-blood-red': '#FFFFFF',
+        'blood-red-tint': '#FFEDEB',
+        'on-blood-red-tint': '#92001C',
+        'success': '#219653',
+        'on-success': '#00210D',
+        'success-tint': '#E8F7EE',
+        'on-success-tint': '#005228',
+        'warning': '#F2994A',
+        'on-warning': '#2F1500',
+        'warning-tint': '#FFEDE3',
+        'on-warning-tint': '#6E3900',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-tint': '#EEF0FF',
+        'on-info-tint': '#002A78',
+        'background': '#F5F7FA',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F8FAFC',
+        'on-surface': '#172B4D',
+        'on-surface-muted': '#667085',
+        'outline': '#D0D5DD',
+        'outline-subtle': '#EAECF0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Public Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-subtle px-4 sm:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded bg-blood-red text-on-blood-red flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">water_drop</span>
+        </div>
+        <div>
+          <span class="font-headline text-title-lg text-primary tracking-tight">BLOODCY</span>
+          <span class="hidden sm:inline-block font-body text-body-sm text-on-surface-muted ml-2">Donor Registration</span>
+        </div>
+      </a>
+      <nav class="flex items-center gap-3" aria-label="Authentication links">
+        <a href="/" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-outline bg-surface font-label text-label-md text-primary hover:bg-surface-subtle transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">login</span>
+          <span>Sign In</span>
+        </a>
+      </nav>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-8 py-8 lg:py-10">
+      <!-- Form Card -->
+      <section id="reg-card" class="bg-surface rounded-md border border-outline-subtle shadow-sm p-6 sm:p-8 flex flex-col gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-outline-subtle pb-5">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Voluntary Donor Registration</h1>
+            <p class="font-body text-body-md text-on-surface-muted mt-1">Register to receive emergency blood coordination alerts. Donations are strictly voluntary and non-monetary.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-tint text-on-warning-tint font-label text-label-sm self-start shrink-0">Starts at Level 1: Unverified</span>
+        </div>
+
+        <div id="form-error-banner" class="hidden rounded border border-blood-red bg-blood-red-tint text-on-blood-red-tint px-4 py-3 flex items-center gap-2 font-body text-body-sm" role="alert">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+          <span id="form-error-text">Please fix the highlighted fields before submitting.</span>
+        </div>
+
+        <form id="donor-reg-form" onsubmit="submitDonorReg(event)" class="flex flex-col gap-5" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Full name</span>
+              <input id="d-name" type="text" placeholder="Arjun Mehta" required class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <span id="err-name" class="hidden font-body text-body-sm text-on-blood-red-tint">Full name is required.</span>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Email address</span>
+              <input id="d-email" type="email" placeholder="arjun.mehta@example.com" required class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <span id="err-email" class="hidden font-body text-body-sm text-on-blood-red-tint">Enter a valid email address.</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Phone number</span>
+              <input id="d-phone" type="tel" placeholder="+91 98765 43210" required class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <span id="err-phone" class="hidden font-body text-body-sm text-on-blood-red-tint">Enter a valid phone number.</span>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Blood group</span>
+              <select id="d-blood" required class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <option value>Select group</option>
+                <option value="O-">O-</option>
+                <option value="O+">O+</option>
+                <option value="A-">A-</option>
+                <option value="A+">A+</option>
+                <option value="B-">B-</option>
+                <option value="B+">B+</option>
+                <option value="AB-">AB-</option>
+                <option value="AB+">AB+</option>
+              </select>
+              <span id="err-blood" class="hidden font-body text-body-sm text-on-blood-red-tint">Select your blood group.</span>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">City / Location</span>
+              <input id="d-location" type="text" placeholder="Bengaluru, Indiranagar" required class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <span id="err-location" class="hidden font-body text-body-sm text-on-blood-red-tint">Location is required.</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="d-pwd" class="font-label text-label-md text-on-surface">Password</label>
+              <div class="relative flex items-center">
+                <input id="d-pwd" type="password" placeholder="Minimum 8 characters" required class="w-full rounded border border-outline bg-surface pl-3.5 pr-11 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <button type="button" onclick="toggleVis(&#39;d-pwd&#39;, &#39;eye-1&#39;)" aria-label="Toggle password visibility" class="absolute right-2.5 w-8 h-8 flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+                  <span id="eye-1" class="material-symbols-outlined text-[18px]">visibility</span>
+                </button>
+              </div>
+              <span id="err-pwd" class="hidden font-body text-body-sm text-on-blood-red-tint">Password must be at least 8 characters.</span>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="d-cpwd" class="font-label text-label-md text-on-surface">Confirm password</label>
+              <div class="relative flex items-center">
+                <input id="d-cpwd" type="password" placeholder="Re-enter password" required class="w-full rounded border border-outline bg-surface pl-3.5 pr-11 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <button type="button" onclick="toggleVis(&#39;d-cpwd&#39;, &#39;eye-2&#39;)" aria-label="Toggle confirm password visibility" class="absolute right-2.5 w-8 h-8 flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+                  <span id="eye-2" class="material-symbols-outlined text-[18px]">visibility</span>
+                </button>
+              </div>
+              <span id="err-cpwd" class="hidden font-body text-body-sm text-on-blood-red-tint">Passwords do not match.</span>
+            </div>
+          </div>
+
+          <!-- Declaration Confirmation -->
+          <div class="bg-surface-subtle rounded-md border border-outline-subtle p-4 flex flex-col gap-3">
+            <h2 class="font-headline text-title-md text-on-surface">Voluntary Donor Declaration</h2>
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input id="d-decl" type="checkbox" class="mt-1 rounded border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface-muted">
+                I confirm that the details provided are accurate, that my blood donation is strictly voluntary and non-monetary, and that final medical eligibility will be determined by qualified hospital medical staff.
+              </span>
+            </label>
+            <span id="err-decl" class="hidden font-body text-body-sm text-on-blood-red-tint">You must accept the donor declaration.</span>
+          </div>
+
+          <!-- Digital E-Signature Pad -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface">Digital E-Signature Pad</span>
+              <button type="button" onclick="clearSig()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-outline bg-surface font-label text-label-sm text-on-surface hover:bg-surface-subtle">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">ink_eraser</span>
+                <span>Clear Signature</span>
+              </button>
+            </div>
+            <div class="relative rounded-md border border-outline bg-surface-subtle overflow-hidden">
+              <canvas id="sig-canvas" width="680" height="150" class="w-full h-36 cursor-crosshair touch-none block"></canvas>
+              <span id="sig-placeholder" class="pointer-events-none absolute inset-0 flex items-center justify-center font-body text-body-sm text-on-surface-muted">Draw your signature here using mouse or touch</span>
+            </div>
+            <span id="err-sig" class="hidden font-body text-body-sm text-on-blood-red-tint">Please provide your digital signature above.</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-2">
+            <a href="/" class="px-5 py-2.5 rounded border border-outline bg-surface font-label text-label-lg text-on-surface text-center hover:bg-surface-subtle">Cancel</a>
+            <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">how_to_reg</span>
+              <span>Complete Donor Registration</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Submission Success Screen -->
+      <section id="reg-success" class="hidden bg-surface rounded-md border border-success/40 shadow-sm p-8 text-center flex-col items-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-success-tint text-on-success-tint flex items-center justify-center">
+          <span class="material-symbols-outlined text-[30px]" aria-hidden="true">check_circle</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-on-surface">Donor Registration Submitted</h2>
+        <p class="font-body text-body-md text-on-surface-muted max-w-md">
+          Your account has been created at <strong class="text-on-warning-tint">Level 1: Unverified</strong>. Complete OTP verification and upload your ID document on your Verification page to unlock Level 2.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="/donor/dashboard" class="px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">Go to Donor Dashboard</a>
+          <a href="/donor/verification" class="px-5 py-2.5 rounded border border-outline bg-surface font-label text-label-lg text-on-surface hover:bg-surface-subtle">Open Verification Journey</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function toggleVis(id, eyeId) {
+      const el = document.getElementById(id);
+      const eye = document.getElementById(eyeId);
+      el.type = el.type === 'password' ? 'text' : 'password';
+      eye.textContent = el.type === 'password' ? 'visibility' : 'visibility_off';
+    }
+
+    const canvas = document.getElementById('sig-canvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let hasSigned = false;
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function startDraw(e) {
+      drawing = true;
+      hasSigned = true;
+      document.getElementById('sig-placeholder').classList.add('hidden');
+      const p = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#17365D';
+    }
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const p = getPos(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    }
+    function endDraw() { drawing = false; }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', moveDraw, { passive: false });
+    window.addEventListener('touchend', endDraw);
+
+    function clearSig() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hasSigned = false;
+      document.getElementById('sig-placeholder').classList.remove('hidden');
+    }
+
+    async function submitDonorReg(e) {
+      e.preventDefault();
+      let valid = true;
+      const checks = [
+        ['d-name', 'err-name', v => v.trim().length >= 2],
+        ['d-email', 'err-email', v => v.includes('@') && v.includes('.')],
+        ['d-phone', 'err-phone', v => v.trim().length >= 7],
+        ['d-blood', 'err-blood', v => v !== ''],
+        ['d-location', 'err-location', v => v.trim().length >= 2],
+        ['d-pwd', 'err-pwd', v => v.length >= 8],
+        ['d-cpwd', 'err-cpwd', v => v === document.getElementById('d-pwd').value && v.length >= 8]
+      ];
+      checks.forEach(([id, errId, fn]) => {
+        const val = document.getElementById(id).value;
+        const ok = fn(val);
+        document.getElementById(errId).classList.toggle('hidden', ok);
+        if (!ok) valid = false;
+      });
+      const declOk = document.getElementById('d-decl').checked;
+      document.getElementById('err-decl').classList.toggle('hidden', declOk);
+      if (!declOk) valid = false;
+
+      document.getElementById('err-sig').classList.toggle('hidden', hasSigned);
+      if (!hasSigned) valid = false;
+
+      document.getElementById('form-error-banner').classList.toggle('hidden', valid);
+      if (!valid) return;
+
+      const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+      const payload = {
+        full_name: document.getElementById('d-name').value.trim(),
+        email: document.getElementById('d-email').value.trim(),
+        phone: document.getElementById('d-phone').value.trim(),
+        blood_group: document.getElementById('d-blood').value,
+        city: document.getElementById('d-location').value.trim(),
+        password: document.getElementById('d-pwd').value,
+        confirm_password: document.getElementById('d-cpwd').value,
+        declaration: declOk,
+        signature_data: hasSigned ? canvas.toDataURL() : null
+      };
+
+      try {
+        const response = await fetch('/api/auth/register/donor', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': csrfToken
+          },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (response.ok && result.success) {
+          document.getElementById('reg-card').classList.add('hidden');
+          document.getElementById('reg-success').classList.remove('hidden');
+          document.getElementById('reg-success').classList.add('flex');
+        } else {
+          const banner = document.getElementById('form-error-banner');
+          const errText = document.getElementById('form-error-text');
+          errText.textContent = result.error || 'Registration failed. Please check form details.';
+          banner.classList.remove('hidden');
+        }
+      } catch (err) {
+        const banner = document.getElementById('form-error-banner');
+        const errText = document.getElementById('form-error-text');
+        errText.textContent = 'Server connection error during donor registration.';
+        banner.classList.remove('hidden');
+      }
+    }
+  </script>
+
+
+</body></html>

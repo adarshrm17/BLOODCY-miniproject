@@ -1,0 +1,402 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Donor Benefits & Rewards — BLOODCY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#17365D', 'on-primary': '#FFFFFF', 'primary-tint': '#EBF1FF', 'on-primary-tint': '#103158',
+        'blood-red': '#D62839', 'on-blood-red': '#FFFFFF', 'blood-red-tint': '#FFEDEB', 'on-blood-red-tint': '#92001C',
+        'success': '#219653', 'on-success': '#00210D', 'success-tint': '#E8F7EE', 'on-success-tint': '#005228',
+        'warning': '#F2994A', 'on-warning': '#2F1500', 'warning-tint': '#FFEDE3', 'on-warning-tint': '#6E3900',
+        'info': '#2563EB', 'on-info': '#FFFFFF', 'info-tint': '#EEF0FF', 'on-info-tint': '#002A78',
+        'background': '#F5F7FA', 'surface': '#FFFFFF', 'surface-subtle': '#F8FAFC',
+        'on-surface': '#172B4D', 'on-surface-muted': '#667085', 'outline': '#D0D5DD', 'outline-subtle': '#EAECF0',
+      },
+      borderRadius: { 'sm': '6px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'full': '9999px' },
+      fontFamily: { 'display': ['"Inter"', 'sans-serif'], 'headline': ['"Inter"', 'sans-serif'], 'body': ['"Inter"', 'sans-serif'], 'label': ['"Inter"', 'sans-serif'], 'mono': ['"Source Code Pro"', 'monospace'] },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen flex lg:h-screen lg:overflow-hidden">
+    <div id="drawer-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-primary/40 z-40 hidden lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed lg:static top-0 left-0 z-50 w-64 h-screen bg-primary text-on-primary flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+      <div class="p-4 flex flex-col gap-4 flex-1 min-h-0 overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded bg-blood-red flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px] text-on-primary">water_drop</span>
+            </div>
+            <span class="font-headline text-[18px] font-semibold text-on-primary">BLOODCY</span>
+          </div>
+          <button onclick="toggleSidebar()" class="lg:hidden text-on-primary/80 hover:text-on-primary">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <div class="px-3 py-2 rounded bg-surface/10 flex items-center justify-between">
+          <span class="text-xs text-on-primary/80">Role</span>
+          <span class="text-xs font-medium text-on-primary">Donor Portal</span>
+        </div>
+        <nav aria-label="Donor navigation" class="flex flex-col gap-0.5">
+          <a href="/donor/dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary text-sm font-medium transition-colors">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span>
+          </a>
+          <a href="/donor/dashboard#emergency-requests" class="flex items-center justify-between px-3 py-2 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary text-sm font-medium transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]">emergency</span>
+              <span>Emergency Requests</span>
+            </span>
+          </a>
+          <a href="/donor/dashboard#donation-history" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary text-sm font-medium transition-colors">
+            <span class="material-symbols-outlined text-[20px]">history</span><span>Donation History</span>
+          </a>
+          <a href="/donor/dashboard#certificates" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary text-sm font-medium transition-colors">
+            <span class="material-symbols-outlined text-[20px]">workspace_premium</span><span>Certificates</span>
+          </a>
+          <a href="/donor/verification" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary text-sm font-medium transition-colors">
+            <span class="material-symbols-outlined text-[20px]">verified_user</span><span>Verification</span>
+          </a>
+          <a href="/donor/rewards" class="flex items-center gap-3 px-3 py-2 rounded bg-surface/15 text-on-primary text-sm font-semibold">
+            <span class="material-symbols-outlined text-[20px]">card_giftcard</span><span>Rewards</span>
+          </a>
+          <a href="/donor/dashboard#profile" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-surface/10 hover:text-on-primary text-sm font-medium transition-colors">
+            <span class="material-symbols-outlined text-[20px]">person</span><span>Profile</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-4 border-t border-on-primary/15 shrink-0">
+        <a href="/logout" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/80 hover:bg-surface/10 text-sm font-medium transition-colors">
+          <span class="material-symbols-outlined text-[20px]">logout</span><span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0 lg:h-screen lg:min-h-0 lg:overflow-y-auto">
+      <header class="sticky top-0 z-30 bg-surface border-b border-outline-subtle h-16 shrink-0 px-4 sm:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleSidebar()" class="lg:hidden w-9 h-9 rounded flex items-center justify-center hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[22px]">menu</span>
+          </button>
+          <h1 class="font-semibold text-lg text-on-surface">Donor Benefits & Rewards</h1>
+        </div>
+        <div class="flex items-center gap-4">
+          {% include '_notification_bell.html' %}
+          <span class="font-mono text-sm text-primary font-bold tabular-nums bg-primary-tint px-3 py-1 rounded-full">
+            {% if wallet %}{{ wallet.available_balance }}{% elif donor %}{{ donor.reward_points }}{% else %}0{% endif %} pts
+          </span>
+          <div class="w-9 h-9 rounded-full bg-primary-tint text-on-primary-tint flex items-center justify-center font-label text-label-md">{{ (donor.full_name[:2] if donor and donor.full_name else 'AM')|upper }}</div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- Non-Monetary Notice -->
+        <div class="bg-primary-tint border border-primary/20 rounded-md p-4 flex items-start gap-3">
+          <span class="material-symbols-outlined text-[20px] text-on-primary-tint shrink-0 mt-0.5">volunteer_activism</span>
+          <p class="text-sm text-on-primary-tint">
+            <strong>Voluntary Recognition Programme:</strong> BLOODCY rewards are <strong>strictly non-monetary</strong> tokens of appreciation.
+            Blood donations remain 100% voluntary, unpaid, and free from financial incentives.
+            Points do <strong>not</strong> affect medical eligibility or donor selection.
+            Participation in the rewards programme is entirely optional.
+          </p>
+        </div>
+
+        <!-- Flash alert for redemption result -->
+        <div id="alert-box" class="hidden rounded-md p-4 text-sm font-medium"></div>
+
+        <!-- Wallet Summary -->
+        <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {% set avail = wallet.available_balance if wallet else (donor.reward_points if donor else 0) %}
+          {% set earned = wallet.total_earned if wallet else avail %}
+          {% set redeemed = wallet.total_redeemed if wallet else 0 %}
+          {% set conf_count = wallet.confirmations|length if wallet and wallet.confirmations is defined else 0 %}
+
+          <div class="bg-surface rounded-md border border-outline-subtle shadow-sm p-4 flex flex-col gap-1">
+            <span class="text-xs text-on-surface-muted font-medium">Available Points</span>
+            <span class="text-2xl font-bold text-primary tabular-nums">{{ avail }}</span>
+          </div>
+          <div class="bg-surface rounded-md border border-outline-subtle shadow-sm p-4 flex flex-col gap-1">
+            <span class="text-xs text-on-surface-muted font-medium">Total Earned</span>
+            <span class="text-2xl font-bold text-success tabular-nums">{{ earned }}</span>
+          </div>
+          <div class="bg-surface rounded-md border border-outline-subtle shadow-sm p-4 flex flex-col gap-1">
+            <span class="text-xs text-on-surface-muted font-medium">Total Redeemed</span>
+            <span class="text-2xl font-bold text-warning tabular-nums">{{ redeemed }}</span>
+          </div>
+          <div class="bg-surface rounded-md border border-outline-subtle shadow-sm p-4 flex flex-col gap-1">
+            <span class="text-xs text-on-surface-muted font-medium">Confirmed Donations</span>
+            <span class="text-2xl font-bold text-on-surface tabular-nums">{{ conf_count }}</span>
+          </div>
+        </section>
+
+        <!-- Rewards Catalogue -->
+        <section class="flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="text-xl font-bold text-on-surface">Available Rewards Catalogue</h2>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button onclick="filterCat('')" class="cat-btn px-3 py-1 rounded-full bg-primary text-on-primary font-medium" data-cat="">All</button>
+              <button onclick="filterCat('GOODIE')" class="cat-btn px-3 py-1 rounded-full bg-surface border border-outline text-on-surface-muted font-medium hover:bg-surface-subtle" data-cat="GOODIE">Goodies</button>
+              <button onclick="filterCat('CERTIFICATE')" class="cat-btn px-3 py-1 rounded-full bg-surface border border-outline text-on-surface-muted font-medium hover:bg-surface-subtle" data-cat="CERTIFICATE">Certificates</button>
+              <button onclick="filterCat('HEALTH_COUPON')" class="cat-btn px-3 py-1 rounded-full bg-surface border border-outline text-on-surface-muted font-medium hover:bg-surface-subtle" data-cat="HEALTH_COUPON">Health Coupons</button>
+            </div>
+          </div>
+
+          {% if catalogue %}
+          <div id="catalogue-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {% for r in catalogue %}
+            <article class="reward-card bg-surface rounded-md border border-outline-subtle shadow-sm p-5 flex flex-col justify-between gap-4" data-cat="{{ r.category }}">
+              <div class="flex flex-col gap-3">
+                <div class="h-24 rounded flex items-center justify-center
+                  {% if r.category == 'GOODIE' %}bg-warning-tint text-on-warning-tint
+                  {% elif r.category == 'CERTIFICATE' %}bg-info-tint text-on-info-tint
+                  {% else %}bg-success-tint text-on-success-tint{% endif %}">
+                  <span class="material-symbols-outlined text-[36px]">
+                    {% if r.category == 'GOODIE' %}redeem
+                    {% elif r.category == 'CERTIFICATE' %}workspace_premium
+                    {% else %}health_and_safety{% endif %}
+                  </span>
+                </div>
+                <span class="self-start px-2.5 py-0.5 rounded-full text-xs font-semibold
+                  {% if r.category == 'GOODIE' %}bg-warning-tint text-on-warning-tint
+                  {% elif r.category == 'CERTIFICATE' %}bg-info-tint text-on-info-tint
+                  {% else %}bg-success-tint text-on-success-tint{% endif %}">
+                  {% if r.category == 'GOODIE' %}Goodie{% elif r.category == 'CERTIFICATE' %}Certificate{% else %}Health Coupon{% endif %}
+                </span>
+                {% if r.is_demo %}<span class="self-start px-2 py-0.5 rounded text-[10px] font-bold bg-warning-tint text-on-warning-tint border border-warning/30">Academic Demo</span>{% endif %}
+                <h3 class="font-semibold text-base text-on-surface leading-snug">{{ r.reward_name }}</h3>
+                <p class="text-sm text-on-surface-muted">{{ r.description }}</p>
+                {% if r.stock_quantity != -1 %}
+                <span class="text-xs text-on-surface-muted">Stock: {{ r.stock_quantity }} remaining</span>
+                {% endif %}
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-outline-subtle">
+                <span class="font-mono font-bold text-primary tabular-nums">{{ r.points_required }} pts</span>
+                {% if avail >= r.points_required and (r.stock_quantity == -1 or r.stock_quantity > 0) %}
+                <button type="button"
+                  data-id="{{ r.id }}"
+                  data-name="{{ r.reward_name }}"
+                  data-cost="{{ r.points_required }}"
+                  onclick="redeemReward(this.dataset.id, this.dataset.name, this.dataset.cost, this)"
+                  class="px-4 py-2 rounded bg-primary text-on-primary text-xs font-semibold hover:opacity-90 transition-opacity">
+                  Redeem
+                </button>
+                {% elif r.stock_quantity == 0 %}
+                <span class="px-4 py-2 rounded bg-outline text-on-surface-muted text-xs font-semibold cursor-not-allowed">Out of Stock</span>
+                {% else %}
+                <span class="px-4 py-2 rounded bg-surface-subtle text-on-surface-muted text-xs font-semibold cursor-not-allowed" title="Need {{ r.points_required - avail }} more points">Insufficient pts</span>
+                {% endif %}
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="bg-surface rounded-md border border-outline-subtle p-8 text-center text-on-surface-muted text-sm">
+            No rewards are currently available. Check back after completing your first confirmed donation.
+          </div>
+          {% endif %}
+        </section>
+
+        <!-- Donation Confirmation History -->
+        {% if wallet and wallet.confirmations %}
+        <section class="bg-surface rounded-md border border-outline-subtle shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-outline-subtle flex items-center justify-between">
+            <h2 class="font-semibold text-lg text-on-surface">Confirmed Donation History</h2>
+            <span class="text-xs text-on-surface-muted">Points are awarded only after medical staff confirmation</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left">
+              <thead class="bg-surface-subtle border-b border-outline-subtle">
+                <tr>
+                  <th class="px-4 py-3 text-xs font-semibold text-on-surface-muted">Ref</th>
+                  <th class="px-4 py-3 text-xs font-semibold text-on-surface-muted">Request</th>
+                  <th class="px-4 py-3 text-xs font-semibold text-on-surface-muted">Hospital</th>
+                  <th class="px-4 py-3 text-xs font-semibold text-on-surface-muted">Date</th>
+                  <th class="px-4 py-3 text-xs font-semibold text-on-surface-muted">Points</th>
+                  <th class="px-4 py-3 text-xs font-semibold text-on-surface-muted">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-subtle">
+                {% for c in wallet.confirmations %}
+                <tr class="hover:bg-surface-subtle">
+                  <td class="px-4 py-3 font-mono text-xs text-on-surface-muted">{{ c.confirmation_ref }}</td>
+                  <td class="px-4 py-3 text-sm text-on-surface">{{ c.request_code }}</td>
+                  <td class="px-4 py-3 text-sm text-on-surface">{{ c.hospital_name }}</td>
+                  <td class="px-4 py-3 text-sm text-on-surface-muted">{{ c.donation_date }}</td>
+                  <td class="px-4 py-3 font-mono text-sm font-bold text-success tabular-nums">+{{ c.points_awarded }}</td>
+                  <td class="px-4 py-3">
+                    <span class="px-2 py-0.5 rounded-full text-xs font-semibold
+                      {% if c.confirmation_status == 'CONFIRMED' %}bg-success-tint text-on-success-tint
+                      {% else %}bg-blood-red-tint text-on-blood-red-tint{% endif %}">
+                      {{ c.confirmation_status }}
+                    </span>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+        {% endif %}
+
+        <!-- Points Transaction Ledger -->
+        {% if wallet and wallet.transactions %}
+        <section class="bg-surface rounded-md border border-outline-subtle shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-outline-subtle">
+            <h2 class="font-semibold text-lg text-on-surface">Points Transaction Ledger</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left">
+              <thead class="bg-surface-subtle border-b border-outline-subtle">
+                <tr>
+                  <th class="px-4 py-3 text-xs font-semibold text-on-surface-muted">Date</th>
+                  <th class="px-4 py-3 text-xs font-semibold text-on-surface-muted">Type</th>
+                  <th class="px-4 py-3 text-xs font-semibold text-on-surface-muted">Description</th>
+                  <th class="px-4 py-3 text-xs font-semibold text-on-surface-muted">Points</th>
+                  <th class="px-4 py-3 text-xs font-semibold text-on-surface-muted">Balance After</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-subtle">
+                {% for t in wallet.transactions %}
+                <tr class="hover:bg-surface-subtle">
+                  <td class="px-4 py-3 text-xs text-on-surface-muted tabular-nums">{{ (t.created_at|string)[:16] if t.created_at else '—' }}</td>
+                  <td class="px-4 py-3">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold
+                      {% if t.transaction_type == 'DONATION_AWARD' or t.transaction_type == 'REFUND_CREDIT' or t.transaction_type == 'ADJUSTMENT_CREDIT' %}bg-success-tint text-on-success-tint
+                      {% else %}bg-blood-red-tint text-on-blood-red-tint{% endif %}">
+                      {{ t.transaction_type | replace('_', ' ') }}
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 text-sm text-on-surface max-w-xs truncate" title="{{ t.description }}">{{ t.description[:70] }}{% if t.description|length > 70 %}…{% endif %}</td>
+                  <td class="px-4 py-3 font-mono text-sm font-bold tabular-nums
+                    {% if t.points > 0 %}text-success{% else %}text-blood-red{% endif %}">
+                    {% if t.points > 0 %}+{% endif %}{{ t.points }}
+                  </td>
+                  <td class="px-4 py-3 font-mono text-sm tabular-nums text-primary font-bold">{{ t.balance_after }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+        {% endif %}
+
+        <!-- Redemption History -->
+        {% if wallet and wallet.redemptions %}
+        <section class="bg-surface rounded-md border border-outline-subtle shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-outline-subtle">
+            <h2 class="font-semibold text-lg text-on-surface">Redemption History</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left">
+              <thead class="bg-surface-subtle border-b border-outline-subtle">
+                <tr>
+                  <th class="px-4 py-3 text-xs font-semibold text-on-surface-muted">Ref</th>
+                  <th class="px-4 py-3 text-xs font-semibold text-on-surface-muted">Reward</th>
+                  <th class="px-4 py-3 text-xs font-semibold text-on-surface-muted">Points</th>
+                  <th class="px-4 py-3 text-xs font-semibold text-on-surface-muted">Date</th>
+                  <th class="px-4 py-3 text-xs font-semibold text-on-surface-muted">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-subtle">
+                {% for rdm in wallet.redemptions %}
+                <tr class="hover:bg-surface-subtle">
+                  <td class="px-4 py-3 font-mono text-xs text-on-surface-muted">{{ rdm.redemption_ref }}</td>
+                  <td class="px-4 py-3 text-sm text-on-surface">{{ rdm.reward_name_snapshot }}</td>
+                  <td class="px-4 py-3 font-mono text-sm font-bold text-blood-red tabular-nums">-{{ rdm.points_deducted }}</td>
+                  <td class="px-4 py-3 text-xs text-on-surface-muted">{{ (rdm.created_at|string)[:16] if rdm.created_at else '—' }}</td>
+                  <td class="px-4 py-3">
+                    <span class="px-2 py-0.5 rounded-full text-xs font-semibold
+                      {% if rdm.status == 'FULFILLED' %}bg-success-tint text-on-success-tint
+                      {% elif rdm.status == 'PENDING' %}bg-warning-tint text-on-warning-tint
+                      {% elif rdm.status == 'APPROVED' %}bg-info-tint text-on-info-tint
+                      {% elif rdm.status in ('REJECTED', 'CANCELLED') %}bg-blood-red-tint text-on-blood-red-tint
+                      {% else %}bg-outline text-on-surface-muted{% endif %}">
+                      {{ rdm.status }}
+                    </span>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+        {% endif %}
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('drawer-backdrop').classList.toggle('hidden');
+    }
+
+    function filterCat(cat) {
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.classList.toggle('bg-primary', b.dataset.cat === cat);
+        b.classList.toggle('text-on-primary', b.dataset.cat === cat);
+        b.classList.toggle('bg-surface', b.dataset.cat !== cat);
+        b.classList.toggle('border', b.dataset.cat !== cat);
+        b.classList.toggle('border-outline', b.dataset.cat !== cat);
+        b.classList.toggle('text-on-surface-muted', b.dataset.cat !== cat);
+      });
+      document.querySelectorAll('.reward-card').forEach(card => {
+        card.style.display = (!cat || card.dataset.cat === cat) ? '' : 'none';
+      });
+    }
+
+    function showAlert(msg, isError) {
+      const box = document.getElementById('alert-box');
+      box.className = 'rounded-md p-4 text-sm font-medium ' + (isError ? 'bg-blood-red-tint text-on-blood-red-tint' : 'bg-success-tint text-on-success-tint');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => box.classList.add('hidden'), 6000);
+    }
+
+    async function redeemReward(rewardId, rewardName, cost, btn) {
+      if (!confirm(`Redeem "${rewardName}" for ${cost} points? This will be submitted for administrator review.`)) return;
+      btn.disabled = true;
+      btn.textContent = 'Processing...';
+      try {
+        const res = await fetch(`/api/donor/rewards/${rewardId}/redeem`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}' },
+          credentials: 'same-origin'
+        });
+        const data = await res.json();
+        if (data.success) {
+          showAlert(`✓ ${data.message}`, false);
+          btn.textContent = 'Pending';
+          btn.className = 'px-4 py-2 rounded bg-warning-tint text-on-warning-tint text-xs font-semibold cursor-default';
+          setTimeout(() => location.reload(), 2000);
+        } else {
+          showAlert('✗ ' + data.error, true);
+          btn.disabled = false;
+          btn.textContent = 'Redeem';
+        }
+      } catch(e) {
+        showAlert('✗ Network error. Please try again.', true);
+        btn.disabled = false;
+        btn.textContent = 'Redeem';
+      }
+    }
+  </script>
+</body></html>

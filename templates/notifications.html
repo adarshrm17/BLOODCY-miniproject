@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Notification Center — BLOODCY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#17365D', 'on-primary': '#FFFFFF', 'primary-tint': '#EBF1FF', 'on-primary-tint': '#103158',
+            'blood-red': '#D62839', 'on-blood-red': '#FFFFFF', 'blood-red-tint': '#FFEDEB', 'on-blood-red-tint': '#92001C',
+            'success': '#219653', 'success-tint': '#E8F7EE', 'on-success-tint': '#005228',
+            'warning': '#F2994A', 'warning-tint': '#FFEDE3', 'on-warning-tint': '#6E3900',
+            'background': '#F5F7FA', 'surface': '#FFFFFF', 'surface-subtle': '#F8FAFC',
+            'on-surface': '#172B4D', 'on-surface-muted': '#667085', 'outline': '#D0D5DD', 'outline-subtle': '#EAECF0'
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-sans antialiased min-h-screen">
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-subtle h-16 px-4 sm:px-8 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <a href="{{ back_url }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline bg-surface text-sm font-medium text-primary hover:bg-surface-subtle">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        <span>Back to Dashboard</span>
+      </a>
+      <h1 class="text-lg font-bold text-on-surface">Notification Center</h1>
+    </div>
+    <button type="button" onclick="markAllCenterRead()" class="px-3.5 py-2 rounded bg-primary text-on-primary text-sm font-medium hover:opacity-95">
+      Mark All as Read
+    </button>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-8 py-6 flex flex-col gap-5">
+    <section class="bg-surface rounded-md border border-outline-subtle shadow-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Notification status filter">
+        <button type="button" onclick="setStatus('all')" data-status="all" class="status-tab px-3 py-1.5 rounded bg-primary text-on-primary text-sm font-medium">All</button>
+        <button type="button" onclick="setStatus('unread')" data-status="unread" class="status-tab px-3 py-1.5 rounded bg-surface-subtle text-on-surface-muted text-sm font-medium">Unread</button>
+        <button type="button" onclick="setStatus('read')" data-status="read" class="status-tab px-3 py-1.5 rounded bg-surface-subtle text-on-surface-muted text-sm font-medium">Read</button>
+        <button type="button" onclick="setStatus('archived')" data-status="archived" class="status-tab px-3 py-1.5 rounded bg-surface-subtle text-on-surface-muted text-sm font-medium">Archived</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <label for="cat-filter" class="text-sm text-on-surface-muted">Category:</label>
+        <select id="cat-filter" onchange="setCategory(this.value)" class="rounded border border-outline bg-surface px-3 py-1.5 text-sm">
+          <option value="">All Categories</option>
+          <option value="REQUESTS">Requests</option>
+          <option value="VERIFICATION">Verification</option>
+          <option value="DONATIONS">Donations</option>
+          <option value="REWARDS">Rewards</option>
+          <option value="CERTIFICATES">Certificates</option>
+          <option value="STAFF">Staff</option>
+          <option value="SYSTEM">System</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="bg-surface rounded-md border border-outline-subtle shadow-sm overflow-hidden">
+      <div id="center-list" class="divide-y divide-outline-subtle">
+        <div class="p-8 text-center text-sm text-on-surface-muted">Loading notifications...</div>
+      </div>
+      <div class="px-4 py-3 border-t border-outline-subtle bg-surface-subtle flex items-center justify-between text-sm">
+        <span id="page-info" class="text-on-surface-muted">Page 1</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="prev-btn" onclick="changePage(-1)" class="px-3 py-1 rounded border border-outline bg-surface disabled:opacity-50">Previous</button>
+          <button type="button" id="next-btn" onclick="changePage(1)" class="px-3 py-1 rounded border border-outline bg-surface disabled:opacity-50">Next</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentStatus = 'all';
+    let currentCategory = '';
+    let currentPage = 1;
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function setStatus(st) {
+      currentStatus = st;
+      currentPage = 1;
+      document.querySelectorAll('.status-tab').forEach(b => {
+        const active = b.dataset.status === st;
+        b.className = active
+          ? 'status-tab px-3 py-1.5 rounded bg-primary text-on-primary text-sm font-medium'
+          : 'status-tab px-3 py-1.5 rounded bg-surface-subtle text-on-surface-muted text-sm font-medium';
+      });
+      loadCenter();
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      currentPage = 1;
+      loadCenter();
+    }
+
+    function changePage(delta) {
+      currentPage = Math.max(1, currentPage + delta);
+      loadCenter();
+    }
+
+    async function loadCenter() {
+      const qs = new URLSearchParams({ status: currentStatus, page: String(currentPage), per_page: '15' });
+      if (currentCategory) qs.set('category', currentCategory);
+      const res = await fetch('/api/notifications?' + qs.toString(), { credentials: 'same-origin' });
+      const data = await res.json();
+      const box = document.getElementById('center-list');
+      const items = data.notifications || [];
+      if (items.length === 0) {
+        box.innerHTML = '<div class="p-10 text-center text-sm text-on-surface-muted">No notifications match this filter.</div>';
+      } else {
+        box.innerHTML = items.map(n => {
+          const badge = n.priority === 'URGENT'
+            ? '<span class="px-2 py-0.5 rounded bg-blood-red-tint text-on-blood-red-tint text-xs font-semibold">URGENT</span>'
+            : (n.priority === 'IMPORTANT'
+              ? '<span class="px-2 py-0.5 rounded bg-warning-tint text-on-warning-tint text-xs font-semibold">IMPORTANT</span>'
+              : '<span class="px-2 py-0.5 rounded bg-surface-subtle text-on-surface-muted text-xs font-medium">NORMAL</span>');
+          const bg = n.is_read ? 'bg-surface' : 'bg-primary-tint/25';
+          const openBtn = n.navigation_target
+            ? '<a href="' + esc(n.navigation_target) + '" class="px-2.5 py-1 rounded border border-outline text-xs font-medium text-primary hover:bg-surface-subtle">Open</a>'
+            : '';
+          const readBtn = !n.is_read
+            ? '<button type="button" onclick="markItemRead(' + n.id + ')" class="px-2.5 py-1 rounded border border-outline text-xs font-medium hover:bg-surface-subtle">Mark Read</button>'
+            : '';
+          const archBtn = !n.archived_at
+            ? '<button type="button" onclick="archiveItem(' + n.id + ')" class="px-2.5 py-1 rounded border border-outline text-xs font-medium hover:bg-surface-subtle">Archive</button>'
+            : '';
+          return '<div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ' + bg + '">' +
+            '<div class="min-w-0">' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+                badge +
+                '<span class="text-xs font-medium text-on-surface-muted">' + esc(n.category) + '</span>' +
+                '<span class="text-xs text-on-surface-muted">' + esc(n.created_at) + '</span>' +
+              '</div>' +
+              '<h2 class="text-sm font-semibold text-on-surface mt-1">' + esc(n.title) + '</h2>' +
+              '<p class="text-sm text-on-surface-muted mt-0.5">' + esc(n.message) + '</p>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 shrink-0">' +
+              openBtn + readBtn + archBtn +
+              '<button type="button" onclick="deleteItem(' + n.id + ')" class="px-2.5 py-1 rounded border border-blood-red text-xs font-medium text-on-blood-red-tint hover:bg-blood-red-tint">Delete</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+      document.getElementById('page-info').textContent = 'Page ' + data.page + ' (' + data.total + ' total)';
+      document.getElementById('prev-btn').disabled = data.page <= 1;
+      document.getElementById('next-btn').disabled = !data.has_more;
+    }
+
+    async function markItemRead(id) {
+      await fetch('/api/notifications/' + id + '/read', { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRFToken': csrfToken } });
+      loadCenter();
+    }
+    async function markAllCenterRead() {
+      await fetch('/api/notifications/read-all', { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRFToken': csrfToken } });
+      loadCenter();
+    }
+    async function archiveItem(id) {
+      await fetch('/api/notifications/' + id + '/archive', { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRFToken': csrfToken } });
+      loadCenter();
+    }
+    async function deleteItem(id) {
+      await fetch('/api/notifications/' + id, { method: 'DELETE', credentials: 'same-origin', headers: { 'X-CSRFToken': csrfToken } });
+      loadCenter();
+    }
+
+    document.addEventListener('DOMContentLoaded', loadCenter);
+  </script>
+</body>
+</html>

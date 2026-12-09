@@ -1,0 +1,29 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# SQLite Database files
+*.db
+*.sqlite3
+instance/
+
+# Environment and IDE
+.env
+.env.*
+!.env.example
+.venv
+.venv*/
+env/
+venv/
+.idea/
+.vscode/
+
+# Uploaded private documents & backups
+uploads/
+*.bak
+
+# Logs
+*.log

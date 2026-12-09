@@ -1,0 +1,369 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Hospital Registration — BLOODCY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3ca23e5b8859deb5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#17365D',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#EBF1FF',
+        'on-primary-tint': '#103158',
+        'blood-red': '#D62839',
+        'on-blood-red': '#FFFFFF',
+        'blood-red-tint': '#FFEDEB',
+        'on-blood-red-tint': '#92001C',
+        'success': '#219653',
+        'on-success': '#00210D',
+        'success-tint': '#E8F7EE',
+        'on-success-tint': '#005228',
+        'warning': '#F2994A',
+        'on-warning': '#2F1500',
+        'warning-tint': '#FFEDE3',
+        'on-warning-tint': '#6E3900',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-tint': '#EEF0FF',
+        'on-info-tint': '#002A78',
+        'background': '#F5F7FA',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F8FAFC',
+        'on-surface': '#172B4D',
+        'on-surface-muted': '#667085',
+        'outline': '#D0D5DD',
+        'outline-subtle': '#EAECF0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-subtle px-4 sm:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded bg-blood-red text-on-blood-red flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">water_drop</span>
+        </div>
+        <div>
+          <span class="font-headline text-title-lg text-primary tracking-tight">BLOODCY</span>
+          <span class="hidden sm:inline-block font-body text-body-sm text-on-surface-muted ml-2">Hospital Registration</span>
+        </div>
+      </a>
+      <nav class="flex items-center gap-3" aria-label="Authentication links">
+        <a href="/" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-outline bg-surface font-label text-label-md text-primary hover:bg-surface-subtle transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">login</span>
+          <span>Sign In</span>
+        </a>
+      </nav>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-8 py-8 lg:py-10">
+      <section id="hosp-card" class="bg-surface rounded-md border border-outline-subtle shadow-sm p-6 sm:p-8 flex flex-col gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-outline-subtle pb-5">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Hospital &amp; Blood Bank Registration</h1>
+            <p class="font-body text-body-md text-on-surface-muted mt-1">Onboard your medical facility to dispatch emergency blood requests and coordinate verified donors.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-info-tint text-on-info-tint font-label text-label-sm self-start shrink-0">Admin Review Required</span>
+        </div>
+
+        <div id="h-error-banner" class="hidden rounded border border-blood-red bg-blood-red-tint text-on-blood-red-tint px-4 py-3 flex items-center gap-2 font-body text-body-sm" role="alert">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+          <span>Please complete all required hospital fields and sign the declaration.</span>
+        </div>
+
+        <form onsubmit="submitHospReg(event)" class="flex flex-col gap-5" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Hospital name</span>
+              <input id="h-name" type="text" placeholder="St. Jude Regional Medical Center" required class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <span id="herr-name" class="hidden font-body text-body-sm text-on-blood-red-tint">Hospital name is required.</span>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Authorized contact person</span>
+              <input id="h-contact" type="text" placeholder="Dr. Elena Vance" required class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <span id="herr-contact" class="hidden font-body text-body-sm text-on-blood-red-tint">Contact person is required.</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Official email</span>
+              <input id="h-email" type="email" placeholder="bloodbank@stjude.org" required class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <span id="herr-email" class="hidden font-body text-body-sm text-on-blood-red-tint">Enter a valid official email.</span>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Emergency desk phone</span>
+              <input id="h-phone" type="tel" placeholder="+91 80 4123 9000" required class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <span id="herr-phone" class="hidden font-body text-body-sm text-on-blood-red-tint">Phone number is required.</span>
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Hospital street address</span>
+            <input id="h-address" type="text" placeholder="142 MG Road, Medical District, Bengaluru 560001" required class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+            <span id="herr-address" class="hidden font-body text-body-sm text-on-blood-red-tint">Address is required.</span>
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+            <label class="flex flex-col gap-1.5 sm:col-span-2">
+              <span class="font-label text-label-md text-on-surface">Registration / License Number</span>
+              <input id="h-license" type="text" placeholder="KA-MED-2026-0041 (optional)" class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">City</span>
+              <input id="h-city" type="text" placeholder="Bengaluru" class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">PIN Code</span>
+              <input id="h-pin" type="text" placeholder="560001" class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </label>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="h-pwd" class="font-label text-label-md text-on-surface">Account password</label>
+            <div class="relative flex items-center">
+              <input id="h-pwd" type="password" placeholder="Minimum 8 characters" required class="w-full rounded border border-outline bg-surface pl-3.5 pr-11 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <button type="button" onclick="toggleHPwd()" aria-label="Toggle password visibility" class="absolute right-2.5 w-8 h-8 flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+                <span id="h-eye" class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+            </div>
+            <span id="herr-pwd" class="hidden font-body text-body-sm text-on-blood-red-tint">Password must be at least 8 characters.</span>
+          </div>
+
+          <!-- Declaration -->
+          <div class="bg-surface-subtle rounded-md border border-outline-subtle p-4 flex flex-col gap-3">
+            <h2 class="font-headline text-title-md text-on-surface">Institutional Compliance Declaration</h2>
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input id="h-decl" type="checkbox" class="mt-1 rounded border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface-muted">
+                I certify that this facility is an authorized medical institution and will conduct all donor medical eligibility screenings under qualified medical personnel.
+              </span>
+            </label>
+            <span id="herr-decl" class="hidden font-body text-body-sm text-on-blood-red-tint">Institutional declaration must be accepted.</span>
+          </div>
+
+          <!-- Digital E-Signature Pad -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface">Authorized Coordinator E-Signature</span>
+              <button type="button" onclick="clearHSig()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-outline bg-surface font-label text-label-sm text-on-surface hover:bg-surface-subtle">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">ink_eraser</span>
+                <span>Clear Signature</span>
+              </button>
+            </div>
+            <div class="relative rounded-md border border-outline bg-surface-subtle overflow-hidden">
+              <canvas id="hsig-canvas" width="680" height="150" class="w-full h-36 cursor-crosshair touch-none block"></canvas>
+              <span id="hsig-placeholder" class="pointer-events-none absolute inset-0 flex items-center justify-center font-body text-body-sm text-on-surface-muted">Sign here to authorize hospital onboarding</span>
+            </div>
+            <span id="herr-sig" class="hidden font-body text-body-sm text-on-blood-red-tint">Authorized e-signature is required.</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-2">
+            <a href="/" class="px-5 py-2.5 rounded border border-outline bg-surface font-label text-label-lg text-on-surface text-center hover:bg-surface-subtle">Cancel</a>
+            <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain_add</span>
+              <span>Submit Hospital Registration</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section id="hosp-success" class="hidden bg-surface rounded-md border border-success/40 shadow-sm p-8 text-center flex-col items-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-success-tint text-on-success-tint flex items-center justify-center">
+          <span class="material-symbols-outlined text-[30px]" aria-hidden="true">check_circle</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-on-surface">Hospital Onboarding Submitted</h2>
+        <p class="font-body text-body-md text-on-surface-muted max-w-md">
+          Your hospital registration is queued for administrator verification. You can preview the Hospital Coordinator Portal now.
+        </p>
+        <a href="/hospital/dashboard" class="px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">Open Hospital Dashboard</a>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function toggleHPwd() {
+      const el = document.getElementById('h-pwd');
+      const eye = document.getElementById('h-eye');
+      el.type = el.type === 'password' ? 'text' : 'password';
+      eye.textContent = el.type === 'password' ? 'visibility' : 'visibility_off';
+    }
+
+    const canvas = document.getElementById('hsig-canvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let hasSigned = false;
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: (cx - rect.left) * (canvas.width / rect.width), y: (cy - rect.top) * (canvas.height / rect.height) };
+    }
+    function startHDraw(e) {
+      drawing = true; hasSigned = true;
+      document.getElementById('hsig-placeholder').classList.add('hidden');
+      const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.strokeStyle = '#17365D';
+    }
+    function moveHDraw(e) {
+      if (!drawing) return;
+      if (e.cancelable) e.preventDefault();
+      const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke();
+    }
+    function endHDraw() { drawing = false; }
+
+    canvas.addEventListener('mousedown', startHDraw);
+    canvas.addEventListener('mousemove', moveHDraw);
+    window.addEventListener('mouseup', endHDraw);
+    canvas.addEventListener('touchstart', startHDraw, { passive: false });
+    canvas.addEventListener('touchmove', moveHDraw, { passive: false });
+    window.addEventListener('touchend', endHDraw);
+
+    function clearHSig() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hasSigned = false;
+      document.getElementById('hsig-placeholder').classList.remove('hidden');
+    }
+
+    async function submitHospReg(e) {
+      e.preventDefault();
+      let valid = true;
+      const checks = [
+        ['h-name', 'herr-name', v => v.trim().length >= 2],
+        ['h-contact', 'herr-contact', v => v.trim().length >= 2],
+        ['h-email', 'herr-email', v => v.includes('@') && v.includes('.')],
+        ['h-phone', 'herr-phone', v => v.trim().length >= 7],
+        ['h-address', 'herr-address', v => v.trim().length >= 5],
+        ['h-pwd', 'herr-pwd', v => v.length >= 8]
+      ];
+      checks.forEach(([id, errId, fn]) => {
+        const ok = fn(document.getElementById(id).value);
+        document.getElementById(errId).classList.toggle('hidden', ok);
+        if (!ok) valid = false;
+      });
+      const declOk = document.getElementById('h-decl').checked;
+      document.getElementById('herr-decl').classList.toggle('hidden', declOk);
+      if (!declOk) valid = false;
+      document.getElementById('herr-sig').classList.toggle('hidden', hasSigned);
+      if (!hasSigned) valid = false;
+
+      document.getElementById('h-error-banner').classList.toggle('hidden', valid);
+      if (!valid) return;
+
+      const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+      const payload = {
+        hospital_name: document.getElementById('h-name').value.trim(),
+        contact_person: document.getElementById('h-contact').value.trim(),
+        email: document.getElementById('h-email').value.trim(),
+        phone: document.getElementById('h-phone').value.trim(),
+        address: document.getElementById('h-address').value.trim(),
+        license_number: document.getElementById('h-license')?.value.trim() || '',
+        city: document.getElementById('h-city')?.value.trim() || '',
+        pin_code: document.getElementById('h-pin')?.value.trim() || '',
+        password: document.getElementById('h-pwd').value,
+        declaration: declOk,
+        signature_data: hasSigned ? canvas.toDataURL() : null
+      };
+
+      try {
+        const response = await fetch('/api/auth/register/hospital', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': csrfToken
+          },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (response.ok && result.success) {
+          document.getElementById('hosp-card').classList.add('hidden');
+          document.getElementById('hosp-success').classList.remove('hidden');
+          document.getElementById('hosp-success').classList.add('flex');
+        } else {
+          const banner = document.getElementById('h-error-banner');
+          const errSpan = banner.querySelector('span:last-child');
+          if (errSpan) errSpan.textContent = result.error || 'Hospital registration failed.';
+          banner.classList.remove('hidden');
+        }
+      } catch (err) {
+        const banner = document.getElementById('h-error-banner');
+        const errSpan = banner.querySelector('span:last-child');
+        if (errSpan) errSpan.textContent = 'Server connection error during hospital registration.';
+        banner.classList.remove('hidden');
+      }
+    }
+  </script>
+
+
+</body></html>

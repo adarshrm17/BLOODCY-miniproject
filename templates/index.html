@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>BLOODCY — Smart Blood Emergency Coordination System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3ca23e5b8859deb5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#17365D',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#EBF1FF',
+        'on-primary-tint': '#103158',
+        'blood-red': '#D62839',
+        'on-blood-red': '#FFFFFF',
+        'blood-red-tint': '#FFEDEB',
+        'on-blood-red-tint': '#92001C',
+        'success': '#219653',
+        'on-success': '#00210D',
+        'success-tint': '#E8F7EE',
+        'on-success-tint': '#005228',
+        'warning': '#F2994A',
+        'on-warning': '#2F1500',
+        'warning-tint': '#FFEDE3',
+        'on-warning-tint': '#6E3900',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-tint': '#EEF0FF',
+        'on-info-tint': '#002A78',
+        'background': '#F5F7FA',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F8FAFC',
+        'on-surface': '#172B4D',
+        'on-surface-muted': '#667085',
+        'outline': '#D0D5DD',
+        'outline-subtle': '#EAECF0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Public Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-subtle px-4 sm:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded bg-blood-red text-on-blood-red flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">water_drop</span>
+        </div>
+        <div>
+          <span class="font-headline text-title-lg text-primary tracking-tight">BLOODCY</span>
+          <span class="hidden sm:inline-block font-body text-body-sm text-on-surface-muted ml-2">Smart Blood Emergency Coordination</span>
+        </div>
+      </div>
+      <nav class="flex items-center gap-3" aria-label="Authentication links">
+        <a href="donor-registration.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded font-label text-label-md text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Donor Sign Up</span>
+        </a>
+        <a href="hospital-registration.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-outline bg-surface font-label text-label-md text-primary hover:bg-surface-subtle transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">local_hospital</span>
+          <span data-design-text-token="label-md">Hospital Portal</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Main Split Layout -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <!-- Left: System Overview & Objectives -->
+      <section class="lg:col-span-7 flex flex-col gap-6">
+        <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-blood-red-tint text-on-blood-red-tint">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">emergency</span>
+          <span class="font-label text-label-sm">Prototype Demo • Simulated Emergency Network</span>
+        </div>
+
+        <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-primary text-balance">
+          Coordinating critical blood requests between hospitals and verified donors.
+        </h1>
+
+        <p class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">
+          BLOODCY connects hospital blood-bank coordinators with nearby voluntary donors through chronological request tracking, automated response escalation, multi-level medical verification, and standby backup mechanisms.
+        </p>
+
+        <!-- Key Trust & Workflow Pillars -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <article class="bg-surface rounded-md border border-outline-subtle shadow-sm p-4 flex items-start gap-3">
+            <div class="w-10 h-10 rounded bg-blood-red-tint text-on-blood-red-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timer</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-title-md text-on-surface">Automated Escalation</h2>
+              <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Countdown-driven donor alerts automatically escalate to compatible groups on timeout.</p>
+            </div>
+          </article>
+
+          <article class="bg-surface rounded-md border border-outline-subtle shadow-sm p-4 flex items-start gap-3">
+            <div class="w-10 h-10 rounded bg-info-tint text-on-info-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-title-md text-on-surface">3-Level Verification</h2>
+              <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Separates OTP &amp; ID checks from qualified medical staff eligibility confirmation.</p>
+            </div>
+          </article>
+
+          <article class="bg-surface rounded-md border border-outline-subtle shadow-sm p-4 flex items-start gap-3">
+            <div class="w-10 h-10 rounded bg-primary-tint text-on-primary-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timeline</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-title-md text-on-surface">Chronological Tracking</h2>
+              <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Timestamped audit trail from hospital request creation to final confirmation.</p>
+            </div>
+          </article>
+
+          <article class="bg-surface rounded-md border border-outline-subtle shadow-sm p-4 flex items-start gap-3">
+            <div class="w-10 h-10 rounded bg-success-tint text-on-success-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">diversity_3</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-title-md text-on-surface">Backup Donor Mechanism</h2>
+              <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Activates standby donors and simulated blood bank stock suggestions if ineligible.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Right: Sign In Card -->
+      <section class="lg:col-span-5">
+        <div class="bg-surface rounded-md border border-outline-subtle shadow-sm p-6 sm:p-8 flex flex-col gap-6">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Sign in to BLOODCY</h2>
+            <p class="font-body text-body-sm text-on-surface-muted mt-1">Select your role and enter your credentials to access your dashboard.</p>
+          </div>
+
+          <!-- Role Selector -->
+          <div role="tablist" aria-label="User role" class="grid grid-cols-3 gap-2 p-1 bg-background rounded border border-outline-subtle">
+            <button type="button" data-role="donor" onclick="selectRole(&#39;donor&#39;)" class="role-tab px-3 py-2 rounded font-label text-label-md bg-primary text-on-primary transition-colors duration-state-change">Donor</button>
+            <button type="button" data-role="hospital" onclick="selectRole(&#39;hospital&#39;)" class="role-tab px-3 py-2 rounded font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Hospital</button>
+            <button type="button" data-role="admin" onclick="selectRole(&#39;admin&#39;)" class="role-tab px-3 py-2 rounded font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Admin</button>
+          </div>
+
+          <!-- Validation Alert -->
+          <div id="login-alert" class="hidden rounded border px-3.5 py-2.5 flex items-center gap-2 font-body text-body-sm" role="alert">
+            <span id="login-alert-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>
+            <span id="login-alert-text"></span>
+          </div>
+
+          <form id="login-form" onsubmit="handleLogin(event)" class="flex flex-col gap-4" novalidate>
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5 w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email address</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 pointer-events-none">mail</span>
+                <input id="login-email" type="email" value="arjun.mehta@donor.bloodcy.demo" placeholder="you@example.com" inputmode="email" required class="w-full rounded border border-outline bg-surface pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+              </div>
+            </label>
+
+            <div class="flex flex-col gap-1.5 w-full">
+              <div class="flex items-center justify-between">
+                <label for="login-password" class="font-label text-label-md text-on-surface">Password</label>
+                <a href="#forgot-password" onclick="showForgotNotice(event)" class="font-label text-label-sm text-primary hover:underline">Forgot password?</a>
+              </div>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 pointer-events-none">lock</span>
+                <input id="login-password" type="password" value="Bloodcy@2026" autocomplete="current-password" required class="w-full rounded border border-outline bg-surface pl-10 pr-11 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                <button type="button" onclick="togglePassword()" aria-label="Toggle password visibility" class="absolute right-2.5 w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+                  <span id="pwd-eye" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 mt-1">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+              <span data-design-text-token="label-lg" id="login-btn-label">Sign In as Donor</span>
+            </button>
+          </form>
+
+          <!-- Registration Links -->
+          <div class="border-t border-outline-subtle pt-4 flex flex-col gap-2">
+            <p class="font-body text-body-sm text-on-surface-muted text-center">New to BLOODCY? Register your account:</p>
+            <div class="grid grid-cols-2 gap-3">
+              <a href="donor-registration.html" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded border border-outline bg-surface-subtle font-label text-label-md text-on-surface hover:border-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px] text-blood-red" aria-hidden="true">person_add</span>
+                <span>Donor Sign Up</span>
+              </a>
+              <a href="hospital-registration.html" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded border border-outline bg-surface-subtle font-label text-label-md text-on-surface hover:border-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">domain_add</span>
+                <span>Hospital Sign Up</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-subtle bg-surface px-4 sm:px-8 py-4 text-center sm:flex sm:items-center sm:justify-between">
+      <p class="font-body text-body-sm text-on-surface-muted">BLOODCY — Smart Blood Emergency Coordination System (Evaluation Prototype)</p>
+      <p class="font-body text-body-sm text-on-surface-muted mt-1 sm:mt-0">Voluntary &amp; non-monetary blood donation coordination.</p>
+    </footer>
+  </div>
+
+  <script>
+    const roleEmails = {
+      donor: { email: 'arjun.mehta@donor.bloodcy.demo', label: 'Sign In as Donor' },
+      hospital: { email: 'coordinator@stjude.bloodcy.demo', label: 'Sign In as Hospital' },
+      admin: { email: 'admin@bloodcy.demo', label: 'Sign In as Administrator' }
+    };
+    let currentRole = 'donor';
+
+    function selectRole(role) {
+      currentRole = role;
+      document.querySelectorAll('.role-tab').forEach(btn => {
+        const active = btn.dataset.role === role;
+        btn.className = active
+          ? 'role-tab px-3 py-2 rounded font-label text-label-md bg-primary text-on-primary transition-colors duration-state-change'
+          : 'role-tab px-3 py-2 rounded font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change';
+      });
+      document.getElementById('login-email').value = roleEmails[role].email;
+      document.getElementById('login-btn-label').textContent = roleEmails[role].label;
+      document.getElementById('login-alert').classList.add('hidden');
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('login-password');
+      const eye = document.getElementById('pwd-eye');
+      if (input.type === 'password') {
+        input.type = 'text';
+        eye.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        eye.textContent = 'visibility';
+      }
+    }
+
+    function showAlert(type, msg) {
+      const box = document.getElementById('login-alert');
+      const icon = document.getElementById('login-alert-icon');
+      const text = document.getElementById('login-alert-text');
+      box.classList.remove('hidden', 'bg-blood-red-tint', 'border-blood-red', 'text-on-blood-red-tint', 'bg-success-tint', 'border-success', 'text-on-success-tint');
+      if (type === 'error') {
+        box.classList.add('bg-blood-red-tint', 'border-blood-red', 'text-on-blood-red-tint');
+        icon.textContent = 'error';
+      } else {
+        box.classList.add('bg-success-tint', 'border-success', 'text-on-success-tint');
+        icon.textContent = 'check_circle';
+      }
+      text.textContent = msg;
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const pwd = document.getElementById('login-password').value;
+      if (!email || !email.includes('@')) {
+        showAlert('error', 'Please enter a valid email address.');
+        return;
+      }
+      if (pwd.length < 6) {
+        showAlert('error', 'Password must be at least 6 characters.');
+        return;
+      }
+      
+      const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+      try {
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': csrfToken
+          },
+          body: JSON.stringify({ email: email, password: pwd })
+        });
+        const data = await response.json();
+        if (response.ok && data.success) {
+          showAlert('success', 'Authenticated as ' + data.role.toUpperCase() + '. Redirecting to dashboard...');
+          setTimeout(() => {
+            window.location.href = data.redirect_url;
+          }, 800);
+        } else {
+          showAlert('error', data.error || 'Authentication failed. Please verify your credentials.');
+        }
+      } catch (err) {
+        showAlert('error', 'Network error occurred while connecting to authentication service.');
+      }
+    }
+
+    function showForgotNotice(e) {
+      e.preventDefault();
+      showAlert('success', 'Password reset instructions sent to ' + document.getElementById('login-email').value + ' (simulated).');
+    }
+  </script>
+
+
+</body></html>
