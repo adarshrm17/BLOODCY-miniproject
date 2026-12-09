@@ -10,7 +10,39 @@
 
   function getCsrfToken() {
     const meta = document.querySelector('meta[name="csrf-token"]');
-    return meta ? meta.getAttribute('content') || '' : '';
+    if (meta && meta.getAttribute('content')) return meta.getAttribute('content');
+    const root = document.getElementById('notif-bell-root');
+    return root ? root.getAttribute('data-csrf-token') || '' : '';
+  }
+
+  async function refreshCsrfToken() {
+    try {
+      const res = await fetch('/api/auth/csrf', { credentials: 'same-origin' });
+      if (!res.ok) return '';
+      const d = await res.json();
+      if (d.success && d.csrf_token) {
+        const meta = document.querySelector('meta[name="csrf-token"]');
+        if (meta) meta.setAttribute('content', d.csrf_token);
+        const root = document.getElementById('notif-bell-root');
+        if (root) root.setAttribute('data-csrf-token', d.csrf_token);
+        return d.csrf_token;
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  async function csrfFetch(url, options) {
+    const opts = Object.assign({ credentials: 'same-origin' }, options || {});
+    opts.headers = Object.assign({}, opts.headers || {}, { 'X-CSRFToken': getCsrfToken() });
+    let res = await fetch(url, opts);
+    if (res.status === 403) {
+      const fresh = await refreshCsrfToken();
+      if (fresh) {
+        opts.headers = Object.assign({}, opts.headers, { 'X-CSRFToken': fresh });
+        res = await fetch(url, opts);
+      }
+    }
+    return res;
   }
 
   function escapeHtml(str) {
@@ -136,11 +168,7 @@
 
   async function markRead(id) {
     try {
-      const res = await fetch('/api/notifications/' + id + '/read', {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'X-CSRFToken': getCsrfToken() }
-      });
+      const res = await csrfFetch('/api/notifications/' + id + '/read', { method: 'POST' });
       if (res.ok) {
         const d = await res.json();
         if (typeof d.unread_count === 'number') updateBadge(d.unread_count);
@@ -159,11 +187,7 @@
 
   async function markAllRead() {
     try {
-      const res = await fetch('/api/notifications/read-all', {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'X-CSRFToken': getCsrfToken() }
-      });
+      const res = await csrfFetch('/api/notifications/read-all', { method: 'POST' });
       if (res.ok) {
         updateBadge(0);
         fetchNotifications();
@@ -176,11 +200,7 @@
     deletingIds.add(id);
     if (btnEl) btnEl.disabled = true;
     try {
-      const res = await fetch('/api/notifications/' + id, {
-        method: 'DELETE',
-        credentials: 'same-origin',
-        headers: { 'X-CSRFToken': getCsrfToken() }
-      });
+      const res = await csrfFetch('/api/notifications/' + id, { method: 'DELETE' });
       const data = await res.json().catch(function () { return {}; });
       if (res.ok && data.success) {
         if (typeof data.unread_count === 'number') updateBadge(data.unread_count);

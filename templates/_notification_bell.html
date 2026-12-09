@@ -1,5 +1,5 @@
 <!-- Centralized Top-Right Notification Bell & Dropdown -->
-<div id="notif-bell-root" class="relative">
+<div id="notif-bell-root" class="relative" data-csrf-token="{{ csrf_token }}">
   <button type="button"
           id="notif-bell-btn"
           onclick="window.BloodcyNotifications && window.BloodcyNotifications.toggleDropdown()"
