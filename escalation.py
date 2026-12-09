@@ -4,7 +4,6 @@ Handles detection of pending blood requests, eligibility calculation,
 donor selection, notification generation, and audit logging.
 """
 import threading
-import time
 from datetime import datetime, timezone
 from flask import current_app
 from db import get_db

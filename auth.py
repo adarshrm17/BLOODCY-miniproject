@@ -2,7 +2,7 @@ import functools
 import re
 import secrets
 import base64
-from flask import session, redirect, url_for, request, jsonify, g, flash
+from flask import session, redirect, url_for, request, jsonify, g
 from db import get_db
 
 EMAIL_REGEX = re.compile(r"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$")

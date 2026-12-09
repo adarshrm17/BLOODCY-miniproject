@@ -3,7 +3,6 @@
 Database Initialization Script for BLOODCY
 Run directly via: python init_db.py
 """
-import os
 from app import create_app
 import db
 

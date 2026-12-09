@@ -2,11 +2,9 @@ from flask import render_template, redirect, url_for, session, jsonify, request,
 from . import bp
 from db import get_db
 from auth import (
-    login_required,
     donor_required,
     hospital_required,
     medical_staff_required,
-    hospital_or_medical_staff_required,
     admin_required
 )
 

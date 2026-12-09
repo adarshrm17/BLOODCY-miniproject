@@ -1,5 +1,4 @@
 import json
-import re
 from flask import Blueprint, request, jsonify, session, redirect, url_for, g
 from werkzeug.security import generate_password_hash, check_password_hash
 from db import get_db

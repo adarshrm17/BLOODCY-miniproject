@@ -9,7 +9,6 @@ from datetime import datetime, timezone, timedelta
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 from flask import current_app
-from db import get_db
 
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'pdf'}
 VALID_DOCUMENT_TYPES = {'NATIONAL_ID', 'PASSPORT', 'DRIVING_LICENSE', 'VOTER_ID'}

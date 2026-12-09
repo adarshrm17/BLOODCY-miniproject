@@ -4,14 +4,13 @@ Endpoints for OTP request/verification, ID document submission, administrative r
 secure document retrieval, and authorized medical confirmation.
 """
 import os
-from flask import Blueprint, request, jsonify, session, send_file, current_app, redirect, url_for, g
+from flask import Blueprint, request, jsonify, session, send_file, current_app, g
 from db import get_db
 from email_service import send_id_review_email
 from auth import (
     login_required,
     donor_required,
     admin_required,
-    hospital_required,
     medical_staff_required,
     validate_csrf_token
 )
@@ -25,8 +24,6 @@ from verification import (
     get_medical_level3_queue,
     submit_level3_medical_review,
     get_donor_verification_details,
-    get_or_create_donor_verification,
-    recalculate_donor_badge,
     mask_document_number
 )
 

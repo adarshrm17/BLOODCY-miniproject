@@ -6,12 +6,8 @@ notification dispatch, request timeline logging, and simulated blood bank sugges
 import math
 from datetime import datetime, timezone
 from flask import current_app
-from db import get_db
 from notifications import notify_donor, notify_hospital_coordinators
-from escalation import (
-    get_compatible_blood_groups,
-    get_compatible_recipient_groups
-)
+from escalation import get_compatible_blood_groups
 
 VALID_REASON_CATEGORIES = {
     'LOW_HEMOGLOBIN': 'Hemoglobin below pre-donation minimum threshold',

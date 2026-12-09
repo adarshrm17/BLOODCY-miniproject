@@ -1,4 +1,4 @@
-from flask import Blueprint, request, jsonify, session, render_template, g
+from flask import Blueprint, request, jsonify, session, render_template
 from db import get_db
 from auth import login_required, validate_csrf_token
 from notifications import (

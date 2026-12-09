@@ -32,8 +32,7 @@ from rewards import (
     update_reward,
     create_redemption,
     process_redemption,
-    get_all_redemptions,
-    VALID_REWARD_CATEGORIES
+    get_all_redemptions
 )
 
 rewards_bp = Blueprint('rewards', __name__, url_prefix='/api')
