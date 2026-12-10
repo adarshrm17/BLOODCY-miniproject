@@ -935,7 +935,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Reject Donor ID Modal -->
   <div id="reject-id-modal" class="hidden fixed inset-0 z-50 bg-primary/50 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="reject-modal-title">
-    <div class="bg-surface rounded-md border border-outline-subtle shadow-lg max-w-md w-full p-6 flex flex-col gap-4">
+    <div class="bg-surface rounded-md border border-outline-subtle shadow-lg max-w-md w-full p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="reject-modal-title" class="font-headline text-headline-md text-on-surface">Reject Government ID</h3>
         <button type="button" onclick="closeRejectIdModal()" aria-label="Close modal" class="text-on-surface-muted hover:text-on-surface">
@@ -958,7 +958,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Revoke Certificate Modal -->
   <div id="revoke-cert-modal" class="hidden fixed inset-0 z-50 bg-primary/50 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="revoke-cert-modal-title">
-    <div class="bg-surface rounded-md border border-outline-subtle shadow-lg max-w-md w-full p-6 flex flex-col gap-4">
+    <div class="bg-surface rounded-md border border-outline-subtle shadow-lg max-w-md w-full p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="revoke-cert-modal-title" class="font-headline text-headline-md text-on-surface">Revoke Donation Certificate</h3>
         <button type="button" onclick="closeRevokeCertModal()" aria-label="Close modal" class="text-on-surface-muted hover:text-on-surface">
@@ -988,7 +988,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Restore Certificate Modal -->
   <div id="restore-cert-modal" class="hidden fixed inset-0 z-50 bg-primary/50 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="restore-cert-modal-title">
-    <div class="bg-surface rounded-md border border-outline-subtle shadow-lg max-w-md w-full p-6 flex flex-col gap-4">
+    <div class="bg-surface rounded-md border border-outline-subtle shadow-lg max-w-md w-full p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="restore-cert-modal-title" class="font-headline text-headline-md text-on-surface">Restore Donation Certificate</h3>
         <button type="button" onclick="closeRestoreCertModal()" aria-label="Close modal" class="text-on-surface-muted hover:text-on-surface">

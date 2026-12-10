@@ -554,7 +554,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   {% if user_role == 'medical_staff' %}
   <!-- Confirm Completed Donation Modal (Medical Staff Only) -->
   <div id="confirm-donation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-primary/50 p-4" role="dialog" aria-modal="true" aria-labelledby="conf-modal-title">
-    <div class="bg-surface rounded-md border border-outline-subtle shadow-xl max-w-lg w-full p-6 flex flex-col gap-5">
+    <div class="bg-surface rounded-md border border-outline-subtle shadow-xl max-w-lg w-full p-6 flex flex-col gap-5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="conf-modal-title" class="font-headline text-headline-md text-on-surface">Confirm Completed Donation</h3>
         <button type="button" onclick="closeConfirmDonationModal()" aria-label="Close modal" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:bg-surface-subtle">
@@ -606,7 +606,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   {% else %}
   <!-- Create Emergency Blood Request Modal -->
   <div id="request-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-primary/50 p-4" role="dialog" aria-modal="true" aria-labelledby="req-modal-title">
-    <div class="bg-surface rounded-md border border-outline-subtle shadow-xl max-w-lg w-full p-6 flex flex-col gap-5">
+    <div class="bg-surface rounded-md border border-outline-subtle shadow-xl max-w-lg w-full p-6 flex flex-col gap-5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="req-modal-title" class="font-headline text-headline-md text-on-surface">Create Emergency Blood Request</h3>
         <button type="button" onclick="closeRequestModal()" aria-label="Close modal" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:bg-surface-subtle">
